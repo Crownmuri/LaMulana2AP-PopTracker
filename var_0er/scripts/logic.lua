@@ -131,7 +131,12 @@ end
 -- Logic functions
 -- ============================================================
 
-function CanWarp() return has("holy_grail") end
+-- Decoupled ("insanity") entrance randomization puts Warp to Start in logic by
+-- design: the apworld treats CanWarp as always true there, because a one-way
+-- maze can otherwise strand the player. (The escape sequence still has the
+-- grail disabled, but escape_route.lua uses its own grail model rather than
+-- CanWarp, so nothing there has to opt out.)
+function CanWarp() return has("holy_grail") or has("setting_decoupled_entrances") end
 function CanChant(m) return has("djed") and has("mantra_app") and has("mantra_" .. string.lower(m)) end
 function CanUse(weapon)
     local code = HAS_OVERRIDES[weapon] or weapon:lower():gsub("%s+", "_")
@@ -1568,7 +1573,8 @@ local function get_dynamic_exits(area_id)
             local target_area = edge[1]
             local edge_logic = edge[2]
 
-            -- Mirror _update_epg_logic from entrances.py
+            -- Mirror _update_epg_logic from entrances.py. Soul gates stay
+            -- coupled even on decoupled seeds, so this lookup is two-way.
             if target_area == "EPDHel" and ER_PAIRINGS then
                 local epg_code = "er_eternal_prison_gloom_soul_gate__d_2"
                 local vidofnir_code = "er_icefire_treetop_vidofnir_soul_gate__d_6"
@@ -1604,7 +1610,9 @@ local function get_dynamic_exits(area_id)
             end
             
             if er_enabled then
-                -- ER is ON: Route to the mapped connection via ER_PAIRINGS table
+                -- ER is ON: Route to the mapped connection via ER_PAIRINGS table.
+                -- Forward lookup only (exit -> arrival), so one-way links from a
+                -- decoupled seed need no special handling here.
                 local target_code = ER_PAIRINGS and ER_PAIRINGS[entrance.code]
                 if target_code then
                     

@@ -39,6 +39,9 @@
 --                             trip. Only slots the player has actually bought
 --                             from get an icon, exactly as on AP -- see
 --                             applyShopItems.
+--   entrances_visited object  fromExitID (string key) -> toExitID for every
+--                             shuffled exit walked through (ER variants only;
+--                             see ApplyVisitedEntrances). Optional.
 -- ============================================================
 
 local AP_ITEM_BASE     = 420000
@@ -77,6 +80,7 @@ local GAME_ID_BASE = {
 local UAT_VARIABLES = {
     "slot_data", "items", "locations",
     "guardian_kills", "dissonance_count", "shop_items",
+    "entrances_visited",
 }
 
 -- Items already handed to onItem, in the order the server sent them. onItem
@@ -205,6 +209,14 @@ local function fullRebuild(store)
     applyLocations(store:ReadVariable("locations"))
     applyGuardianKills(store:ReadVariable("guardian_kills"))
     SetDissonanceCount(store:ReadVariable("dissonance_count"))
+
+    -- ER variants only (var_3offline): pairings the player has walked.
+    -- After ApplySlotData, which sets the decoupled toggle that decides
+    -- whether each one is linked one-way or both ways.
+    if ResetVisitedEntrances then ResetVisitedEntrances() end
+    if ApplyVisitedEntrances then
+        ApplyVisitedEntrances(store:ReadVariable("entrances_visited"))
+    end
 end
 
 local function onUatUpdate(store, changed)
@@ -234,6 +246,9 @@ local function onUatUpdate(store, changed)
     end
     if touched["dissonance_count"] then
         SetDissonanceCount(store:ReadVariable("dissonance_count"))
+    end
+    if touched["entrances_visited"] and ApplyVisitedEntrances then
+        ApplyVisitedEntrances(store:ReadVariable("entrances_visited"))
     end
 
     -- Settings are untouched here, but goal progress moves with items and

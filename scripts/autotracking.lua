@@ -391,6 +391,40 @@ end)
 end
 
 -- ============================================================
+-- Entrance autotracking (var_0er / var_3offline only)
+-- The mod records each shuffled exit the player goes through in one
+-- slot-scoped datastorage object, grown with the `update` operation:
+--   lamulana2_entrances_<team>_<slot> = { "<fromExitID>": <toExitID>, ... }
+-- ApplyVisitedEntrances (entrance_mapping.lua) turns it into pairings; it
+-- only exists in the ER variants, so this is inert on the others. UAT gets
+-- the same object as the `entrances_visited` variable (uat.lua).
+-- ============================================================
+
+local _entrances_key = nil
+
+local function onEntrancesUpdate(key, value, old_value)
+    if key ~= _entrances_key then return end
+    if ApplyVisitedEntrances then ApplyVisitedEntrances(value) end
+end
+
+if AP_AVAILABLE then
+Archipelago:AddRetrievedHandler("lm2_entrances_retrieved", onEntrancesUpdate)
+Archipelago:AddSetReplyHandler("lm2_entrances_setreply", onEntrancesUpdate)
+
+Archipelago:AddClearHandler("lm2_entrances_subscribe", function()
+    if ResetVisitedEntrances then ResetVisitedEntrances() end
+    _entrances_key = nil
+    if not ApplyVisitedEntrances then return end
+    local team = Archipelago.TeamNumber
+    local player = Archipelago.PlayerNumber
+    if team == nil or player == nil then return end
+    _entrances_key = string.format("lamulana2_entrances_%d_%d", team, player)
+    Archipelago:SetNotify({_entrances_key})
+    Archipelago:Get({_entrances_key})
+end)
+end
+
+-- ============================================================
 -- Natural Dissonance Count (random_dissonance OFF only)
 -- When the seed leaves dissonance vanilla, the player's Beherit
 -- absorbs dissonances naturally and the in-game flag[2,3] is
@@ -1177,6 +1211,11 @@ function ApplySlotData(slot_data)
 
     set_toggle("setting_oannesanity",            _opts.oannesanity)
     set_toggle("setting_gate_entrances",         _opts.gate_entrances)
+    -- Decoupled ("insanity") ER: entrance_pairs become one-way [exit, arrival]
+    -- links and Warp to Start enters logic. Top-level key, absent on older
+    -- seeds -> coupled. (options.full_random_entrances is now a 0/1/2 Choice,
+    -- but this flag is the switch; nothing here reads full_random_entrances.)
+    set_toggle("setting_decoupled_entrances", slot_data.decoupled_entrances or 0)
 
     -- Starting subweapon ammo. The apworld hands the player ammo for their
     -- starting subweapon from turn one, but it injects that straight into the
@@ -1512,7 +1551,8 @@ ScriptHost:AddWatchForCode("reveal_spoiler_watch", "setting_reveal_entrances", f
     _spoiler_processing = true
     if obj.Active then
         if ApplySpoiler and _cached_slot_data then
-            ApplySpoiler(_cached_slot_data.entrance_pairs, _cached_slot_data.soul_gate_pairs)
+            ApplySpoiler(_cached_slot_data.entrance_pairs, _cached_slot_data.soul_gate_pairs,
+                         _cached_slot_data.decoupled_entrances or 0)
         end
     else
         if ClearSpoiler then ClearSpoiler() end

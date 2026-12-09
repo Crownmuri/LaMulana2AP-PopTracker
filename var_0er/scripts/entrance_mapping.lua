@@ -101,8 +101,13 @@ ER_ENTRANCE_NAMES = {
     ["er_bailey_right_gyonin_drop__e_1"] = "Bailey Right Gyonin Drop (E-1)",
 }
 
--- Global pairing table: ER_PAIRINGS[codeA] = codeB (bidirectional)
--- This is read by logic.lua for flood-fill routing
+-- Global pairing table: ER_PAIRINGS[exit] = arrival. "Taking exit A puts you
+-- at B's arrival point." Read by logic.lua (flood fill) and escape_route.lua,
+-- both of which only ever look links up forward.
+--   Coupled seeds (the default): every link is stored in both directions.
+--   Decoupled ("insanity") seeds: links are ONE-WAY, so ER_PAIRINGS[A] = B
+--   says nothing about where B leads. Soul gates and vanilla-locked pairs
+--   stay two-way even then.
 ER_PAIRINGS = {}
 
 -- code -> true for entrances locked to their vanilla pairing because their
@@ -110,6 +115,32 @@ ER_PAIRINGS = {}
 -- These are pre-filled from slot_data and must be left alone by manual
 -- clicks and by the Reveal Spoiler apply/clear passes.
 ER_VANILLA = {}
+
+-- Decoupled ER is on (slot_data.decoupled_entrances, or set by hand).
+function ERDecoupled()
+    local o = Tracker:FindObjectForCode("setting_decoupled_entrances")
+    return o ~= nil and o.Active == true
+end
+
+local function _is_soul_gate(code)
+    return Tracker:FindObjectForCode("cost_" .. code) ~= nil
+end
+
+-- Is a link between these two endpoints two-way? Always, unless the seed is
+-- decoupled; even then soul gates and vanilla-locked pairs stay coupled.
+local function _link_is_coupled(a, b)
+    if not ERDecoupled() then return true end
+    return (ER_VANILLA[a] or ER_VANILLA[b] or _is_soul_gate(a) or _is_soul_gate(b)) and true or false
+end
+
+-- Every exit that currently lands at `code`, other than `except`.
+local function _sources_of(code, except)
+    local list = {}
+    for src, dest in pairs(ER_PAIRINGS) do
+        if dest == code and src ~= except then list[#list + 1] = src end
+    end
+    return list
+end
 
 ENTRANCE_SELECTED = nil
 
@@ -185,25 +216,81 @@ function SetTargetOverlay(code, destination_code)
     end
 end
 
+local function _name(code) return ER_ENTRANCE_NAMES[code] or code end
+
+-- Repaint one entrance's label from ER_PAIRINGS. A two-way link (always the
+-- case on coupled seeds) shows just the partner's name, as before. A one-way
+-- link shows "-> X" for where this exit leads; an entrance with no exit of
+-- its own stays blank even if something lands there. This
+-- reads only the table, never the decoupled toggle, so it paints correctly
+-- during state restore before the toggle has been restored.
+function RefreshTargetOverlay(code)
+    local out = ER_PAIRINGS[code]
+    local text
+    if out and ER_PAIRINGS[out] == code then
+        text = _name(out)
+    elseif out then
+        text = "-> " .. _name(out)
+    else
+        -- Nothing found from this exit yet. What arrives here is deliberately
+        -- not shown (user preference): the label is only ever "where it leads".
+        text = ""
+    end
+    if text == "" then
+        ClearTargetOverlay(code)
+        return
+    end
+    local target = Tracker:FindObjectForCode("target_" .. code)
+    if target then
+        target:SetOverlayAlign("left")
+        target:SetOverlayFontSize(10)
+        target:SetOverlay(text)
+        target:SetOverlayBackground("#FF222222")
+    end
+end
+
+function RefreshAllTargetOverlays()
+    for code, _ in pairs(ER_ENTRANCE_NAMES) do RefreshTargetOverlay(code) end
+end
+
+-- Repaint an endpoint's label and show it checked exactly when it has an
+-- outgoing link. On a coupled link both ends have one, matching the old
+-- behaviour; on a one-way link only the exit side is checked.
+-- Flipping Active fires the click watch, so callers must be inside the click
+-- guard or a SuppressClicks window.
+local function _refresh_endpoint(code)
+    RefreshTargetOverlay(code)
+    local obj = Tracker:FindObjectForCode(code)
+    if obj then obj.Active = ER_PAIRINGS[code] ~= nil end
+end
+
+-- Remove the link going OUT of `code`. A coupled link also loses its reverse
+-- direction; a one-way link (decoupled seed) only loses this exit, and
+-- whatever leads into `code` is left alone.
 function UnlinkEntrance(code)
     local paired = ER_PAIRINGS[code]
     if not paired then return end
 
-    -- Clear both sides
-    ClearTargetOverlay(code)
-    ClearTargetOverlay(paired)
-
-    -- Reset toggle states on both entrances
-    local objA = Tracker:FindObjectForCode(code)
-    local objB = Tracker:FindObjectForCode(paired)
-    if objA then objA.Active = false end
-    if objB then objB.Active = false end
-
     ER_PAIRINGS[code] = nil
-    ER_PAIRINGS[paired] = nil
+    -- Guarded so an asymmetric table (one-way links left over from a
+    -- decoupled seed) never loses the partner's own, unrelated link.
+    if _link_is_coupled(code, paired) and ER_PAIRINGS[paired] == code then
+        ER_PAIRINGS[paired] = nil
+    end
+
+    _refresh_endpoint(code)
+    _refresh_endpoint(paired)
 
     NotifyPairingsChanged()
     if UpdateEscapeRoute then UpdateEscapeRoute() end
+end
+
+-- Decoupled seeds use each arrival point exactly once, so linking A -> B
+-- drops whichever other exit was already landing at B.
+local function _unlink_sources_of(code, except)
+    for _, src in ipairs(_sources_of(code, except)) do
+        if not ER_VANILLA[src] then UnlinkEntrance(src) end
+    end
 end
 
 -- EntranceClick flips Active on other entrances (UnlinkEntrance clears both
@@ -238,32 +325,34 @@ local function _entrance_click(code)
         return
     end
 
-    -- 3. Pair them (Bidirectional A <-> B)
+    -- 3. Pair them: A <-> B on a coupled link, A -> B (exit A lands at B)
+    -- on a decoupled seed.
     local codeA = ENTRANCE_SELECTED
     local codeB = code
 
-    -- If either side is already linked, unlink first
-    if ER_PAIRINGS[codeA] then UnlinkEntrance(codeA) end
-    if ER_PAIRINGS[codeB] then UnlinkEntrance(codeB) end
+    if _link_is_coupled(codeA, codeB) then
+        -- If either side is already linked, unlink first
+        if ER_PAIRINGS[codeA] then UnlinkEntrance(codeA) end
+        if ER_PAIRINGS[codeB] then UnlinkEntrance(codeB) end
 
-    -- Store pairing
-    ER_PAIRINGS[codeA] = codeB
-    ER_PAIRINGS[codeB] = codeA
+        ER_PAIRINGS[codeA] = codeB
+        ER_PAIRINGS[codeB] = codeA
 
-    -- Update target labels
-    SetTargetOverlay(codeA, codeB)
-    SetTargetOverlay(codeB, codeA)
+        -- Sync the costs immediately on pairing
+        SyncSoulGateCosts(codeA, codeB)
+    else
+        -- Only A's outgoing link and B's arrival point change; where B
+        -- itself leads is untouched.
+        if ER_PAIRINGS[codeA] then UnlinkEntrance(codeA) end
+        _unlink_sources_of(codeB, codeA)
+        ER_PAIRINGS[codeA] = codeB
+    end
 
-    -- Sync the costs immediately on pairing
-    SyncSoulGateCosts(codeA, codeB)
-
-    -- Show both endpoints as checked. The click only toggled codeB, and it
-    -- toggled it OFF when codeB was already linked elsewhere; the unlinks
-    -- above cleared both too.
-    local objA = Tracker:FindObjectForCode(codeA)
-    local objB = Tracker:FindObjectForCode(codeB)
-    if objA then objA.Active = true end
-    if objB then objB.Active = true end
+    -- Repaint both labels and checkmarks. The click only toggled codeB (OFF
+    -- when it was already linked elsewhere) and the unlinks above may have
+    -- cleared either; a one-way B stays checked only if it has its own exit.
+    _refresh_endpoint(codeA)
+    _refresh_endpoint(codeB)
 
     -- Reset selection
     ENTRANCE_SELECTED = nil
@@ -333,34 +422,41 @@ if ScriptHost.AddOnFrameHandler then
     end)
 end
 
-local function ApplyPairing(a, b)
+-- `one_way`: store only a -> b (decoupled seed). Otherwise both directions.
+-- Callers hold a SuppressClicks window: _refresh_endpoint flips Active.
+local function ApplyPairing(a, b, one_way)
     ER_PAIRINGS[a] = b
-    ER_PAIRINGS[b] = a
-    SetTargetOverlay(a, b)
-    SetTargetOverlay(b, a)
-    -- Restore the toggle state so the entrances show as checked, mirroring
-    -- the manual pairing flow (UnlinkEntrance flips these back to false).
-    local objA = Tracker:FindObjectForCode(a)
-    local objB = Tracker:FindObjectForCode(b)
-    if objA then objA.Active = true end
-    if objB then objB.Active = true end
+    if not one_way then ER_PAIRINGS[b] = a end
+    -- Restore labels and checkmarks, mirroring the manual pairing flow.
+    _refresh_endpoint(a)
+    _refresh_endpoint(b)
 
-    -- Sync costs during state restore
-    SyncSoulGateCosts(a, b)
+    -- Sync costs during state restore (soul gates are always coupled)
+    if not one_way then SyncSoulGateCosts(a, b) end
 
     NotifyPairingsChanged()
 end
 
 local function SavePairingsFunc(self)
-    -- Store one direction per pair; the load side rebuilds the symmetric mapping.
-    -- The third element flags vanilla-locked pairs so they restore as locked.
+    -- Two-way links are stored once ({a, b, vanilla}); the load side rebuilds
+    -- the symmetric mapping. The third element flags vanilla-locked pairs so
+    -- they restore as locked. One-way links (decoupled seed) are stored as
+    -- {a, b, false, true}; the fourth element keeps the load from mirroring
+    -- them. Old saves have no fourth element and load as two-way, as before.
     local seen = {}
     local pairs_list = {}
     for a, b in pairs(ER_PAIRINGS) do
-        if not seen[a] and not seen[b] then
-            seen[a] = true
-            seen[b] = true
-            table.insert(pairs_list, { a, b, ER_VANILLA[a] and true or false })
+        if not seen[a] then
+            if ER_PAIRINGS[b] == a then
+                if not seen[b] then
+                    seen[a] = true
+                    seen[b] = true
+                    table.insert(pairs_list, { a, b, ER_VANILLA[a] and true or false })
+                end
+            else
+                seen[a] = true
+                table.insert(pairs_list, { a, b, false, true })
+            end
         end
     end
     return { Name = self.Name, Pairings = pairs_list }
@@ -377,9 +473,9 @@ local function LoadPairingsFunc(self, data)
     local pairs_list = data.Pairings
     if type(pairs_list) ~= "table" then return end
     for _, entry in ipairs(pairs_list) do
-        local a, b, v = entry[1], entry[2], entry[3]
+        local a, b, v, one_way = entry[1], entry[2], entry[3], entry[4]
         if type(a) == "string" and type(b) == "string" then
-            ApplyPairing(a, b)
+            ApplyPairing(a, b, one_way == true)
             if v then
                 ER_VANILLA[a] = true
                 ER_VANILLA[b] = true
@@ -387,6 +483,12 @@ local function LoadPairingsFunc(self, data)
         end
     end
 
+    -- Labels of entrances that no longer appear in any pairing still show
+    -- whatever they had before the load.
+    RefreshAllTargetOverlays()
+    -- A manual Import replaces the whole table; put back anything the game
+    -- has already reported this session (no-op when autotracking is off).
+    if ApplyVisitedEntrances then ApplyVisitedEntrances({}) end
     if UpdateEscapeRoute then UpdateEscapeRoute() end
 end
 
@@ -533,12 +635,25 @@ function ClearSpoiler()
         end
     end
     ER_PAIRINGS = kept
+    -- Also clears "<- X" labels on entrances that only had a one-way link in.
+    RefreshAllTargetOverlays()
 
     NotifyPairingsChanged()
     if UpdateEscapeRoute then UpdateEscapeRoute() end
 end
 
-function ApplySpoiler(entrance_pairs, soul_gate_pairs)
+local function _truthy(v)
+    if type(v) == "boolean" then return v end
+    return (tonumber(v) or 0) ~= 0
+end
+
+-- `decoupled`: slot_data.decoupled_entrances. When true each entrance pair
+-- [a, b] is one-way (taking exit a lands at b) and only a -> b is stored;
+-- soul gate pairs stay two-way regardless. nil falls back to the toggle.
+function ApplySpoiler(entrance_pairs, soul_gate_pairs, decoupled)
+    local one_way
+    if decoupled == nil then one_way = ERDecoupled() else one_way = _truthy(decoupled) end
+
     -- Re-arm the click suppression window: ApplyPairing flips Active=true on
     -- both endpoints, which would otherwise re-enter EntranceClick.
     SuppressClicks(SUPPRESS_RESTORE_FRAMES)
@@ -570,7 +685,7 @@ function ApplySpoiler(entrance_pairs, soul_gate_pairs)
             -- A vanilla-locked endpoint is never part of the shuffled pool, so
             -- skip defensively rather than overwrite the locked pairing.
             if a and b and not ER_VANILLA[a] and not ER_VANILLA[b] then
-                ApplyPairing(a, b)
+                ApplyPairing(a, b, one_way)
             end
         end
     end
@@ -595,9 +710,125 @@ function ApplySpoiler(entrance_pairs, soul_gate_pairs)
     -- ER_PAIRINGS was rewritten to `kept` at the top of this function. If the
     -- spoiler carried no pairs (or every pair was skipped as vanilla-locked) not
     -- a single ApplyPairing ran, so nothing has notified that the graph moved.
+    RefreshAllTargetOverlays()
     NotifyPairingsChanged()
     if UpdateEscapeRoute then UpdateEscapeRoute() end
 end
+
+-- ============================================================
+-- Entrance autotracking: fill in pairings as the player walks through them.
+-- The mod reports every shuffled exit the player has gone THROUGH as
+-- { "<fromExitID>": <toExitID>, ... } (to = the arrival exit):
+--   AP:  datastorage lamulana2_entrances_<team>_<slot> (autotracking.lua)
+--   UAT: variable entrances_visited                    (uat.lua)
+-- The mod only reports what was walked; coupling is decided here, the same
+-- way a manual click decides it (_link_is_coupled): both ways on a coupled
+-- seed and for soul gates, one-way on a decoupled seed. Soul gate costs are
+-- not known from a traversal and are left alone. Gated by the
+-- setting_autotrack_entrances toggle; turning it back on replays everything
+-- seen so far. The game wins over a conflicting manual link.
+-- ============================================================
+
+-- Everything reported this connection, ExitID string -> ExitID number.
+-- Kept even while the toggle is off so switching it on can catch up.
+local _visited = {}
+
+local function _autotrack_on()
+    local o = Tracker:FindObjectForCode("setting_autotrack_entrances")
+    return o ~= nil and o.Active == true
+end
+
+-- Link a -> b (and b -> a when coupled) without repainting or notifying, so a
+-- batch does that once. Every code whose links moved is added to `touched`.
+-- `reported` (code -> code) holds every link the game itself has reported;
+-- those never displace each other, only manual links, so contradictory
+-- reports cannot make the result depend on table iteration order.
+local function _link_quiet(a, b, touched, reported)
+    local function drop_out(code)
+        local old = ER_PAIRINGS[code]
+        if not old then return end
+        ER_PAIRINGS[code] = nil
+        touched[old] = true
+        if ER_PAIRINGS[old] == code and _link_is_coupled(code, old) then
+            ER_PAIRINGS[old] = nil
+        end
+    end
+    touched[a] = true
+    touched[b] = true
+    if _link_is_coupled(a, b) then
+        if ER_PAIRINGS[a] ~= b then drop_out(a) end
+        if ER_PAIRINGS[b] ~= a then drop_out(b) end
+        ER_PAIRINGS[a] = b
+        ER_PAIRINGS[b] = a
+    else
+        if ER_PAIRINGS[a] ~= b then drop_out(a) end
+        -- Each arrival point is used once on a decoupled seed.
+        for _, src in ipairs(_sources_of(b, a)) do
+            if not ER_VANILLA[src] and reported[src] ~= b then drop_out(src) end
+        end
+        ER_PAIRINGS[a] = b
+    end
+end
+
+local function _apply_visited()
+    if not _autotrack_on() then return end
+    local touched = {}
+    local any = false
+    local reported = {}
+    for from_key, to_raw in pairs(_visited) do
+        local a = EXIT_ID_TO_ER_CODE[tonumber(from_key)]
+        local b = EXIT_ID_TO_ER_CODE[tonumber(to_raw)]
+        if a and b then reported[a] = b end
+    end
+    for from_key, to_raw in pairs(_visited) do
+        local a = EXIT_ID_TO_ER_CODE[tonumber(from_key)]
+        local b = EXIT_ID_TO_ER_CODE[tonumber(to_raw)]
+        -- Vanilla-locked endpoints are already filled (and the mod never
+        -- reports unshuffled exits anyway).
+        if a and b and not ER_VANILLA[a] and not ER_VANILLA[b] then
+            local done = ER_PAIRINGS[a] == b
+                and (not _link_is_coupled(a, b) or ER_PAIRINGS[b] == a)
+            if not done then
+                _link_quiet(a, b, touched, reported)
+                any = true
+            end
+        end
+    end
+    if not any then return end
+
+    -- Active flips below would otherwise re-enter EntranceClick.
+    SuppressClicks(SUPPRESS_RESTORE_FRAMES)
+    for code, _ in pairs(touched) do
+        local obj = Tracker:FindObjectForCode(code)
+        if obj then obj.Active = ER_PAIRINGS[code] ~= nil end
+    end
+    -- Whole-table repaint: an "<- X" label can change on an untouched entrance.
+    RefreshAllTargetOverlays()
+    NotifyPairingsChanged()
+    if UpdateEscapeRoute then UpdateEscapeRoute() end
+end
+
+-- Merge a reported map (it only grows, but a partial one must not erase
+-- what was seen before) and apply it.
+function ApplyVisitedEntrances(map)
+    if type(map) ~= "table" then return end
+    for from_key, to_raw in pairs(map) do
+        if tonumber(from_key) and tonumber(to_raw) then
+            _visited[tostring(tonumber(from_key))] = tonumber(to_raw)
+        end
+    end
+    _apply_visited()
+end
+
+-- New connection / new UAT run: forget the previous run's traversals. The
+-- pairings they produced stay (they are saved state like any other link).
+function ResetVisitedEntrances()
+    _visited = {}
+end
+
+ScriptHost:AddWatchForCode("autotrack_entrances_watch", "setting_autotrack_entrances", function()
+    _apply_visited()
+end)
 
 -- ============================================================
 -- Vanilla entrance pre-fill (unshuffled ER categories)
@@ -706,6 +937,11 @@ local function _lock_vanilla_pair(a, b)
     if ER_PAIRINGS[a] == b and ER_VANILLA[a] then return end
     if ER_PAIRINGS[a] and not ER_VANILLA[a] then UnlinkEntrance(a) end
     if ER_PAIRINGS[b] and not ER_VANILLA[b] then UnlinkEntrance(b) end
+    -- One-way links from elsewhere that land on either endpoint (decoupled
+    -- seed, set by hand) are stale once the pair is fixed. No-op when coupled:
+    -- the unlinks above already removed every link touching a or b.
+    _unlink_sources_of(a, b)
+    _unlink_sources_of(b, a)
     ApplyPairing(a, b)
     ER_VANILLA[a] = true
     ER_VANILLA[b] = true
@@ -714,12 +950,15 @@ end
 -- Release a previously vanilla-locked pair (the category is now shuffled).
 local function _unlock_vanilla_pair(a, b)
     if not (ER_VANILLA[a] or ER_VANILLA[b]) then return end
+    -- Unlink while the endpoints are still flagged vanilla: that makes the
+    -- link count as coupled, so both directions go even on a decoupled seed.
+    if ER_PAIRINGS[a] then UnlinkEntrance(a) end
+    if ER_PAIRINGS[b] == a then UnlinkEntrance(b) end
     ER_VANILLA[a] = nil
     ER_VANILLA[b] = nil
-    -- UnlinkEntrance bails out (without notifying) when the endpoint isn't
-    -- actually paired, but ER_VANILLA feeds ERVanilla() in the edge rules, so
-    -- clearing it has to invalidate the graph either way.
-    if ER_PAIRINGS[a] then UnlinkEntrance(a) else NotifyPairingsChanged() end
+    -- ER_VANILLA feeds ERVanilla() in the edge rules, so clearing it has to
+    -- invalidate the graph even when nothing was paired.
+    NotifyPairingsChanged()
 end
 
 local function _set_soul_cost(code, stage)

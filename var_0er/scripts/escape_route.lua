@@ -3,7 +3,8 @@
 -- the Cliff from whatever entrances are currently paired.
 --
 -- Areas are the graph nodes; every tracked pairing becomes an edge
--- between the two areas it joins. One-way exits only allow travel
+-- between the two areas it joins (one direction only for a decoupled
+-- seed's one-way links). One-way exits only allow travel
 -- inward, so they never contribute an outbound edge. The shortest
 -- route found is written into the escape_step_N rows as overlay text.
 -- ============================================================
@@ -277,8 +278,12 @@ local function build_edges()
         end
     end
 
-    -- Live entrance pairings. ER_PAIRINGS is bidirectional, so iterate every
-    -- code and add an outbound edge from its field unless it is a one-way exit.
+    -- Live entrance pairings. Every key is an exit and its value the arrival,
+    -- so iterate every code and add an outbound edge from its field unless it
+    -- is a one-way exit. Coupled links are stored in both directions and so
+    -- yield both edges; decoupled (one-way) links yield only the forward one,
+    -- which is exactly right. No CanWarp here: the grail is disabled during
+    -- the escape, decoupled or not, and the GRAIL_* model above covers it.
     for code, dest in pairs(ER_PAIRINGS or {}) do
         if not ONEWAY_EXIT[code] then
             local from = ER_FIELD[code]

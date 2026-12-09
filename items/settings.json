@@ -141,6 +141,19 @@
         "codes": "setting_gate_entrances"
     },
     {
+        "name": "Decoupled Entrances",
+        "type": "toggle",
+        "img": "images/arrow.png",
+        "codes": "setting_decoupled_entrances"
+    },
+    {
+        "name": "Autotrack Entrances",
+        "type": "toggle",
+        "img": "images/gate.png",
+        "codes": "setting_autotrack_entrances",
+        "initial_active_state": true
+    },
+    {
         "name": "DLC Item Logic",
         "type": "toggle",
         "img": "images/Settings/Fish Suit.png",
