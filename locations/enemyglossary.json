@@ -26,7 +26,7 @@
                     "setting_glossanity_enemy"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|((CanReach(RoY) and (True)) or (CanReach(RoYMiddle) and (True)) or (CanReach(RoYTopRight) and (True)) or (CanReach(RoYBottom) and (True)) or (CanReach(AnnwfnMain) and (True)) or (CanReach(IBTop) and (True)) or (CanReach(IBTopLeft) and (True)) or (CanReach(IBRight) and (True)) or (CanReach(IBMain) and (True)) or (CanReach(IBBottom) and (True)) or (CanReach(ITLeft) and (True)) or (CanReach(ITBottom) and (True)) or (CanReach(ITEntrance) and (True)) or (CanReach(DFRight) and (True)) or (CanReach(DFMain) and (True)) or (CanReach(DFTop) and (True)) or (CanReach(SotFGMain) and (True)) or (CanReach(GotD) and (True)) or (CanReach(ValhallaMain) and (True)) or (CanReach(ValhallaTop) and (True)) or (CanReach(EPG) and (True)) or (CanReach(EPDEntrance) and (True)) or (CanReach(EPDMain) and (True)))"
+                    "^$lm2_logic|((CanReach(RoY) and (True)) or (CanReach(RoYMiddle) and (True)) or (CanReach(RoYTopRight) and (True)) or (CanReach(RoYBottom) and (True)) or (CanReach(AnnwfnMain) and (True)) or (CanReach(AnnwfnRight) and (True)) or (CanReach(AnnwfnSG) and (True)) or (CanReach(IBTop) and (True)) or (CanReach(IBTopLeft) and (True)) or (CanReach(IBRight) and (True)) or (CanReach(IBMain) and (True)) or (CanReach(IBBottom) and (True)) or (CanReach(ITLeft) and (True)) or (CanReach(ITBottom) and (True)) or (CanReach(ITEntrance) and (True)) or (CanReach(DFRight) and (True)) or (CanReach(DFMain) and (True)) or (CanReach(DFTop) and (True)) or (CanReach(SotFGMain) and (True)) or (CanReach(GotD) and (True)) or (CanReach(ValhallaMain) and (True)) or (CanReach(ValhallaTop) and (True)) or (CanReach(EPG) and (True)) or (CanReach(EPDEntrance) and (True)) or (CanReach(EPDMain) and (True)) or (CanReach(IBLeft) and (True)) or (CanReach(ITRight) and (Has(Feather) or (Has(Grapple Claw) and CanReach(ITEntrance)) or CanReach(EPG) or CanReach(EPDMain))))"
                 ]
             },
             {
@@ -53,7 +53,7 @@
                     "setting_glossanity_enemy"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|((CanReach(RoY) and (HorizontalAttack)) or (CanReach(RoYTopLeft) and (HorizontalAttack)) or (CanReach(RoYTopRight) and (HorizontalAttack)) or (CanReach(RoYBottom) and (True)) or (CanReach(AnnwfnMain) and (True)) or (CanReach(IBTopLeft) and (HorizontalAttack)) or (CanReach(IBRight) and (HorizontalAttack)) or (CanReach(IBMain) and (HorizontalAttack)) or (CanReach(ITLeft) and (HorizontalAttack)) or (CanReach(ITBottom) and (HorizontalAttack or (CanUse(Flare Gun) and Has(Claydoll Suit)))) or (CanReach(ITRight) and (HorizontalAttack)) or (CanReach(ITEntrance) and (HorizontalAttack)) or (CanReach(DFRight) and (True)) or (CanReach(DFMain) and (True)) or (CanReach(DFTop) and (True)) or (CanReach(GotD) and (True)) or (CanReach(ValhallaMain) and (True)) or (CanReach(ValhallaTop) and (True)) or (CanReach(DSLMMain) and (True)))"
+                    "^$lm2_logic|((CanReach(RoY) and (HorizontalAttack)) or (CanReach(RoYTopLeft) and (HorizontalAttack)) or (CanReach(RoYTopRight) and (HorizontalAttack)) or (CanReach(RoYBottom) and (True)) or (CanReach(AnnwfnMain) and (True)) or (CanReach(AnnwfnRight) and (WorldLevel(2))) or (CanReach(IBTopLeft) and (HorizontalAttack)) or (CanReach(IBTop) and (WorldLevel(2))) or (CanReach(IBRight) and (HorizontalAttack)) or (CanReach(IBMain) and (HorizontalAttack)) or (CanReach(ITLeft) and (HorizontalAttack)) or (CanReach(ITBottom) and (HorizontalAttack or (CanUse(Flare Gun) and Has(Claydoll Suit)))) or (CanReach(ITRight) and (HorizontalAttack)) or (CanReach(ITEntrance) and (HorizontalAttack)) or (CanReach(DFRight) and (True)) or (CanReach(DFMain) and (True)) or (CanReach(DFTop) and (True)) or (CanReach(GotD) and (True)) or (CanReach(ValhallaMain) and (True)) or (CanReach(ValhallaTop) and (True)) or (CanReach(DSLMMain) and (True)) or (CanReach(IBLeft) and (HorizontalAttack)) or (CanReach(IBBottom) and (IsDead(Cetus) or WorldLevel(2))) or (CanReach(IBDinosaur) and (WorldLevel(2))) or (CanReach(IBBattery) and (HorizontalAttack)))"
                 ]
             },
             {
@@ -161,7 +161,7 @@
                     "setting_glossanity_enemy"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|((CanReach(RoY) and (HorizontalAttack and (IsDead(Ratatoskr 1) or IsDead(Nidhogg) or WorldLevel(5)))) or (CanReach(RoYBottom) and (HorizontalAttack and WorldLevel(5))) or (CanReach(DFMain) and (WorldLevel(5))))"
+                    "^$lm2_logic|((CanReach(RoY) and (HorizontalAttack and (IsDead(Ratatoskr 1) or IsDead(Nidhogg) or WorldLevel(5)))) or (CanReach(RoYBottom) and (HorizontalAttack and WorldLevel(5))) or (CanReach(RoYTopLeft) and (HorizontalAttack and WorldLevel(5))) or (CanReach(DFMain) and (WorldLevel(5))))"
                 ]
             },
             {
@@ -242,7 +242,7 @@
                     "setting_glossanity_enemy"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|((CanReach(AnnwfnMain) and (True)))"
+                    "^$lm2_logic|((CanReach(AnnwfnMain) and (True)) or (CanReach(AnnwfnSG) and (Has(Knife) or Has(Rapier) or Has(Katana) or (HorizontalAttack and (Has(Anchor) or Has(Fish Suit) or Has(Claydoll Suit))) or CanUse(Rolling Shuriken) or CanUse(Earth Spear) or CanUse(Caltrops) or CanUse(Bomb))))"
                 ]
             },
             {
@@ -485,7 +485,7 @@
                     "setting_glossanity_enemy"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|((CanReach(IBMain) and ((HorizontalAttack and CanWarp) or IsDead(Cetus) or TrickyLogic)) or (CanReach(ITRight) and (HorizontalAttack)) or (CanReach(ITRightLeftLadder) and (HorizontalAttack)) or (CanReach(ITBottom) and (HorizontalAttack and WorldLevel(2))) or (CanReach(AnnwfnMain) and (WorldLevel(2))))"
+                    "^$lm2_logic|((CanReach(IBRight) and ((HorizontalAttack and CanWarp) or IsDead(Cetus) or TrickyLogic)) or (CanReach(ITRight) and (HorizontalAttack)) or (CanReach(ITRightLeftLadder) and (HorizontalAttack)) or (CanReach(ITBottom) and (HorizontalAttack and WorldLevel(2))) or (CanReach(AnnwfnMain) and (WorldLevel(2))))"
                 ]
             },
             {
@@ -539,7 +539,7 @@
                     "setting_glossanity_enemy"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|((CanReach(ITLeft) and (True)) or (CanReach(ITBottom) and (True)) or (CanReach(ITRight) and (True)))"
+                    "^$lm2_logic|((CanReach(ITLeft) and (True)) or (CanReach(ITBottom) and (True)) or (CanReach(ITRight) and (True)) or (CanReach(ITEntrance) and (WorldLevel(2))))"
                 ]
             },
             {
@@ -566,7 +566,7 @@
                     "setting_glossanity_enemy"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|((CanReach(ITLeft) and (True)) or (CanReach(ITBottom) and (True)) or (CanReach(ITRight) and (True)))"
+                    "^$lm2_logic|((CanReach(ITLeft) and (True)) or (CanReach(ITBottom) and (True)) or (CanReach(ITRight) and (True)) or (CanReach(ITSinmara) and (True)))"
                 ]
             },
             {
@@ -647,7 +647,7 @@
                     "setting_glossanity_enemy"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|((CanReach(DFMain) and (True)) or (CanReach(DFTop) and (True)))"
+                    "^$lm2_logic|((CanReach(DFMain) and (True)) or (CanReach(DFTop) and (True)) or (CanReach(DFRight) and (WorldLevel(2))))"
                 ]
             },
             {
@@ -674,7 +674,7 @@
                     "setting_glossanity_enemy"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|((CanReach(DFMain) and (True)) or (CanReach(DFTop) and (True)) or (CanReach(RoY) and (HorizontalAttack and WorldLevel(2))))"
+                    "^$lm2_logic|((CanReach(DFMain) and (True)) or (CanReach(DFTop) and (True)) or (CanReach(RoY) and (HorizontalAttack and WorldLevel(2))) or (CanReach(DFRight) and (WorldLevel(2))))"
                 ]
             },
             {
@@ -809,7 +809,7 @@
                     "setting_glossanity_enemy"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|((CanReach(SotFGMain) and (True)) or (CanReach(SotFGLeft) and (True)) or (CanReach(SotFGBloodTez) and (IsDead(Tezcatlipoca))))"
+                    "^$lm2_logic|((CanReach(SotFGMain) and (True)) or (CanReach(SotFGLeft) and (True)) or (CanReach(SotFGBloodTez) and (IsDead(Tezcatlipoca))) or (CanReach(SotFGGrail) and (True)) or (CanReach(SotFGTop) and (WorldLevel(5))) or (CanReach(SotFGBalor) and (HorizontalAttack and WorldLevel(5))))"
                 ]
             },
             {
@@ -836,7 +836,7 @@
                     "setting_glossanity_enemy"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|((CanReach(SotFGGrail) and (Has(Origin Sigil) and HorizontalAttack)) or (CanReach(SotFGLeft) and (HorizontalAttack)) or (CanReach(SotFGBlood) and (HorizontalAttack)))"
+                    "^$lm2_logic|((CanReach(SotFGGrail) and ((Has(Origin Sigil) or Has(Claydoll Suit) or (PuzzleFinished(Bergelmir) and (IsDead(Fenrir) or CanStopTime))))) or (CanReach(SotFGLeft) and ((HorizontalAttack and (CanWarp or PuzzleFinished(Bergelmir) or Has(Feather))) or ((HorizontalAttack and CanUse(Flare Gun)) or Has(Leather Whip) or Has(Axe) or Has(Katana) or CanUse(Earth Spear) or CanUse(Bomb) or CanUse(Caltrops)))) or (CanReach(SotFGBlood) and (HorizontalAttack)) or (CanReach(SotFGBalor) and (WorldLevel(2) and HorizontalAttack and Has(Claydoll Suit))) or (CanReach(SotFGTop) and (WorldLevel(2))))"
                 ]
             },
             {
@@ -1106,7 +1106,7 @@
                     "setting_glossanity_enemy"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|((CanReach(TSMain) and (True)) or (CanReach(TSEntrance) and (Has(Knife) or Has(Katana) or Has(Rapier) or Has(Axe) or CanUse(Rolling Shuriken) or CanUse(Earth Spear) or CanUse(Caltrops) or CanUse(Bomb) or (Has(Leather Whip) and (Has(Spaulder) or Has(Vajra))))) or (CanReach(TSLeft) and (True)))"
+                    "^$lm2_logic|((CanReach(TSMain) and (True)) or (CanReach(TSEntrance) and (Has(Knife) or Has(Katana) or Has(Rapier) or Has(Axe) or CanUse(Rolling Shuriken) or CanUse(Earth Spear) or CanUse(Caltrops) or CanUse(Bomb) or (Has(Leather Whip) and (Has(Spaulder) or Has(Vajra))))) or (CanReach(TSLeft) and (True)) or (CanReach(TSBottom) and (True)))"
                 ]
             },
             {
@@ -1133,7 +1133,7 @@
                     "setting_glossanity_enemy"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|((CanReach(IBRight) and (Has(Perfume))) or (CanReach(TSMain) and (Has(Perfume))) or (CanReach(TSEntrance) and (Has(Perfume) and (Has(Knife) or Has(Katana) or Has(Rapier) or Has(Axe) or CanUse(Rolling Shuriken) or CanUse(Earth Spear) or CanUse(Caltrops) or CanUse(Bomb) or (Has(Leather Whip) and (Has(Spaulder) or Has(Vajra)))))) or (CanReach(TSLeft) and (Has(Perfume))) or (CanReach(TSBottom) and (Has(Perfume))) or (CanReach(HL) and (Has(Perfume))) or (CanReach(HLStatue) and (Has(Perfume))) or (CanReach(HLSpun) and (Has(Perfume))) or (CanReach(ACBottom) and (Has(Perfume))) or (CanReach(ACTablet) and (Has(Perfume))) or (CanReach(ACWind) and (Has(Perfume))) or (CanReach(ACMain) and (Has(Perfume))) or (CanReach(ACBlood) and (Has(Perfume))) or (CanReach(ITLeft) and (Has(Perfume) and WorldLevel(2))) or (CanReach(ITSinmara) and (Has(Perfume) and HorizontalAttack and WorldLevel(2))) or (CanReach(ITBottom) and (Has(Perfume) and WorldLevel(2))) or (CanReach(ITRight) and (Has(Perfume) and HorizontalAttack and WorldLevel(2))) or (CanReach(DSLMTop) and (Has(Perfume) and HorizontalAttack and WorldLevel(2))) or (CanReach(DSLMMain) and (Has(Perfume) and WorldLevel(2))) or (CanReach(IBTopLeft) and ((Has(Glove) or Has(Feather) or (CanReach(IBTop) and CanWarp and (CanUse(Earth Spear) or CanUse(Chakram) or CanUse(Bomb) or CanUse(Rolling Shuriken) or CanUse(Caltrops) or (Has(Gale Fibula) and HorizontalAttack)))) and Has(Perfume) and WorldLevel(5))) or (CanReach(IBLeft) and (Has(Perfume) and WorldLevel(5))) or (CanReach(IBMain) and (Has(Perfume) and WorldLevel(5))) or (CanReach(IBBottom) and (Has(Perfume) and WorldLevel(5))))"
+                    "^$lm2_logic|((CanReach(IBRight) and (Has(Perfume))) or (CanReach(TSMain) and (Has(Perfume))) or (CanReach(TSEntrance) and (Has(Perfume) and (Has(Knife) or Has(Katana) or Has(Rapier) or Has(Axe) or CanUse(Rolling Shuriken) or CanUse(Earth Spear) or CanUse(Caltrops) or CanUse(Bomb) or (Has(Leather Whip) and (Has(Spaulder) or Has(Vajra)))))) or (CanReach(TSLeft) and (Has(Perfume))) or (CanReach(TSBottom) and (Has(Perfume))) or (CanReach(HL) and (Has(Perfume))) or (CanReach(HLStatue) and (Has(Perfume))) or (CanReach(HLSpun) and (Has(Perfume))) or (CanReach(ACBottom) and (Has(Perfume))) or (CanReach(ACTablet) and (Has(Perfume))) or (CanReach(ACWind) and (Has(Perfume))) or (CanReach(ACMain) and (Has(Perfume))) or (CanReach(ACBlood) and (Has(Perfume))) or (CanReach(ITLeft) and (Has(Perfume) and WorldLevel(2))) or (CanReach(ITSinmara) and (Has(Perfume) and HorizontalAttack and WorldLevel(2))) or (CanReach(ITBottom) and (Has(Perfume) and WorldLevel(2))) or (CanReach(ITRight) and (Has(Perfume) and HorizontalAttack and WorldLevel(2))) or (CanReach(DSLMTop) and (Has(Perfume) and HorizontalAttack and WorldLevel(2))) or (CanReach(DSLMMain) and (Has(Perfume) and WorldLevel(2))) or (CanReach(IBTopLeft) and ((Has(Glove) or Has(Feather) or (CanReach(IBTop) and CanWarp and (CanUse(Earth Spear) or CanUse(Chakram) or CanUse(Bomb) or CanUse(Rolling Shuriken) or CanUse(Caltrops) or (Has(Gale Fibula) and HorizontalAttack)))) and Has(Perfume) and WorldLevel(5))) or (CanReach(IBLeft) and (Has(Perfume) and WorldLevel(5))) or (CanReach(IBMain) and (Has(Perfume) and WorldLevel(5))) or (CanReach(IBBottom) and (Has(Perfume) and WorldLevel(5))) or (CanReach(ITVidofnir) and (HorizontalAttack and Has(Perfume) and WorldLevel(5))))"
                 ]
             },
             {
@@ -1268,7 +1268,7 @@
                     "setting_glossanity_enemy"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|((CanReach(ValhallaMain) and (True)))"
+                    "^$lm2_logic|((CanReach(ValhallaMain) and (True)) or (CanReach(ValhallaTop) and (HorizontalAttack)))"
                 ]
             },
             {
@@ -1619,7 +1619,7 @@
                     "setting_glossanity_enemy"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|((CanReach(HoMLeft) and (True)) or (CanReach(HoMRight) and (True)) or (CanReach(HoMAwoken) and (True)))"
+                    "^$lm2_logic|((CanReach(HoMLeft) and (True)) or (CanReach(HoMRight) and (True)) or (CanReach(HoMAwoken) and (True)) or (CanReach(HoMTop) and (WorldLevel(2))))"
                 ]
             },
             {
@@ -1700,7 +1700,7 @@
                     "setting_glossanity_enemy"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|((CanReach(EPG) and (True)) or (CanReach(EPDMain) and (True)) or (CanReach(EPDTop) and (True)) or (CanReach(SpiralHell) and (True)))"
+                    "^$lm2_logic|((CanReach(EPG) and (True)) or (CanReach(EPDMain) and (True)) or (CanReach(EPDTop) and (True)) or (CanReach(SpiralHell) and (True)) or (CanReach(EPDEntrance) and (WorldLevel(2))))"
                 ]
             },
             {
@@ -1943,7 +1943,7 @@
                     "setting_glossanity_enemy"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|((CanReach(SpiralHell) and (True)) or (CanReach(RoY) and (HorizontalAttack and WorldLevel(5))) or (CanReach(RoYBottom) and (WorldLevel(5))) or (CanReach(RoYTopRight) and ((CanWarp or Has(Birth Sigil)) and WorldLevel(2))) or (CanReach(AnnwfnMain) and (WorldLevel(5))) or (CanReach(DFMain) and (WorldLevel(2))) or (CanReach(DFTop) and (WorldLevel(2))) or (CanReach(DFRight) and (WorldLevel(2))) or (CanReach(HLStatue) and (HorizontalAttack and WorldLevel(5))) or (CanReach(HL) and (WorldLevel(5))) or (CanReach(HLSpun) and (WorldLevel(5))) or (CanReach(ValhallaMain) and (WorldLevel(5))) or (CanReach(ValhallaTopRight) and (WorldLevel(5))) or (CanReach(EPG) and (WorldLevel(5))))"
+                    "^$lm2_logic|((CanReach(SpiralHell) and (True)) or (CanReach(RoY) and (HorizontalAttack and WorldLevel(5))) or (CanReach(RoYBottom) and (WorldLevel(5))) or (CanReach(RoYTopRight) and ((CanWarp or Has(Birth Sigil)) and WorldLevel(2))) or (CanReach(AnnwfnMain) and (WorldLevel(5))) or (CanReach(AnnwfnSG) and (Has(Origin Sigil) and WorldLevel(5))) or (CanReach(DFMain) and (WorldLevel(2))) or (CanReach(DFTop) and (WorldLevel(2))) or (CanReach(DFRight) and (WorldLevel(2))) or (CanReach(HLStatue) and (HorizontalAttack and WorldLevel(5))) or (CanReach(HL) and (WorldLevel(5))) or (CanReach(HLSpun) and (WorldLevel(5))) or (CanReach(ValhallaMain) and (WorldLevel(5))) or (CanReach(ValhallaTopRight) and (WorldLevel(5))) or (CanReach(EPG) and (WorldLevel(5))) or (CanReach(ValhallaTop) and (WorldLevel(5))))"
                 ]
             },
             {
@@ -1970,7 +1970,7 @@
                     "setting_glossanity_enemy"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|((CanReach(SpiralHell) and (True)) or (CanReach(RoY) and (WorldLevel(5))) or (CanReach(RoYBottom) and (WorldLevel(5))) or (CanReach(RoYMiddle) and (WorldLevel(5))) or (CanReach(DFMain) and (WorldLevel(5))) or (CanReach(DFTop) and (WorldLevel(5))) or (CanReach(DFRight) and (WorldLevel(5))) or (CanReach(GotD) and (WorldLevel(5))) or (CanReach(TSBlood) and (WorldLevel(5))) or (CanReach(TSMain) and (WorldLevel(5))) or (CanReach(TSNeck) and (WorldLevel(5))) or (CanReach(ValhallaMain) and (WorldLevel(5))) or (CanReach(ValhallaTopRight) and (WorldLevel(5))) or (CanReach(ACBottom) and (WorldLevel(5))) or (CanReach(ACMain) and (WorldLevel(5))) or (CanReach(ACWind) and (WorldLevel(5))))"
+                    "^$lm2_logic|((CanReach(SpiralHell) and (True)) or (CanReach(RoY) and (WorldLevel(5))) or (CanReach(RoYBottom) and (WorldLevel(5))) or (CanReach(RoYMiddle) and (WorldLevel(5))) or (CanReach(DFMain) and (WorldLevel(5))) or (CanReach(DFTop) and (WorldLevel(5))) or (CanReach(DFRight) and (WorldLevel(5))) or (CanReach(GotD) and (WorldLevel(5))) or (CanReach(TSBlood) and (WorldLevel(5))) or (CanReach(TSMain) and (WorldLevel(5))) or (CanReach(TSNeck) and (WorldLevel(5))) or (CanReach(ValhallaMain) and (WorldLevel(5))) or (CanReach(ValhallaTopRight) and (WorldLevel(5))) or (CanReach(ACBottom) and (WorldLevel(5))) or (CanReach(ACMain) and (WorldLevel(5))) or (CanReach(ACWind) and (WorldLevel(5))) or (CanReach(ValhallaTop) and (WorldLevel(5) and (Has(Feather) or Has(Grapple Claw)) and Has(Origin Sigil) and Has(Birth Sigil) and Has(Life Sigil) and Has(Death Sigil) and Has(Claydoll Suit) and CanReach(ValhallaTopRight))))"
                 ]
             },
             {
@@ -2024,7 +2024,7 @@
                     "setting_glossanity_enemy"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|((CanReach(SpiralHell) and (True)) or (CanReach(SotFGMain) and (IsDead(Fenrir))) or (CanReach(GotD) and (WorldLevel(5))) or (CanReach(ValhallaMain) and (WorldLevel(5))))"
+                    "^$lm2_logic|((CanReach(SpiralHell) and (True)) or (CanReach(SotFGMain) and (IsDead(Fenrir))) or (CanReach(GotD) and (WorldLevel(5))) or (CanReach(ValhallaMain) and (WorldLevel(5))) or (CanReach(EPG) and (WorldLevel(5))) or (CanReach(SotFGGrail) and (IsDead(Fenrir))))"
                 ]
             },
             {
@@ -2078,7 +2078,7 @@
                     "setting_glossanity_enemy"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|((CanReach(SpiralHell) and (True)) or (CanReach(HLStatue) and (HorizontalAttack and WorldLevel(2))) or (CanReach(IBTopLeft) and (WorldLevel(5))) or (CanReach(IBMain) and ((HorizontalAttack or Has(Feather)) and WorldLevel(5))) or (CanReach(IBRight) and (WorldLevel(5))) or (CanReach(DSLMTop) and (WorldLevel(5))) or (CanReach(DSLMMain) and (Has(Grapple Claw) and WorldLevel(5))) or (CanReach(HoMLeft) and (WorldLevel(5))) or (CanReach(HoMRight) and (WorldLevel(5))) or (CanReach(EPDTop) and (WorldLevel(5))) or (CanReach(EPDMain) and (HorizontalAttack and WorldLevel(5))))"
+                    "^$lm2_logic|((CanReach(SpiralHell) and (True)) or (CanReach(HLStatue) and (HorizontalAttack and WorldLevel(2))) or (CanReach(IBTopLeft) and (WorldLevel(5))) or (CanReach(IBMain) and ((HorizontalAttack or Has(Feather)) and WorldLevel(5))) or (CanReach(IBRight) and (WorldLevel(5))) or (CanReach(DSLMTop) and (WorldLevel(5))) or (CanReach(DSLMMain) and (Has(Grapple Claw) and WorldLevel(5))) or (CanReach(HoMLeft) and (WorldLevel(5))) or (CanReach(HoMRight) and (WorldLevel(5))) or (CanReach(EPDTop) and (WorldLevel(5))) or (CanReach(EPDMain) and (HorizontalAttack and WorldLevel(5))) or (CanReach(HoMAwoken) and (WorldLevel(5) and IsDead(HoM Right Path))))"
                 ]
             },
             {
@@ -2144,7 +2144,7 @@
                     "setting_glossanity_enemy,setting_oannesanity"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|((CanReach(TowerOfOannesLeftA) and (True)) or (CanReach(TowerOfOannesLeftCTop) and (True)) or (CanReach(TowerOfOannesRightB) and (True)))"
+                    "^$lm2_logic|((CanReach(TowerOfOannesLeftA) and (True)) or (CanReach(TowerOfOannesLeftCTop) and (True)) or (CanReach(TowerOfOannesRightB) and (True)) or (CanReach(TowerOfOannesRightA) and (Has(Feather) and CanWarp)) or (CanReach(TowerOfOannesLeftB) and (Has(Feather))))"
                 ]
             },
             {
