@@ -176,7 +176,7 @@
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(IBTopLeft) and ((CanReach(IBTop) and CanWarp) or Has(Feather) or (Has(Glove) and ((CanUse(Earth Spear) or (OutOfLogic and Has(Earth Spear))) or (CanUse(Chakram) or (OutOfLogic and Has(Chakram))) or (CanUse(Bomb) or (OutOfLogic and Has(Bomb))) or (CanUse(Rolling Shuriken) or (OutOfLogic and Has(Rolling Shuriken))) or (CanUse(Caltrops) or (OutOfLogic and Has(Caltrops))))))"
+                    "^$lm2_logic|CanReach(IBTopLeft) and ((CanReach(IBTop) and CanWarp) or Has(Feather) or (Has(Glove) and ((CanUse(Earth Spear) or (OutOfLogic and Has(Earth Spear))) or (CanUse(Chakram) or (OutOfLogic and Has(Chakram))) or (CanUse(Bomb) or (OutOfLogic and Has(Bomb))) or (CanUse(Rolling Shuriken) or (OutOfLogic and Has(Rolling Shuriken))) or (CanUse(Caltrops) or (OutOfLogic and Has(Caltrops))) or Has(Gale Fibula))))"
                 ],
                 "visibility_rules": [
                     "setting_random_research"
