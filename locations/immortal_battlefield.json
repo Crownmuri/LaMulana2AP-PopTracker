@@ -1978,7 +1978,7 @@
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(AltarLeft) and (IsDead(Heimdall) and Has(Feather))"
+                    "^$lm2_logic|CanReach(AltarLeft) and (IsDead(Heimdall) and Has(Feather) and IsDead(Cetus) and CanReach(AltarRight))"
                 ]
             },
             {
