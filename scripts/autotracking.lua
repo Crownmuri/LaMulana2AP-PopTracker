@@ -425,6 +425,106 @@ end)
 end
 
 -- ============================================================
+-- Map tab auto-switch
+-- The mod reports the Unity scene the player is standing in:
+--   AP:  datastorage lamulana2_current_field_<team>_<slot> = "<scene>"
+--   UAT: variable current_field (uat.lua)
+-- Each known scene switches to its "Individual Maps" sub-tab. Boss
+-- arenas, title and endings are never sent; anything not in the table
+-- (including "" and fieldBlood, which straddles several areas) leaves
+-- the tab alone. Gated by setting_autoswitch_map; turning it back on
+-- jumps to the last reported field.
+-- ============================================================
+
+local FIELD_TO_MAP_TAB = {
+    field00 = "Roots of Yggdrasil",
+    field01 = "La-Mulana",
+    field02 = "Annwfn",
+    field03 = "Immortal Battlefield",
+    field04 = "Icefire Treetop",
+    field05 = "Divine Fortress",
+    field06 = "Shrine of the Frost Giants",
+    ["field06-2"] = "Shrine of the Frost Giants", -- SceaneNo 16, Tezcatlipoca side
+    field07 = "Gate of the Dead",
+    field08 = "Takamagahara Shrine",
+    field09 = "Heavens Labyrinth",
+    field10 = "Valhalla",
+    field11 = "Dark Star Lords Mausoleum",
+    field12 = "Ancient Chaos",
+    field13 = "Hall of Malice",
+    field14 = "Eternal Prison - Gloom",
+    field15 = "Eternal Prison - Doom",
+    -- Sub-fields whose checks live on the La-Mulana map.
+    fieldL00 = "La-Mulana",  -- Gate of Guidance
+    fieldL02 = "La-Mulana",  -- Mausoleum of Giants
+    fieldL04 = "La-Mulana",  -- Spring in the Sky
+    fieldL05 = "La-Mulana",  -- Inferno Cavern
+    fieldL08 = "La-Mulana",  -- Endless Corridor
+    fieldL11 = "La-Mulana",  -- Gate of Illusion
+    -- Cavern / Altar / Cliff checks live on the Immortal Battlefield map.
+    fieldP00 = "Immortal Battlefield",
+    fieldP01 = "Immortal Battlefield",
+    fieldP02 = "Immortal Battlefield",
+    fieldSpace = "Dark Star Lords Mausoleum", -- Nibiru
+    fieldLast = "Spiral Hell",
+    -- DLC. The Tower of Oannes tab only exists with the DLC layout;
+    -- ActivateTab on a missing title is a no-op.
+    fieldEx1 = "Tower of Oannes",
+    fieldEx2 = "Tower of Oannes",  -- Bailey
+    fieldEden = "Tower of Oannes", -- Four Trials Reward Chest is on that map
+}
+
+local _current_field = nil
+
+local function _autoswitch_on()
+    local o = Tracker:FindObjectForCode("setting_autoswitch_map")
+    return o ~= nil and o.Active == true
+end
+
+local function _switch_to_field(field)
+    local tab = FIELD_TO_MAP_TAB[field]
+    if not tab or not Tracker.UiHint then return end
+    Tracker:UiHint("ActivateTab", "Individual Maps")
+    Tracker:UiHint("ActivateTab", tab)
+end
+
+function ApplyCurrentField(value)
+    if type(value) ~= "string" then return end
+    _current_field = value
+    if _autoswitch_on() then _switch_to_field(value) end
+end
+
+function ResetCurrentField()
+    _current_field = nil
+end
+
+ScriptHost:AddWatchForCode("autoswitch_map_watch", "setting_autoswitch_map", function()
+    if _current_field and _autoswitch_on() then _switch_to_field(_current_field) end
+end)
+
+local _current_field_key = nil
+
+local function onCurrentFieldUpdate(key, value, old_value)
+    if key == _current_field_key then ApplyCurrentField(value) end
+end
+
+if AP_AVAILABLE then
+Archipelago:AddRetrievedHandler("lm2_current_field_retrieved", onCurrentFieldUpdate)
+Archipelago:AddSetReplyHandler("lm2_current_field_setreply", onCurrentFieldUpdate)
+
+Archipelago:AddClearHandler("lm2_current_field_subscribe", function()
+    ResetCurrentField()
+    _current_field_key = nil
+    local team = Archipelago.TeamNumber
+    local player = Archipelago.PlayerNumber
+    if team == nil or player == nil then return end
+    _current_field_key = string.format("lamulana2_current_field_%d_%d", team, player)
+    Archipelago:SetNotify({_current_field_key})
+    Archipelago:Get({_current_field_key})
+end)
+end
+
+-- ============================================================
 -- Natural Dissonance Count (random_dissonance OFF only)
 -- When the seed leaves dissonance vanilla, the player's Beherit
 -- absorbs dissonances naturally and the in-game flag[2,3] is

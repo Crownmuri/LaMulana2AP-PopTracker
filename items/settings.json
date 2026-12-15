@@ -154,6 +154,13 @@
         "initial_active_state": true
     },
     {
+        "name": "Auto-Switch Map Tab",
+        "type": "toggle",
+        "img": "images/OtherItems/Map.png",
+        "codes": "setting_autoswitch_map",
+        "initial_active_state": true
+    },
+    {
         "name": "DLC Item Logic",
         "type": "toggle",
         "img": "images/Settings/Fish Suit.png",

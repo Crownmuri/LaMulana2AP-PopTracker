@@ -44,6 +44,7 @@
                                         "setting_gate_entrances",
                                         "setting_decoupled_entrances",
                                         "setting_autotrack_entrances",
+                                        "setting_autoswitch_map",
                                         "setting_reveal_entrances",
                                         "setting_show_sequence_break"
                                     ],

@@ -42,6 +42,9 @@
 --   entrances_visited object  fromExitID (string key) -> toExitID for every
 --                             shuffled exit walked through (ER variants only;
 --                             see ApplyVisitedEntrances). Optional.
+--   current_field     string  Unity scene the player is in ("field00",
+--                             "fieldL00", ...). Drives the map tab
+--                             auto-switch (ApplyCurrentField). Optional.
 -- ============================================================
 
 local AP_ITEM_BASE     = 420000
@@ -80,7 +83,7 @@ local GAME_ID_BASE = {
 local UAT_VARIABLES = {
     "slot_data", "items", "locations",
     "guardian_kills", "dissonance_count", "shop_items",
-    "entrances_visited",
+    "entrances_visited", "current_field",
 }
 
 -- Items already handed to onItem, in the order the server sent them. onItem
@@ -217,6 +220,11 @@ local function fullRebuild(store)
     if ApplyVisitedEntrances then
         ApplyVisitedEntrances(store:ReadVariable("entrances_visited"))
     end
+
+    if ResetCurrentField then ResetCurrentField() end
+    if ApplyCurrentField then
+        ApplyCurrentField(store:ReadVariable("current_field"))
+    end
 end
 
 local function onUatUpdate(store, changed)
@@ -249,6 +257,9 @@ local function onUatUpdate(store, changed)
     end
     if touched["entrances_visited"] and ApplyVisitedEntrances then
         ApplyVisitedEntrances(store:ReadVariable("entrances_visited"))
+    end
+    if touched["current_field"] and ApplyCurrentField then
+        ApplyCurrentField(store:ReadVariable("current_field"))
     end
 
     -- Settings are untouched here, but goal progress moves with items and
