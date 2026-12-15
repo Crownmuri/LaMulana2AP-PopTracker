@@ -143,13 +143,13 @@
     {
         "name": "Decoupled Entrances",
         "type": "toggle",
-        "img": "images/arrow.png",
+        "img": "images/insanity.png",
         "codes": "setting_decoupled_entrances"
     },
     {
         "name": "Autotrack Entrances",
         "type": "toggle",
-        "img": "images/gate.png",
+        "img": "images/autoentrance.png",
         "codes": "setting_autotrack_entrances",
         "initial_active_state": true
     },
