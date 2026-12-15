@@ -330,6 +330,73 @@ GUARDIAN_KILL_DS_NAMES = {
     {ds_name = "Hel",        code = "guardian_hel"},
 }
 
+-- Mini-boss kills and fairy unlocks ride the same lamulana2_kill_* keys (and
+-- the same UAT `guardian_kills` variable). The C# EventFlagTracker derives
+-- them from save flags. Each one is a plain toggle in bosses.json /
+-- logic.json, so MarkEventDone just turns it on; the hosted_sync_* watch
+-- below then clears its map section.
+EVENT_KILL_DS_NAMES = {
+    {ds_name = "Ratatoskr1",     code = "boss_ratatoskr_1"},
+    {ds_name = "Nidhogg",        code = "boss_nidhogg"},
+    {ds_name = "Kaliya",         code = "boss_kaliya"},
+    {ds_name = "Ixtab",          code = "boss_ixtab"},
+    {ds_name = "Heimdall",       code = "boss_heimdall"},
+    {ds_name = "Cetus",          code = "boss_cetus"},
+    {ds_name = "Ratatoskr2",     code = "boss_ratatoskr_2"},
+    {ds_name = "Svipdagr",       code = "boss_svipdagr"},
+    {ds_name = "Ratatoskr3",     code = "boss_ratatoskr_3"},
+    {ds_name = "Vedfolnir",      code = "boss_vedfolnir"},
+    {ds_name = "Vidofnir",       code = "boss_vidofnir"},
+    {ds_name = "HuginandMunin",  code = "boss_hugin_and_munin"},
+    {ds_name = "Balor",          code = "boss_balor"},
+    {ds_name = "BadhbhCath",     code = "boss_badhbh_cath"},
+    {ds_name = "Fenrir",         code = "boss_fenrir"},
+    {ds_name = "Tezcatlipoca",   code = "boss_tezcatlipoca"},
+    {ds_name = "Unicorn",        code = "boss_unicorn"},
+    {ds_name = "Belial",         code = "boss_belial"},
+    {ds_name = "RaijinandFujin", code = "boss_raijin_and_fujin"},
+    {ds_name = "Daji",           code = "boss_daji"},
+    {ds_name = "Griffin",        code = "boss_griffin"},
+    {ds_name = "GlasyaLabolas",  code = "boss_glasya_labolas"},
+    {ds_name = "Scylla",         code = "boss_scylla"},
+    {ds_name = "Arachne",        code = "boss_arachne"},
+    {ds_name = "VucubCaquix",    code = "boss_vucub_caquix"},
+    {ds_name = "Jalandhara",     code = "boss_jalandhara"},
+    {ds_name = "Ammit",          code = "boss_ammit"},
+    {ds_name = "AngraMainyu",    code = "boss_angra_mainyu"},
+    {ds_name = "Sekhmet",        code = "boss_sekhmet"},
+    {ds_name = "Anzu",           code = "boss_anzu"},
+    {ds_name = "Kisikillillake", code = "boss_ki_sikil_lil_la_ke"},
+    {ds_name = "Ratatoskr4",     code = "boss_ratatoskr_4"},
+    {ds_name = "Hraesvelgr",     code = "boss_hraesvelgr"},
+    {ds_name = "WeaponFairy",    code = "boss_weapon_fairy"},
+    {ds_name = "MoneyFairy",     code = "boss_money_fairy"},
+    {ds_name = "KeyFairy",       code = "boss_key_fairy"},
+}
+
+function MarkEventDone(code)
+    local obj = Tracker:FindObjectForCode(code)
+    if obj and not obj.Active then obj.Active = true end
+end
+
+-- One entry point for any kill name, guardian or not. Used by both backends.
+local _kill_name_handlers = nil
+function ApplyKillName(ds_name)
+    if not _kill_name_handlers then
+        _kill_name_handlers = {}
+        for _, g in ipairs(GUARDIAN_KILL_DS_NAMES) do
+            local code = g.code
+            _kill_name_handlers[g.ds_name] = function() MarkGuardianDead(code) end
+        end
+        for _, e in ipairs(EVENT_KILL_DS_NAMES) do
+            local code = e.code
+            _kill_name_handlers[e.ds_name] = function() MarkEventDone(code) end
+        end
+    end
+    local h = _kill_name_handlers[tostring(ds_name)]
+    if h then h() end
+end
+
 local _guardian_kill_key_to_code = {}
 
 local function buildGuardianKillKey(ds_name)
@@ -363,10 +430,11 @@ function MarkGuardianDead(code)
     obj.CurrentStage = 2
 end
 
+-- Maps a datastorage key to its LocationID name (guardian or event).
 local function onGuardianKillUpdate(key, value, old_value)
-    local code = _guardian_kill_key_to_code[key]
-    if not code or tonumber(value) ~= 1 then return end
-    MarkGuardianDead(code)
+    local ds_name = _guardian_kill_key_to_code[key]
+    if not ds_name or tonumber(value) ~= 1 then return end
+    ApplyKillName(ds_name)
 end
 
 if AP_AVAILABLE then
@@ -376,11 +444,13 @@ Archipelago:AddSetReplyHandler("lm2_guardian_kill_setreply", onGuardianKillUpdat
 Archipelago:AddClearHandler("lm2_guardian_kill_subscribe", function()
     _guardian_kill_key_to_code = {}
     local keys = {}
-    for _, g in ipairs(GUARDIAN_KILL_DS_NAMES) do
-        local k = buildGuardianKillKey(g.ds_name)
-        if k then
-            _guardian_kill_key_to_code[k] = g.code
-            table.insert(keys, k)
+    for _, list in ipairs({GUARDIAN_KILL_DS_NAMES, EVENT_KILL_DS_NAMES}) do
+        for _, g in ipairs(list) do
+            local k = buildGuardianKillKey(g.ds_name)
+            if k then
+                _guardian_kill_key_to_code[k] = g.ds_name
+                table.insert(keys, k)
+            end
         end
     end
     if #keys > 0 then

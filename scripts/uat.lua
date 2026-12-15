@@ -31,7 +31,9 @@
 --                             Order must be stable and append-only.
 --   locations         array   game LocationIDs checked, any order.
 --   guardian_kills    array   LocationID enum names as strings, matching
---                             GUARDIAN_KILL_DS_NAMES ("Fafnir", "Vritra", ...).
+--                             GUARDIAN_KILL_DS_NAMES ("Fafnir", "Vritra", ...)
+--                             or EVENT_KILL_DS_NAMES (mini-bosses, fairies:
+--                             "Nidhogg", "KeyFairy", ...).
 --   dissonance_count  number  cumulative natural dissonances absorbed. Ignored
 --                             unless the seed left dissonance vanilla.
 --   shop_items        object  LocationID (as a string key) -> ItemID for every
@@ -163,13 +165,8 @@ local function applyShopItems(map)
 end
 
 local function applyGuardianKills(list)
-    local by_ds_name = {}
-    for _, g in ipairs(GUARDIAN_KILL_DS_NAMES) do
-        by_ds_name[g.ds_name] = g.code
-    end
     for _, ds_name in ipairs(as_array(list)) do
-        local code = by_ds_name[tostring(ds_name)]
-        if code then MarkGuardianDead(code) end
+        ApplyKillName(ds_name)
     end
 end
 
