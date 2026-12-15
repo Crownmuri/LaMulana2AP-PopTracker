@@ -219,21 +219,21 @@
                         "name": "Shop Slot 1",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(ValhallaMain)"
+                            "^$lm2_npc|loc:430220|CanReach(ValhallaMain)"
                         ]
                     },
                     {
                         "name": "Shop Slot 2",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(ValhallaMain)"
+                            "^$lm2_npc|loc:430221|CanReach(ValhallaMain)"
                         ]
                     },
                     {
                         "name": "Shop Slot 3",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(ValhallaMain)"
+                            "^$lm2_npc|loc:430222|CanReach(ValhallaMain)"
                         ]
                     },
                     {
@@ -243,12 +243,15 @@
                             "setting_glossanity_npc"
                         ],
                         "access_rules": [
-                            "^$lm2_logic|CanReach(ValhallaMain)"
+                            "^$lm2_npc|loc:432138|CanReach(ValhallaMain)"
                         ]
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(ValhallaMain)"
+                    "^$lm2_npc|room:BargainDuck|CanReach(ValhallaMain)"
+                ],
+                "visibility_rules": [
+                    "$lm2_npc_off"
                 ]
             },
             {
@@ -761,14 +764,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432134|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(ValhallaMain)"
+                    "^$lm2_npc|room:Hoenir|CanReach(ValhallaMain)"
                 ],
                 "map_locations": [
                     {
@@ -807,14 +813,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432136|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(ValhallaMain)"
+                    "^$lm2_npc|room:Pushan|CanReach(ValhallaMain)"
                 ],
                 "map_locations": [
                     {
@@ -830,14 +839,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432137|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(ValhallaMain)"
+                    "^$lm2_npc|room:Bhaga|CanReach(ValhallaMain)"
                 ],
                 "map_locations": [
                     {

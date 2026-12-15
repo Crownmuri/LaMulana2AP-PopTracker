@@ -101,6 +101,15 @@ ER_ENTRANCE_NAMES = {
     ["er_bailey_right_gyonin_drop__e_1"] = "Bailey Right Gyonin Drop (E-1)",
 }
 
+-- NPC door shuffle: door spots and NPC rooms join the same pairing system
+-- (npc_doors_data.lua; NPC_DOOR_CODES / NPC_ROOM_CODES from logic.lua). A room
+-- is an arrival only: it never has an exit of its own, so links into it are
+-- always one-way, and each room is the target of exactly one entrance.
+for code, d in pairs(NPC_DOOR_CODES or {}) do ER_ENTRANCE_NAMES[code] = d.label end
+for code, r in pairs(NPC_ROOM_CODES or {}) do ER_ENTRANCE_NAMES[code] = r.label end
+
+local function _is_room(code) return NPC_ROOM_CODES ~= nil and NPC_ROOM_CODES[code] ~= nil end
+
 -- Global pairing table: ER_PAIRINGS[exit] = arrival. "Taking exit A puts you
 -- at B's arrival point." Read by logic.lua (flood fill) and escape_route.lua,
 -- both of which only ever look links up forward.
@@ -129,6 +138,7 @@ end
 -- Is a link between these two endpoints two-way? Always, unless the seed is
 -- decoupled; even then soul gates and vanilla-locked pairs stay coupled.
 local function _link_is_coupled(a, b)
+    if _is_room(a) or _is_room(b) then return false end
     if not ERDecoupled() then return true end
     return (ER_VANILLA[a] or ER_VANILLA[b] or _is_soul_gate(a) or _is_soul_gate(b)) and true or false
 end
@@ -227,7 +237,16 @@ local function _name(code) return ER_ENTRANCE_NAMES[code] or code end
 function RefreshTargetOverlay(code)
     local out = ER_PAIRINGS[code]
     local text
-    if out and ER_PAIRINGS[out] == code then
+    if _is_room(code) then
+        -- An NPC room has no exit; its label is where it was found instead.
+        local srcs = _sources_of(code)
+        table.sort(srcs)
+        if #srcs > 0 then
+            text = "<- " .. _name(srcs[1]) .. (#srcs > 1 and (" +" .. (#srcs - 1)) or "")
+        else
+            text = ""
+        end
+    elseif out and ER_PAIRINGS[out] == code then
         text = _name(out)
     elseif out then
         text = "-> " .. _name(out)
@@ -249,8 +268,27 @@ function RefreshTargetOverlay(code)
     end
 end
 
+-- Checked state of an endpoint: it has an outgoing link -- or, for an NPC
+-- room (which never has one), something leads into it.
+local function _endpoint_active(code)
+    if _is_room(code) then return #_sources_of(code) > 0 end
+    return ER_PAIRINGS[code] ~= nil
+end
+
+-- Rooms carry no label; their checkmark is all that changes. Only writes on
+-- a change, so a repaint pass fires no click watches when nothing moved;
+-- callers that do flip one already hold a SuppressClicks window.
+local function _refresh_room_states()
+    for code, _ in pairs(NPC_ROOM_CODES or {}) do
+        local obj = Tracker:FindObjectForCode(code)
+        local want = _endpoint_active(code)
+        if obj and obj.Active ~= want then obj.Active = want end
+    end
+end
+
 function RefreshAllTargetOverlays()
     for code, _ in pairs(ER_ENTRANCE_NAMES) do RefreshTargetOverlay(code) end
+    _refresh_room_states()
 end
 
 -- Repaint an endpoint's label and show it checked exactly when it has an
@@ -261,7 +299,7 @@ end
 local function _refresh_endpoint(code)
     RefreshTargetOverlay(code)
     local obj = Tracker:FindObjectForCode(code)
-    if obj then obj.Active = ER_PAIRINGS[code] ~= nil end
+    if obj then obj.Active = _endpoint_active(code) end
 end
 
 -- Remove the link going OUT of `code`. A coupled link also loses its reverse
@@ -320,6 +358,12 @@ local function _entrance_click(code)
             UnlinkEntrance(code)
             return
         end
+        -- A placed NPC room has no exit to unlink; drop what leads into it.
+        if _is_room(code) and #_sources_of(code) > 0 then
+            _unlink_sources_of(code)
+            _refresh_endpoint(code)
+            return
+        end
         -- Otherwise select for pairing
         ENTRANCE_SELECTED = code
         return
@@ -329,6 +373,16 @@ local function _entrance_click(code)
     -- on a decoupled seed.
     local codeA = ENTRANCE_SELECTED
     local codeB = code
+
+    -- An NPC room is only ever the arrival: "room, then door" means the
+    -- same as "door, then room". Two rooms cannot be linked.
+    if _is_room(codeA) and _is_room(codeB) then
+        ENTRANCE_SELECTED = nil
+        _refresh_endpoint(codeA)
+        _refresh_endpoint(codeB)
+        return
+    end
+    if _is_room(codeA) then codeA, codeB = codeB, codeA end
 
     if _link_is_coupled(codeA, codeB) then
         -- If either side is already linked, unlink first
@@ -454,8 +508,10 @@ local function SavePairingsFunc(self)
                     table.insert(pairs_list, { a, b, ER_VANILLA[a] and true or false })
                 end
             else
+                -- One-way links can be vanilla-locked too (an NPC door to its
+                -- own room), so keep the flag.
                 seen[a] = true
-                table.insert(pairs_list, { a, b, false, true })
+                table.insert(pairs_list, { a, b, ER_VANILLA[a] and true or false, true })
             end
         end
     end
@@ -607,6 +663,26 @@ EXIT_ID_TO_ER_CODE = {
     [96] = "er_bailey_right_gyonin_drop__e_1",
 }
 
+-- NPC door shuffle tokens (slot_data.npc_door_map and the
+-- lamulana2_npc_doors_<team>_<slot> datastorage key) -> tracker code:
+--   "XelpudDoor"  door spot ID     -> npc_xelpuddoor
+--   "f01Right"    ExitID enum name -> its er_* code
+--   "room:Sidro"  NPC room         -> room_sidro
+local NPC_DOOR_ID_TO_CODE = {}
+for _, d in ipairs(NPC_DOORS or {}) do NPC_DOOR_ID_TO_CODE[d.id] = d.code end
+
+function NpcTokenToCode(token)
+    if type(token) ~= "string" then return nil end
+    local room = token:match("^room:(.+)$")
+    if room then
+        local r = NPC_ROOMS and NPC_ROOMS[room]
+        return r and r.code
+    end
+    if NPC_DOOR_ID_TO_CODE[token] then return NPC_DOOR_ID_TO_CODE[token] end
+    local id = NPC_EXIT_NAME_TO_ID and NPC_EXIT_NAME_TO_ID[token]
+    return id and EXIT_ID_TO_ER_CODE[id]
+end
+
 -- cost item stage indices (items/entrances.json):
 --   0=Untracked, then stage n+1 = n souls for n in 0-9
 local SOUL_AMOUNT_TO_STAGE = {}
@@ -707,6 +783,20 @@ function ApplySpoiler(entrance_pairs, soul_gate_pairs, decoupled)
         end
     end
 
+    -- NPC door shuffle: npc_door_map is read one way per entry. Coupled seeds
+    -- list both directions of a door<->entrance pair, so applying each entry
+    -- two-way is idempotent; links into a room are always one-way. Doors
+    -- missing from the map are vanilla, locked by RebuildVanillaEntrances.
+    local npc_map = _cached_slot_data and _cached_slot_data.npc_door_map
+    if type(npc_map) == "table" and NpcDoorsOn and NpcDoorsOn() then
+        for src, dst in pairs(npc_map) do
+            local a, b = NpcTokenToCode(src), NpcTokenToCode(dst)
+            if a and b and not ER_VANILLA[a] and not ER_VANILLA[b] then
+                ApplyPairing(a, b, one_way or not _link_is_coupled(a, b))
+            end
+        end
+    end
+
     -- ER_PAIRINGS was rewritten to `kept` at the top of this function. If the
     -- spoiler carried no pairs (or every pair was skipped as vanilla-locked) not
     -- a single ApplyPairing ran, so nothing has notified that the graph moved.
@@ -770,19 +860,36 @@ local function _link_quiet(a, b, touched, reported)
     end
 end
 
+-- NPC door edges reported this connection, token -> token (same tokens as
+-- slot_data.npc_door_map). Like _visited, kept while the toggle is off.
+local _npc_visited = {}
+
+-- Every reported link as { exit code, arrival code }, both sources merged.
+local function _visited_links()
+    local links = {}
+    for from_key, to_raw in pairs(_visited) do
+        local a = EXIT_ID_TO_ER_CODE[tonumber(from_key)]
+        local b = EXIT_ID_TO_ER_CODE[tonumber(to_raw)]
+        if a and b then links[#links + 1] = { a, b } end
+    end
+    if NpcDoorsOn and NpcDoorsOn() then
+        for src, dst in pairs(_npc_visited) do
+            local a, b = NpcTokenToCode(src), NpcTokenToCode(dst)
+            if a and b then links[#links + 1] = { a, b } end
+        end
+    end
+    return links
+end
+
 local function _apply_visited()
     if not _autotrack_on() then return end
     local touched = {}
     local any = false
     local reported = {}
-    for from_key, to_raw in pairs(_visited) do
-        local a = EXIT_ID_TO_ER_CODE[tonumber(from_key)]
-        local b = EXIT_ID_TO_ER_CODE[tonumber(to_raw)]
-        if a and b then reported[a] = b end
-    end
-    for from_key, to_raw in pairs(_visited) do
-        local a = EXIT_ID_TO_ER_CODE[tonumber(from_key)]
-        local b = EXIT_ID_TO_ER_CODE[tonumber(to_raw)]
+    local links = _visited_links()
+    for _, l in ipairs(links) do reported[l[1]] = l[2] end
+    for _, l in ipairs(links) do
+        local a, b = l[1], l[2]
         -- Vanilla-locked endpoints are already filled (and the mod never
         -- reports unshuffled exits anyway).
         if a and b and not ER_VANILLA[a] and not ER_VANILLA[b] then
@@ -800,7 +907,7 @@ local function _apply_visited()
     SuppressClicks(SUPPRESS_RESTORE_FRAMES)
     for code, _ in pairs(touched) do
         local obj = Tracker:FindObjectForCode(code)
-        if obj then obj.Active = ER_PAIRINGS[code] ~= nil end
+        if obj then obj.Active = _endpoint_active(code) end
     end
     -- Whole-table repaint: an "<- X" label can change on an untouched entrance.
     RefreshAllTargetOverlays()
@@ -820,13 +927,26 @@ function ApplyVisitedEntrances(map)
     _apply_visited()
 end
 
+-- NPC door edges: { "<source token>": "<target token>" }, merged the same way.
+function ApplyVisitedNpcDoors(map)
+    if type(map) ~= "table" then return end
+    for src, dst in pairs(map) do
+        if type(src) == "string" and type(dst) == "string" then _npc_visited[src] = dst end
+    end
+    _apply_visited()
+end
+
 -- New connection / new UAT run: forget the previous run's traversals. The
 -- pairings they produced stay (they are saved state like any other link).
 function ResetVisitedEntrances()
     _visited = {}
+    _npc_visited = {}
 end
 
 ScriptHost:AddWatchForCode("autotrack_entrances_watch", "setting_autotrack_entrances", function()
+    _apply_visited()
+end)
+ScriptHost:AddWatchForCode("autotrack_npc_doors_watch", "setting_npc_entrances", function()
     _apply_visited()
 end)
 
@@ -961,6 +1081,24 @@ local function _unlock_vanilla_pair(a, b)
     NotifyPairingsChanged()
 end
 
+-- NPC door -> its own room, one way (rooms have no exits). Whatever else was
+-- placed in front of that room, or behind that door, by hand is dropped.
+local function _lock_npc_vanilla(door, room)
+    if ER_PAIRINGS[door] == room and ER_VANILLA[door] then return end
+    if ER_PAIRINGS[door] and not ER_VANILLA[door] then UnlinkEntrance(door) end
+    _unlink_sources_of(room, door)
+    ApplyPairing(door, room, true)
+    ER_VANILLA[door] = true
+    ER_VANILLA[room] = true
+end
+
+local function _unlock_npc_vanilla(door, room)
+    if ER_PAIRINGS[door] == room then UnlinkEntrance(door) end
+    ER_VANILLA[door] = nil
+    ER_VANILLA[room] = nil
+    NotifyPairingsChanged()
+end
+
 local function _set_soul_cost(code, stage)
     local c = Tracker:FindObjectForCode("cost_" .. code)
     if c then c.CurrentStage = stage end
@@ -1064,6 +1202,21 @@ function RebuildVanillaEntrances()
                 _set_soul_cost(a, 0)
                 _set_soul_cost(b, 0)
             end
+        end
+    end
+
+    -- NPC door shuffle: a door spot missing from npc_door_map as a source is
+    -- vanilla (leads to its own room) -- every door in a Standard seed is
+    -- listed, and on a VoD start Xelpud and Nebur are pinned. Lock those one
+    -- way; release every NPC lock when the option is off.
+    local npc_on = _opt_on(slot, "npc_entrances") or _opt_on(opts, "npc_entrances")
+    local npc_map = type(slot.npc_door_map) == "table" and slot.npc_door_map or {}
+    for _, d in ipairs(NPC_DOORS or {}) do
+        local room = NPC_ROOMS[d.room].code
+        if npc_on and npc_map[d.id] == nil then
+            _lock_npc_vanilla(d.code, room)
+        elseif ER_VANILLA[d.code] then
+            _unlock_npc_vanilla(d.code, room)
         end
     end
 

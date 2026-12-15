@@ -127,21 +127,21 @@
                         "name": "Shop Slot 1",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(ACBottom) and (Has(Claydoll Suit) or (Has(Ice Cloak) and OrbCount(4)) or (Has(Ice Cloak) and OrbCount(2) and CanWarp))"
+                            "^$lm2_npc|loc:430223|CanReach(ACBottom) and (Has(Claydoll Suit) or (Has(Ice Cloak) and OrbCount(4)) or (Has(Ice Cloak) and OrbCount(2) and CanWarp))"
                         ]
                     },
                     {
                         "name": "Shop Slot 2",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(ACBottom) and (Has(Claydoll Suit) or (Has(Ice Cloak) and OrbCount(4)) or (Has(Ice Cloak) and OrbCount(2) and CanWarp))"
+                            "^$lm2_npc|loc:430224|CanReach(ACBottom) and (Has(Claydoll Suit) or (Has(Ice Cloak) and OrbCount(4)) or (Has(Ice Cloak) and OrbCount(2) and CanWarp))"
                         ]
                     },
                     {
                         "name": "Shop Slot 3",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(ACBottom) and (Has(Claydoll Suit) or (Has(Ice Cloak) and OrbCount(4)) or (Has(Ice Cloak) and OrbCount(2) and CanWarp))"
+                            "^$lm2_npc|loc:430225|CanReach(ACBottom) and (Has(Claydoll Suit) or (Has(Ice Cloak) and OrbCount(4)) or (Has(Ice Cloak) and OrbCount(2) and CanWarp))"
                         ]
                     },
                     {
@@ -151,12 +151,15 @@
                             "setting_glossanity_npc"
                         ],
                         "access_rules": [
-                            "^$lm2_logic|CanReach(ACBottom) and (Has(Claydoll Suit) or (Has(Ice Cloak) and OrbCount(4)) or (Has(Ice Cloak) and OrbCount(2) and CanWarp))"
+                            "^$lm2_npc|loc:432164|CanReach(ACBottom) and (Has(Claydoll Suit) or (Has(Ice Cloak) and OrbCount(4)) or (Has(Ice Cloak) and OrbCount(2) and CanWarp))"
                         ]
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(ACBottom)"
+                    "^$lm2_npc|room:Venum|CanReach(ACBottom)"
+                ],
+                "visibility_rules": [
+                    "$lm2_npc_off"
                 ]
             },
             {
@@ -998,14 +1001,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432161|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(ACBottom)"
+                    "^$lm2_npc|room:Pangu|CanReach(ACBottom)"
                 ],
                 "map_locations": [
                     {
@@ -1021,14 +1027,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432162|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(ACTablet)"
+                    "^$lm2_npc|room:Shennong|CanReach(ACTablet)"
                 ],
                 "map_locations": [
                     {
@@ -1044,14 +1053,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432163|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(ACWind)"
+                    "^$lm2_npc|room:Zhuanxu|CanReach(ACWind)"
                 ],
                 "map_locations": [
                     {

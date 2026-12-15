@@ -1,0 +1,8 @@
+[
+    {
+        "name": "NPC Rooms",
+        "location_size": 40,
+        "location_border_thickness": 2,
+        "img": "images/maps/npcrooms.png"
+    }
+]

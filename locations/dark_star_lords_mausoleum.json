@@ -271,21 +271,21 @@
                         "name": "Shop Slot 1",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(DSLMMain) and (Has(Feather))"
+                            "^$lm2_npc|loc:430238|CanReach(DSLMMain) and (Has(Feather))"
                         ]
                     },
                     {
                         "name": "Shop Slot 2",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(DSLMMain) and (Has(Feather))"
+                            "^$lm2_npc|loc:430239|CanReach(DSLMMain) and (Has(Feather))"
                         ]
                     },
                     {
                         "name": "Shop Slot 3",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(DSLMMain) and (Has(Feather))"
+                            "^$lm2_npc|loc:430240|CanReach(DSLMMain) and (Has(Feather))"
                         ]
                     },
                     {
@@ -295,9 +295,12 @@
                             "setting_glossanity_npc"
                         ],
                         "access_rules": [
-                            "^$lm2_logic|CanReach(DSLMMain) and (Has(Feather))"
+                            "^$lm2_npc|loc:432151|CanReach(DSLMMain) and (Has(Feather))"
                         ]
                     }
+                ],
+                "visibility_rules": [
+                    "$lm2_npc_off"
                 ]
             },
             {
@@ -317,7 +320,7 @@
                         "item_count": 1,
                         "hosted_item": "boss_money_fairy",
                         "access_rules": [
-                            "^$lm2_logic|CanReach(DSLMMain) and (((Has(Fairy Guild Pass) and Has(Freya's Pendant) and CanReach(Annwfn Main) and ((CanUse(Shuriken) or (OutOfLogic and Has(Shuriken))) or (CanUse(Rolling Shuriken) or (OutOfLogic and Has(Rolling Shuriken))) or (CanUse(Earth Spear) or (OutOfLogic and Has(Earth Spear))) or (CanUse(Chakram) or (OutOfLogic and Has(Chakram))) or (CanUse(Bomb) or (OutOfLogic and Has(Bomb))) or (CanUse(Pistol) or (OutOfLogic and Has(Pistol)))) and (Has(Gale Fibula) or CanStopTime)) or (TrickyLogic and (Has(Fairy Guild Pass) and Has(Freya's Pendant) and CanReach(Annwfn Main) and HorizontalAttack))))"
+                            "^$lm2_logic|CanReach(DSLMMain) and (Has(Fairy Guild Pass) and Has(Freya's Pendant) and CanReach(Annwfn Main) and HorizontalAttack)"
                         ]
                     },
                     {
@@ -327,9 +330,12 @@
                             "setting_glossanity_npc"
                         ],
                         "access_rules": [
-                            "^$lm2_logic|CanReach(DSLMMain) and (((((CanUse(Shuriken) or (OutOfLogic and Has(Shuriken))) or (CanUse(Rolling Shuriken) or (OutOfLogic and Has(Rolling Shuriken))) or (CanUse(Earth Spear) or (OutOfLogic and Has(Earth Spear))) or (CanUse(Chakram) or (OutOfLogic and Has(Chakram))) or (CanUse(Bomb) or (OutOfLogic and Has(Bomb))) or (CanUse(Pistol) or (OutOfLogic and Has(Pistol)))) and (Has(Gale Fibula) or CanStopTime)) or (TrickyLogic and HorizontalAttack)))"
+                            "^$lm2_npc|loc:432152|CanReach(DSLMMain) and (HorizontalAttack)"
                         ]
                     }
+                ],
+                "visibility_rules": [
+                    "$lm2_npc_off"
                 ]
             },
             {
@@ -381,12 +387,12 @@
                         "hosted_item": "cursed_430147",
                         "clear_as_group": false,
                         "access_rules": [
-                            "^$lm2_cursed|430147|CanReach(DSLMTop) and (SkullCount(1) and HorizontalAttack and (Has(Feather) or CanWarp or (CanReach(DSLMMain) and (CanUse(Bomb) or (OutOfLogic and Has(Bomb))))))"
+                            "^$lm2_npc_cursed|loc:430147|430147|CanReach(DSLMTop) and (SkullCount(1) and HorizontalAttack and (Has(Feather) or CanWarp or (CanReach(DSLMMain) and (CanUse(Bomb) or (OutOfLogic and Has(Bomb))))))"
                         ]
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(DSLMTop) and (SkullCount(1) and (Has(Feather) or CanWarp or (CanReach(DSLMMain) and (CanUse(Bomb) or (OutOfLogic and Has(Bomb))))))"
+                    "^$lm2_npc|loc:430147|CanReach(DSLMTop) and (SkullCount(1) and (Has(Feather) or CanWarp or (CanReach(DSLMMain) and (CanUse(Bomb) or (OutOfLogic and Has(Bomb))))))"
                 ]
             },
             {
@@ -417,12 +423,12 @@
                         "hosted_item": "cursed_430099",
                         "clear_as_group": false,
                         "access_rules": [
-                            "^$lm2_cursed|430099|CanReach(DSLMTop) and ((CanUse(Bomb) or (OutOfLogic and Has(Bomb))) and (Has(Feather) or CanWarp or CanReach(DSLMMain)))"
+                            "^$lm2_npc_cursed|loc:430099|430099|CanReach(DSLMTop) and ((CanUse(Bomb) or (OutOfLogic and Has(Bomb))) and (Has(Feather) or CanWarp or CanReach(DSLMMain)))"
                         ]
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(DSLMTop) and ((CanUse(Bomb) or (OutOfLogic and Has(Bomb))) and (Has(Feather) or CanWarp or CanReach(DSLMMain)))"
+                    "^$lm2_npc|loc:430099|CanReach(DSLMTop) and ((CanUse(Bomb) or (OutOfLogic and Has(Bomb))) and (Has(Feather) or CanWarp or CanReach(DSLMMain)))"
                 ]
             },
             {
@@ -976,14 +982,17 @@
                 "sections": [
                     {
                         "name": "Pot",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:430620|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
                     "setting_potsanity_rolling_shuriken"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(DSLMTop) and (HorizontalAttack and (Has(Feather) or CanWarp or (CanReach(DSLMMain) and (CanUse(Bomb) or (OutOfLogic and Has(Bomb))))))"
+                    "^$lm2_npc|loc:430620|CanReach(DSLMTop) and (HorizontalAttack and (Has(Feather) or CanWarp or (CanReach(DSLMMain) and (CanUse(Bomb) or (OutOfLogic and Has(Bomb))))))"
                 ]
             },
             {
@@ -999,14 +1008,17 @@
                 "sections": [
                     {
                         "name": "Pot",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:430636|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
                     "setting_potsanity_high_value"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(DSLMTop) and ((CanUse(Bomb) or (OutOfLogic and Has(Bomb))) and (Has(Feather) or CanWarp or CanReach(DSLMMain)))"
+                    "^$lm2_npc|loc:430636|CanReach(DSLMTop) and ((CanUse(Bomb) or (OutOfLogic and Has(Bomb))) and (Has(Feather) or CanWarp or CanReach(DSLMMain)))"
                 ]
             },
             {
@@ -1114,14 +1126,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432146|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_freestanding"
+                    "setting_glossanity_freestanding,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(DSLMMain) and (IsDead(Aten Ra))"
+                    "^$lm2_npc|room:AtenRaB|CanReach(DSLMMain) and (IsDead(Aten Ra))"
                 ]
             },
             {
@@ -1129,14 +1144,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432147|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(DSLMMain)"
+                    "^$lm2_npc|room:Set|CanReach(DSLMMain)"
                 ],
                 "map_locations": [
                     {
@@ -1152,14 +1170,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432148|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(DSLMTop) and (Has(Feather) or CanWarp)"
+                    "^$lm2_npc|room:Amunet|CanReach(DSLMTop) and (Has(Feather) or CanWarp)"
                 ],
                 "map_locations": [
                     {
@@ -1175,14 +1196,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432149|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(DSLMMain) and (Has(Feather))"
+                    "^$lm2_npc|room:Nun|CanReach(DSLMMain) and (Has(Feather))"
                 ],
                 "map_locations": [
                     {

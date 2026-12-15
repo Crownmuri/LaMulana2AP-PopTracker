@@ -100,21 +100,21 @@
                         "name": "Shop Slot 1",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(TSMain)"
+                            "^$lm2_npc|loc:430241|CanReach(TSMain)"
                         ]
                     },
                     {
                         "name": "Shop Slot 2",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(TSMain)"
+                            "^$lm2_npc|loc:430242|CanReach(TSMain)"
                         ]
                     },
                     {
                         "name": "Shop Slot 3",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(TSMain)"
+                            "^$lm2_npc|loc:430243|CanReach(TSMain)"
                         ]
                     },
                     {
@@ -124,12 +124,15 @@
                             "setting_glossanity_npc"
                         ],
                         "access_rules": [
-                            "^$lm2_logic|CanReach(TSMain)"
+                            "^$lm2_npc|loc:432112|CanReach(TSMain)"
                         ]
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(TSMain)"
+                    "^$lm2_npc|room:AshGeen|CanReach(TSMain)"
+                ],
+                "visibility_rules": [
+                    "$lm2_npc_off"
                 ]
             },
             {
@@ -950,14 +953,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432108|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(TSEntrance) and ((Has(Leather Whip) and (Has(Vajra) or Has(Spaulder))) or Has(Knife) or Has(Rapier) or Has(Axe) or Has(Katana) or (CanUse(Rolling Shuriken) or (OutOfLogic and Has(Rolling Shuriken))) or (CanUse(Earth Spear) or (OutOfLogic and Has(Earth Spear))) or (CanUse(Caltrops) or (OutOfLogic and Has(Caltrops))) or (CanUse(Chakram) or (OutOfLogic and Has(Chakram))) or (CanUse(Bomb) or (OutOfLogic and Has(Bomb))) or (CanReach(TSMain) and (CanUse(Flare Gun) or (OutOfLogic and Has(Flare Gun))) and HorizontalAttack))"
+                    "^$lm2_npc|room:KamiMusubi|CanReach(TSEntrance) and ((Has(Leather Whip) and (Has(Vajra) or Has(Spaulder))) or Has(Knife) or Has(Rapier) or Has(Axe) or Has(Katana) or (CanUse(Rolling Shuriken) or (OutOfLogic and Has(Rolling Shuriken))) or (CanUse(Earth Spear) or (OutOfLogic and Has(Earth Spear))) or (CanUse(Caltrops) or (OutOfLogic and Has(Caltrops))) or (CanUse(Chakram) or (OutOfLogic and Has(Chakram))) or (CanUse(Bomb) or (OutOfLogic and Has(Bomb))) or (CanReach(TSMain) and (CanUse(Flare Gun) or (OutOfLogic and Has(Flare Gun))) and HorizontalAttack))"
                 ],
                 "map_locations": [
                     {
@@ -973,14 +979,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432109|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(TSLeft)"
+                    "^$lm2_npc|room:Izanagi|CanReach(TSLeft)"
                 ],
                 "map_locations": [
                     {
@@ -996,14 +1005,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432110|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(TSBottom)"
+                    "^$lm2_npc|room:Shitateruhime|CanReach(TSBottom)"
                 ],
                 "map_locations": [
                     {
@@ -1019,14 +1031,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432111|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(TSBottom)"
+                    "^$lm2_npc|room:Amenotokotachi|CanReach(TSBottom)"
                 ],
                 "map_locations": [
                     {

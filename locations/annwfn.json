@@ -224,21 +224,21 @@
                         "name": "Shop Slot 1",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(AnnwfnMain) and ((IsDead(Kaliya) or Has(Feather)) and Has(Glove))"
+                            "^$lm2_npc|loc:430211|CanReach(AnnwfnMain) and ((IsDead(Kaliya) or Has(Feather)) and Has(Glove))"
                         ]
                     },
                     {
                         "name": "Shop Slot 2",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(AnnwfnMain) and ((IsDead(Kaliya) or Has(Feather)) and Has(Glove))"
+                            "^$lm2_npc|loc:430212|CanReach(AnnwfnMain) and ((IsDead(Kaliya) or Has(Feather)) and Has(Glove))"
                         ]
                     },
                     {
                         "name": "Shop Slot 3",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(AnnwfnMain) and ((IsDead(Kaliya) or Has(Feather)) and Has(Glove))"
+                            "^$lm2_npc|loc:430213|CanReach(AnnwfnMain) and ((IsDead(Kaliya) or Has(Feather)) and Has(Glove))"
                         ]
                     },
                     {
@@ -248,12 +248,15 @@
                             "setting_glossanity_npc"
                         ],
                         "access_rules": [
-                            "^$lm2_logic|CanReach(AnnwfnMain) and ((IsDead(Kaliya) or Has(Feather)) and Has(Glove))"
+                            "^$lm2_npc|loc:432027|CanReach(AnnwfnMain) and ((IsDead(Kaliya) or Has(Feather)) and Has(Glove))"
                         ]
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(AnnwfnMain)"
+                    "^$lm2_npc|room:Pym|CanReach(AnnwfnMain)"
+                ],
+                "visibility_rules": [
+                    "$lm2_npc_off"
                 ]
             },
             {
@@ -1019,14 +1022,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432026|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(AnnwfnMain)"
+                    "^$lm2_npc|room:Voluspa|CanReach(AnnwfnMain)"
                 ],
                 "map_locations": [
                     {

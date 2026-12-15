@@ -1,0 +1,44 @@
+{
+    "tabbed_maps_horizontal": {
+        "type": "tabbed",
+        "tabs": [
+            {
+                "title": "Full Map",
+                "content": {
+                    "type": "layout",
+                    "key": "full_map_content"
+                }
+            },
+            {
+                "title": "Individual Maps",
+                "content": {
+                    "type": "layout",
+                    "key": "individual_maps_layout"
+                }
+            },
+            {
+                "title": "Enemy Glossary",
+                "content": {
+                    "type": "layout",
+                    "key": "enemy_glossary_content"
+                }
+            },
+            {
+                "title": "NPC Rooms",
+                "content": {
+                    "type": "map",
+                    "maps": [
+                        "NPC Rooms"
+                    ]
+                }
+            },
+            {
+                "title": "References",
+                "content": {
+                    "type": "layout",
+                    "key": "references"
+                }
+            }
+        ]
+    }
+}

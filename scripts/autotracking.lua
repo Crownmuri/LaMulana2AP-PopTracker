@@ -401,10 +401,18 @@ end
 -- ============================================================
 
 local _entrances_key = nil
+-- NPC door shuffle edges: lamulana2_npc_doors_<team>_<slot> =
+-- { "<source token>": "<target token>", ... }, the same tokens as
+-- slot_data.npc_door_map (door ID, ExitID name or "room:<RoomID>"). One
+-- directed edge per first use; coupling is decided by the tracker.
+local _npc_doors_key = nil
 
 local function onEntrancesUpdate(key, value, old_value)
-    if key ~= _entrances_key then return end
-    if ApplyVisitedEntrances then ApplyVisitedEntrances(value) end
+    if key == _entrances_key then
+        if ApplyVisitedEntrances then ApplyVisitedEntrances(value) end
+    elseif key == _npc_doors_key then
+        if ApplyVisitedNpcDoors then ApplyVisitedNpcDoors(value) end
+    end
 end
 
 if AP_AVAILABLE then
@@ -414,13 +422,15 @@ Archipelago:AddSetReplyHandler("lm2_entrances_setreply", onEntrancesUpdate)
 Archipelago:AddClearHandler("lm2_entrances_subscribe", function()
     if ResetVisitedEntrances then ResetVisitedEntrances() end
     _entrances_key = nil
+    _npc_doors_key = nil
     if not ApplyVisitedEntrances then return end
     local team = Archipelago.TeamNumber
     local player = Archipelago.PlayerNumber
     if team == nil or player == nil then return end
     _entrances_key = string.format("lamulana2_entrances_%d_%d", team, player)
-    Archipelago:SetNotify({_entrances_key})
-    Archipelago:Get({_entrances_key})
+    _npc_doors_key = string.format("lamulana2_npc_doors_%d_%d", team, player)
+    Archipelago:SetNotify({_entrances_key, _npc_doors_key})
+    Archipelago:Get({_entrances_key, _npc_doors_key})
 end)
 end
 
@@ -1316,6 +1326,10 @@ function ApplySlotData(slot_data)
     -- seeds -> coupled. (options.full_random_entrances is now a 0/1/2 Choice,
     -- but this flag is the switch; nothing here reads full_random_entrances.)
     set_toggle("setting_decoupled_entrances", slot_data.decoupled_entrances or 0)
+    -- NPC door shuffle (ER variants only; the toggle does not exist elsewhere).
+    -- A bool, so normalised: set_toggle's tonumber() would read true as 0.
+    set_toggle("setting_npc_entrances",
+        (_opt_on(slot_data.npc_entrances) or _opt_on(_opts.npc_entrances)) and 1 or 0)
 
     -- Starting subweapon ammo. The apworld hands the player ammo for their
     -- starting subweapon from turn one, but it injects that straight into the
@@ -1604,7 +1618,10 @@ local function ApplyMapLayouts()
     local o = Tracker:FindObjectForCode("setting_oannesanity")
     local glossary = g and g.Active or false
     local dlc = o and o.Active or false
-    local state = tostring(glossary) .. "/" .. tostring(dlc)
+    -- NPC door shuffle (ER variants only): adds the NPC Rooms portrait map tab.
+    local n = Tracker:FindObjectForCode("setting_npc_entrances")
+    local npc = n and n.Active or false
+    local state = tostring(glossary) .. "/" .. tostring(dlc) .. "/" .. tostring(npc)
     if state == _maps_state then return end
     _maps_state = state
 
@@ -1631,6 +1648,16 @@ local function ApplyMapLayouts()
     else
         Tracker:AddLayouts("layouts/maps_glossary_off.json")
     end
+    -- Same tab bar plus "NPC Rooms" (generated from the two files above by
+    -- gen_npc_doors.py); only redefines tabbed_maps_horizontal, so it goes last.
+    if npc then
+        local er = ER_ASSET_PREFIX or ""
+        if glossary then
+            Tracker:AddLayouts(er .. "layouts/maps_tabs_npc.json")
+        else
+            Tracker:AddLayouts(er .. "layouts/maps_tabs_npc_glossary_off.json")
+        end
+    end
 end
 
 -- Set the correct initial state at load, then keep it in sync on change.
@@ -1639,6 +1666,9 @@ ScriptHost:AddWatchForCode("enemy_glossary_tab_watch", "setting_glossanity_enemy
     ApplyMapLayouts()
 end)
 ScriptHost:AddWatchForCode("oannesanity_maps_watch", "setting_oannesanity", function()
+    ApplyMapLayouts()
+end)
+ScriptHost:AddWatchForCode("npc_rooms_maps_watch", "setting_npc_entrances", function()
     ApplyMapLayouts()
 end)
 

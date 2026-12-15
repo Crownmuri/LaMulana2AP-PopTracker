@@ -9,6 +9,11 @@
                         "name": "Entrance",
                         "hosted_item": "er_altar_left_door__a_1",
                         "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_altar_left_door__a_1",
+                        "item_size": "200,16"
                     }
                 ],
                 "map_locations": [
@@ -44,6 +49,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_immortal_battlefield_left_altar_door__d_3",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_immortal_battlefield_left_altar_door__d_3",
                         "item_size": "200,16"
                     }
                 ],
@@ -81,6 +91,11 @@
                         "name": "Entrance",
                         "hosted_item": "er_altar_right_door__c_1",
                         "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_altar_right_door__c_1",
+                        "item_size": "200,16"
                     }
                 ],
                 "map_locations": [
@@ -116,6 +131,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_immortal_battlefield_right_altar_door__f_3",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_immortal_battlefield_right_altar_door__f_3",
                         "item_size": "200,16"
                     }
                 ],
@@ -153,6 +173,11 @@
                         "name": "Entrance",
                         "hosted_item": "er_ancient_chaos_gate__d_6",
                         "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_ancient_chaos_gate__d_6",
+                        "item_size": "200,16"
                     }
                 ],
                 "map_locations": [
@@ -188,6 +213,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_takamagahara_shrine_bottom_gate__c_7",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_takamagahara_shrine_bottom_gate__c_7",
                         "item_size": "200,16"
                     }
                 ],
@@ -225,6 +255,11 @@
                         "name": "Entrance",
                         "hosted_item": "er_annwfn_bifrost",
                         "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_annwfn_bifrost",
+                        "item_size": "200,16"
                     }
                 ],
                 "map_locations": [
@@ -260,6 +295,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_immortal_battlefield_bifrost_fall",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_immortal_battlefield_bifrost_fall",
                         "item_size": "200,16"
                     }
                 ],
@@ -297,6 +337,11 @@
                         "name": "Entrance",
                         "hosted_item": "er_annwfn_bottom_one_way_ladder__e_5",
                         "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_annwfn_bottom_one_way_ladder__e_5",
+                        "item_size": "200,16"
                     }
                 ],
                 "map_locations": [
@@ -332,6 +377,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_immortal_battlefield_cetus_up_ladder__f_1",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_immortal_battlefield_cetus_up_ladder__f_1",
                         "item_size": "200,16"
                     }
                 ],
@@ -369,6 +419,11 @@
                         "name": "Entrance",
                         "hosted_item": "er_annwfn_ladder_up__c_1",
                         "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_annwfn_ladder_up__c_1",
+                        "item_size": "200,16"
                     }
                 ],
                 "map_locations": [
@@ -404,6 +459,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_roots_of_yggdrasil_ladder_down__c_5",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_roots_of_yggdrasil_ladder_down__c_5",
                         "item_size": "200,16"
                     }
                 ],
@@ -441,6 +501,11 @@
                         "name": "Entrance",
                         "hosted_item": "er_annwfn_right_gate__g_4",
                         "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_annwfn_right_gate__g_4",
+                        "item_size": "200,16"
                     }
                 ],
                 "map_locations": [
@@ -476,6 +541,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_roots_of_yggdrasil_top_left_switch_gate__a_1",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_roots_of_yggdrasil_top_left_switch_gate__a_1",
                         "item_size": "200,16"
                     }
                 ],
@@ -513,6 +583,11 @@
                         "name": "Entrance",
                         "hosted_item": "er_cavern_left_door__a_1",
                         "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_cavern_left_door__a_1",
+                        "item_size": "200,16"
                     }
                 ],
                 "map_locations": [
@@ -548,6 +623,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_immortal_battlefield_right_door__h_4",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_immortal_battlefield_right_door__h_4",
                         "item_size": "200,16"
                     }
                 ],
@@ -585,6 +665,11 @@
                         "name": "Entrance",
                         "hosted_item": "er_cavern_right_door__d_1",
                         "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_cavern_right_door__d_1",
+                        "item_size": "200,16"
                     }
                 ],
                 "map_locations": [
@@ -620,6 +705,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_cliff__a_1",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_cliff__a_1",
                         "item_size": "200,16"
                     }
                 ],
@@ -657,6 +747,11 @@
                         "name": "Entrance",
                         "hosted_item": "er_dark_star_lord_s_mausoleum_gate__d_7",
                         "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_dark_star_lord_s_mausoleum_gate__d_7",
+                        "item_size": "200,16"
                     }
                 ],
                 "map_locations": [
@@ -692,6 +787,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_gate_of_the_dead_wedjat_gate__f_5",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_gate_of_the_dead_wedjat_gate__f_5",
                         "item_size": "200,16"
                     }
                 ],
@@ -729,6 +829,11 @@
                         "name": "Entrance",
                         "hosted_item": "er_dark_star_lord_s_mausoleum_pyramid",
                         "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_dark_star_lord_s_mausoleum_pyramid",
+                        "item_size": "200,16"
                     }
                 ],
                 "map_locations": [
@@ -764,6 +869,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_nibiru_spaceship",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_nibiru_spaceship",
                         "item_size": "200,16"
                     }
                 ],
@@ -801,6 +911,11 @@
                         "name": "Entrance",
                         "hosted_item": "er_divine_fortress_left_gate__a_3",
                         "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_divine_fortress_left_gate__a_3",
+                        "item_size": "200,16"
                     }
                 ],
                 "map_locations": [
@@ -837,6 +952,11 @@
                         "name": "Entrance",
                         "hosted_item": "er_valhalla_gate__a_2",
                         "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_valhalla_gate__a_2",
+                        "item_size": "200,16"
                     }
                 ],
                 "map_locations": [
@@ -872,6 +992,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_endless_corridor__c_1",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_endless_corridor__c_1",
                         "item_size": "200,16"
                     }
                 ],
@@ -916,6 +1041,11 @@
                         "name": "Entrance",
                         "hosted_item": "er_mausoleum_of_giants_left_door__a_5",
                         "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_mausoleum_of_giants_left_door__a_5",
+                        "item_size": "200,16"
                     }
                 ],
                 "map_locations": [
@@ -949,7 +1079,7 @@
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(MausoleumofGiantsRubble) and CanReach(Annwfn Main)"
+                    "^$lm2_logic|CanReach(MausoleumofGiantsRubble) and ExitLogic(er_mausoleum_of_giants_left_door__a_5)"
                 ]
             },
             {
@@ -958,6 +1088,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_gate_of_guidance_ladder_down__a_6",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_gate_of_guidance_ladder_down__a_6",
                         "item_size": "200,16"
                     }
                 ],
@@ -1002,6 +1137,11 @@
                         "name": "Entrance",
                         "hosted_item": "er_mausoleum_of_giants_ladder_up__a_1",
                         "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_mausoleum_of_giants_ladder_up__a_1",
+                        "item_size": "200,16"
                     }
                 ],
                 "map_locations": [
@@ -1044,6 +1184,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_gate_of_guidance_left_gate__a_3",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_gate_of_guidance_left_gate__a_3",
                         "item_size": "200,16"
                     }
                 ],
@@ -1088,6 +1233,11 @@
                         "name": "Entrance",
                         "hosted_item": "er_gate_of_illusion_left_gate__a_1",
                         "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_gate_of_illusion_left_gate__a_1",
+                        "item_size": "200,16"
                     }
                 ],
                 "map_locations": [
@@ -1130,6 +1280,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_gate_of_guidance_main_entrance__c_1",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_gate_of_guidance_main_entrance__c_1",
                         "item_size": "200,16"
                     }
                 ],
@@ -1174,6 +1329,11 @@
                         "name": "Entrance",
                         "hosted_item": "er_village_of_departure_main__f_5",
                         "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_village_of_departure_main__f_5",
+                        "item_size": "200,16"
                     }
                 ],
                 "map_locations": [
@@ -1207,7 +1367,7 @@
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(VoD)"
+                    "^$lm2_logic|CanReach(VoD) and ExitLogic(er_village_of_departure_main__f_5)"
                 ]
             },
             {
@@ -1216,6 +1376,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_gate_of_illusion_right_gate__c_1",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_gate_of_illusion_right_gate__c_1",
                         "item_size": "200,16"
                     }
                 ],
@@ -1260,6 +1425,11 @@
                         "name": "Entrance",
                         "hosted_item": "er_roots_of_yggdrasil_main_gate__d_4",
                         "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_roots_of_yggdrasil_main_gate__d_4",
+                        "item_size": "200,16"
                     }
                 ],
                 "map_locations": [
@@ -1295,6 +1465,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_hall_of_malice_gate__c_1",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_hall_of_malice_gate__c_1",
                         "item_size": "200,16"
                     }
                 ],
@@ -1332,6 +1507,11 @@
                         "name": "Entrance",
                         "hosted_item": "er_heavens_labyrinth_gate__d_1",
                         "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_heavens_labyrinth_gate__d_1",
+                        "item_size": "200,16"
                     }
                 ],
                 "map_locations": [
@@ -1367,6 +1547,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_heavens_labyrinth_monster_s_jaw",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_heavens_labyrinth_monster_s_jaw",
                         "item_size": "200,16"
                     }
                 ],
@@ -1404,6 +1589,11 @@
                         "name": "Entrance",
                         "hosted_item": "er_takamagahara_shrine_neck",
                         "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_takamagahara_shrine_neck",
+                        "item_size": "200,16"
                     }
                 ],
                 "map_locations": [
@@ -1439,6 +1629,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_icefire_treetop_fire_side_up_ladder__c_1",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_icefire_treetop_fire_side_up_ladder__c_1",
                         "item_size": "200,16"
                     }
                 ],
@@ -1476,6 +1671,11 @@
                         "name": "Entrance",
                         "hosted_item": "er_immortal_battlefield_down_ladder_near_spinning_wheel__d_7",
                         "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_immortal_battlefield_down_ladder_near_spinning_wheel__d_7",
+                        "item_size": "200,16"
                     }
                 ],
                 "map_locations": [
@@ -1511,6 +1711,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_icefire_treetop_ice_side_left_ladder__f_1",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_icefire_treetop_ice_side_left_ladder__f_1",
                         "item_size": "200,16"
                     }
                 ],
@@ -1548,6 +1753,11 @@
                         "name": "Entrance",
                         "hosted_item": "er_immortal_battlefield_moon_altar_hallway__g_7",
                         "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_immortal_battlefield_moon_altar_hallway__g_7",
+                        "item_size": "200,16"
                     }
                 ],
                 "map_locations": [
@@ -1583,6 +1793,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_icefire_treetop_ice_side_right_ladder__f_1",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_icefire_treetop_ice_side_right_ladder__f_1",
                         "item_size": "200,16"
                     }
                 ],
@@ -1620,6 +1835,11 @@
                         "name": "Entrance",
                         "hosted_item": "er_immortal_battlefield_alviss_down_ladder__g_7",
                         "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_immortal_battlefield_alviss_down_ladder__g_7",
+                        "item_size": "200,16"
                     }
                 ],
                 "map_locations": [
@@ -1655,6 +1875,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_icefire_treetop_middle_gate__d_3",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_icefire_treetop_middle_gate__d_3",
                         "item_size": "200,16"
                     }
                 ],
@@ -1692,6 +1917,11 @@
                         "name": "Entrance",
                         "hosted_item": "er_roots_of_yggdrasil_top_middle_nidhogg_gate__d_1",
                         "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_roots_of_yggdrasil_top_middle_nidhogg_gate__d_1",
+                        "item_size": "200,16"
                     }
                 ],
                 "map_locations": [
@@ -1727,6 +1957,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_immortal_battlefield_left_gate__a_6",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_immortal_battlefield_left_gate__a_6",
                         "item_size": "200,16"
                     }
                 ],
@@ -1764,6 +1999,11 @@
                         "name": "Entrance",
                         "hosted_item": "er_roots_of_yggdrasil_top_right_birth_gate__g_1",
                         "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_roots_of_yggdrasil_top_right_birth_gate__g_1",
+                        "item_size": "200,16"
                     }
                 ],
                 "map_locations": [
@@ -1799,6 +2039,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_inferno_cavern__b_1",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_inferno_cavern__b_1",
                         "item_size": "200,16"
                     }
                 ],
@@ -1843,6 +2088,11 @@
                         "name": "Entrance",
                         "hosted_item": "er_village_of_departure_ladder_down__f_3",
                         "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_village_of_departure_ladder_down__f_3",
+                        "item_size": "200,16"
                     }
                 ],
                 "map_locations": [
@@ -1886,6 +2136,11 @@
                         "name": "Entrance",
                         "hosted_item": "er_shrine_of_the_frost_giants_backside_gate__b_2",
                         "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_shrine_of_the_frost_giants_backside_gate__b_2",
+                        "item_size": "200,16"
                     }
                 ],
                 "map_locations": [
@@ -1922,6 +2177,11 @@
                         "name": "Entrance",
                         "hosted_item": "er_shrine_of_the_frost_giants_bergelmir_gate__b_4",
                         "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_shrine_of_the_frost_giants_bergelmir_gate__b_4",
+                        "item_size": "200,16"
                     }
                 ],
                 "map_locations": [
@@ -1957,6 +2217,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_starting_area",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_starting_area",
                         "item_size": "200,16"
                     }
                 ],
@@ -2001,6 +2266,11 @@
                         "name": "Entrance",
                         "hosted_item": "er_village_of_departure_next_to_xelpud",
                         "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_village_of_departure_next_to_xelpud",
+                        "item_size": "200,16"
                     }
                 ],
                 "map_locations": [
@@ -2043,6 +2313,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_immortal_battlefield_spiral_boat_soul_gate_d_4",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_immortal_battlefield_spiral_boat_soul_gate_d_4",
                         "item_size": "200,16"
                     },
                     {
@@ -2093,6 +2368,11 @@
                         "item_size": "200,16"
                     },
                     {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_hall_of_malice_soul_gate__d_3",
+                        "item_size": "200,16"
+                    },
+                    {
                         "name": "Required Souls",
                         "hosted_item": "cost_er_hall_of_malice_soul_gate__d_3"
                     }
@@ -2137,6 +2417,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_heavens_labyrinth_soul_gate__e_5",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_heavens_labyrinth_soul_gate__e_5",
                         "item_size": "200,16"
                     },
                     {
@@ -2187,6 +2472,11 @@
                         "item_size": "200,16"
                     },
                     {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_icefire_treetop_under_ratatoskr_soul_gate__g_3",
+                        "item_size": "200,16"
+                    },
+                    {
                         "name": "Required Souls",
                         "hosted_item": "cost_er_icefire_treetop_under_ratatoskr_soul_gate__g_3"
                     }
@@ -2231,6 +2521,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_takamagahara_shrine_top_main_soul_gate__d_1",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_takamagahara_shrine_top_main_soul_gate__d_1",
                         "item_size": "200,16"
                     },
                     {
@@ -2281,6 +2576,11 @@
                         "item_size": "200,16"
                     },
                     {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_immortal_battlefield_bottom_left_gate__b_7",
+                        "item_size": "200,16"
+                    },
+                    {
                         "name": "Required Souls",
                         "hosted_item": "cost_er_immortal_battlefield_bottom_left_gate__b_7"
                     }
@@ -2325,6 +2625,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_divine_fortress_soul_gate__c_5",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_divine_fortress_soul_gate__c_5",
                         "item_size": "200,16"
                     },
                     {
@@ -2375,6 +2680,11 @@
                         "item_size": "200,16"
                     },
                     {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_roots_of_yggdrasil_bottom_soul_gate__d_6",
+                        "item_size": "200,16"
+                    },
+                    {
                         "name": "Required Souls",
                         "hosted_item": "cost_er_roots_of_yggdrasil_bottom_soul_gate__d_6"
                     }
@@ -2419,6 +2729,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_ancient_chaos_soul_gate__c_1",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_ancient_chaos_soul_gate__c_1",
                         "item_size": "200,16"
                     },
                     {
@@ -2469,6 +2784,11 @@
                         "item_size": "200,16"
                     },
                     {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_takamagahara_shrine_belial_soul_gate__b_1",
+                        "item_size": "200,16"
+                    },
+                    {
                         "name": "Required Souls",
                         "hosted_item": "cost_er_takamagahara_shrine_belial_soul_gate__b_1"
                     }
@@ -2513,6 +2833,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_immortal_battlefield_top_right_gate__h_2",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_immortal_battlefield_top_right_gate__h_2",
                         "item_size": "200,16"
                     },
                     {
@@ -2563,6 +2888,11 @@
                         "item_size": "200,16"
                     },
                     {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_gate_of_the_dead_soul_gate__c_4",
+                        "item_size": "200,16"
+                    },
+                    {
                         "name": "Required Souls",
                         "hosted_item": "cost_er_gate_of_the_dead_soul_gate__c_4"
                     }
@@ -2607,6 +2937,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_shrine_of_the_frost_giants_main_soul_gate__e_4",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_shrine_of_the_frost_giants_main_soul_gate__e_4",
                         "item_size": "200,16"
                     },
                     {
@@ -2657,6 +2992,11 @@
                         "item_size": "200,16"
                     },
                     {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_annwfn_soul_gate__a_4",
+                        "item_size": "200,16"
+                    },
+                    {
                         "name": "Required Souls",
                         "hosted_item": "cost_er_annwfn_soul_gate__a_4"
                     }
@@ -2701,6 +3041,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_shrine_of_the_frost_giants_balor_soul_gate__e_1",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_shrine_of_the_frost_giants_balor_soul_gate__e_1",
                         "item_size": "200,16"
                     },
                     {
@@ -2751,6 +3096,11 @@
                         "item_size": "200,16"
                     },
                     {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_valhalla_soul_gate__e_2",
+                        "item_size": "200,16"
+                    },
+                    {
                         "name": "Required Souls",
                         "hosted_item": "cost_er_valhalla_soul_gate__e_2"
                     }
@@ -2795,6 +3145,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_icefire_treetop_vidofnir_soul_gate__d_6",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_icefire_treetop_vidofnir_soul_gate__d_6",
                         "item_size": "200,16"
                     },
                     {
@@ -2845,6 +3200,11 @@
                         "item_size": "200,16"
                     },
                     {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_eternal_prison_gloom_soul_gate__d_2",
+                        "item_size": "200,16"
+                    },
+                    {
                         "name": "Required Souls",
                         "hosted_item": "cost_er_eternal_prison_gloom_soul_gate__d_2"
                     }
@@ -2890,6 +3250,11 @@
                         "name": "Entrance",
                         "hosted_item": "er_gate_of_guidance_right_ladder__e_2",
                         "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_gate_of_guidance_right_ladder__e_2",
+                        "item_size": "200,16"
                     }
                 ],
                 "map_locations": [
@@ -2918,6 +3283,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_spring_in_the_sky_ladder_down__a_6",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_spring_in_the_sky_ladder_down__a_6",
                         "item_size": "200,16"
                     }
                 ],
@@ -2948,6 +3318,11 @@
                         "name": "Entrance",
                         "hosted_item": "er_spring_in_the_sky_ladder_up__c_1",
                         "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_spring_in_the_sky_ladder_up__c_1",
+                        "item_size": "200,16"
                     }
                 ],
                 "map_locations": [
@@ -2976,6 +3351,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_tower_of_oannes_left_a_ladder_down__b_16",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_tower_of_oannes_left_a_ladder_down__b_16",
                         "item_size": "200,16"
                     }
                 ],
@@ -3006,6 +3386,11 @@
                         "name": "Entrance",
                         "hosted_item": "er_tower_of_oannes_left_a_bottom_gate__c_15",
                         "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_tower_of_oannes_left_a_bottom_gate__c_15",
+                        "item_size": "200,16"
                     }
                 ],
                 "map_locations": [
@@ -3034,6 +3419,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_bailey_bottom_gate__a_11",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_bailey_bottom_gate__a_11",
                         "item_size": "200,16"
                     }
                 ],
@@ -3064,6 +3454,11 @@
                         "name": "Entrance",
                         "hosted_item": "er_tower_of_oannes_left_a_top_gate__c_10",
                         "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_tower_of_oannes_left_a_top_gate__c_10",
+                        "item_size": "200,16"
                     }
                 ],
                 "map_locations": [
@@ -3092,6 +3487,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_bailey_level_1_lower_gate__a_6",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_bailey_level_1_lower_gate__a_6",
                         "item_size": "200,16"
                     }
                 ],
@@ -3122,6 +3522,11 @@
                         "name": "Entrance",
                         "hosted_item": "er_tower_of_oannes_left_b_bottom_gate__c_9",
                         "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_tower_of_oannes_left_b_bottom_gate__c_9",
+                        "item_size": "200,16"
                     }
                 ],
                 "map_locations": [
@@ -3150,6 +3555,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_bailey_level_1_upper_gate__a_5",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_bailey_level_1_upper_gate__a_5",
                         "item_size": "200,16"
                     }
                 ],
@@ -3180,6 +3590,11 @@
                         "name": "Entrance",
                         "hosted_item": "er_tower_of_oannes_left_b_top_gate__c_7",
                         "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_tower_of_oannes_left_b_top_gate__c_7",
+                        "item_size": "200,16"
                     }
                 ],
                 "map_locations": [
@@ -3208,6 +3623,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_bailey_level_2_lower_gate__a_3",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_bailey_level_2_lower_gate__a_3",
                         "item_size": "200,16"
                     }
                 ],
@@ -3238,6 +3658,11 @@
                         "name": "Entrance",
                         "hosted_item": "er_tower_of_oannes_left_c_bottom_gate__c_6",
                         "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_tower_of_oannes_left_c_bottom_gate__c_6",
+                        "item_size": "200,16"
                     }
                 ],
                 "map_locations": [
@@ -3266,6 +3691,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_bailey_level_2_upper_gate__a_3",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_bailey_level_2_upper_gate__a_3",
                         "item_size": "200,16"
                     }
                 ],
@@ -3296,6 +3726,11 @@
                         "name": "Entrance",
                         "hosted_item": "er_tower_of_oannes_left_c_top_gate__c_5",
                         "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_tower_of_oannes_left_c_top_gate__c_5",
+                        "item_size": "200,16"
                     }
                 ],
                 "map_locations": [
@@ -3324,6 +3759,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_bailey_level_3_gate__a_1",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_bailey_level_3_gate__a_1",
                         "item_size": "200,16"
                     }
                 ],
@@ -3354,6 +3794,11 @@
                         "name": "Entrance",
                         "hosted_item": "er_tower_of_oannes_right_entrance_gate__d_12",
                         "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_tower_of_oannes_right_entrance_gate__d_12",
+                        "item_size": "200,16"
                     }
                 ],
                 "map_locations": [
@@ -3382,6 +3827,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_bailey_right_gate__f_8",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_bailey_right_gate__f_8",
                         "item_size": "200,16"
                     }
                 ],
@@ -3412,6 +3862,11 @@
                         "name": "Entrance",
                         "hosted_item": "er_tower_of_oannes_fish_slime_zero_escape__c_1",
                         "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_tower_of_oannes_fish_slime_zero_escape__c_1",
+                        "item_size": "200,16"
                     }
                 ],
                 "map_locations": [
@@ -3440,6 +3895,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_tower_of_oannes_moving_tiles_escape__d_10",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_tower_of_oannes_moving_tiles_escape__d_10",
                         "item_size": "200,16"
                     }
                 ],
@@ -3470,6 +3930,11 @@
                         "name": "Entrance",
                         "hosted_item": "er_tower_of_oannes_evil_fish_crystal_escape__e_6",
                         "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_tower_of_oannes_evil_fish_crystal_escape__e_6",
+                        "item_size": "200,16"
                     }
                 ],
                 "map_locations": [
@@ -3498,6 +3963,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_bailey_left_gyonin_drop__b_1",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_bailey_left_gyonin_drop__b_1",
                         "item_size": "200,16"
                     }
                 ],
@@ -3528,6 +3998,11 @@
                         "name": "Entrance",
                         "hosted_item": "er_bailey_right_one_way_exit_slide__e_6",
                         "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_bailey_right_one_way_exit_slide__e_6",
+                        "item_size": "200,16"
                     }
                 ],
                 "map_locations": [
@@ -3556,6 +4031,11 @@
                     {
                         "name": "Entrance",
                         "hosted_item": "er_bailey_right_gyonin_drop__e_1",
+                        "item_size": "200,16"
+                    },
+                    {
+                        "name": "Leads to",
+                        "hosted_item": "target_er_bailey_right_gyonin_drop__e_1",
                         "item_size": "200,16"
                     }
                 ],

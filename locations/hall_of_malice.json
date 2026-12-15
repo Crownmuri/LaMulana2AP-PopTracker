@@ -77,21 +77,21 @@
                         "name": "Shop Slot 1",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(HoMRight) and (Has(Claydoll Suit))"
+                            "^$lm2_npc|loc:430244|CanReach(HoMRight) and (Has(Claydoll Suit))"
                         ]
                     },
                     {
                         "name": "Shop Slot 2",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(HoMRight) and (Has(Claydoll Suit))"
+                            "^$lm2_npc|loc:430245|CanReach(HoMRight) and (Has(Claydoll Suit))"
                         ]
                     },
                     {
                         "name": "Shop Slot 3",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(HoMRight) and (Has(Claydoll Suit))"
+                            "^$lm2_npc|loc:430246|CanReach(HoMRight) and (Has(Claydoll Suit))"
                         ]
                     },
                     {
@@ -101,12 +101,15 @@
                             "setting_glossanity_npc"
                         ],
                         "access_rules": [
-                            "^$lm2_logic|CanReach(HoMRight) and (Has(Claydoll Suit))"
+                            "^$lm2_npc|loc:432184|CanReach(HoMRight) and (Has(Claydoll Suit))"
                         ]
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(HoMRight)"
+                    "^$lm2_npc|room:Fairylan|CanReach(HoMRight)"
+                ],
+                "visibility_rules": [
+                    "$lm2_npc_off"
                 ]
             },
             {
@@ -173,12 +176,12 @@
                         "hosted_item": "cursed_430150",
                         "clear_as_group": false,
                         "access_rules": [
-                            "^$lm2_cursed|430150|CanReach(HoMAwoken) and (IsDead(HoM Right Path) and Has(Death Sigil))"
+                            "^$lm2_npc_cursed|loc:430150|430150|CanReach(HoMAwoken) and (IsDead(HoM Right Path) and Has(Death Sigil))"
                         ]
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(HoMAwoken) and (IsDead(HoM Right Path) and Has(Death Sigil))"
+                    "^$lm2_npc|loc:430150|CanReach(HoMAwoken) and (IsDead(HoM Right Path) and Has(Death Sigil))"
                 ]
             },
             {
@@ -937,14 +940,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432181|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(HoMLeft)"
+                    "^$lm2_npc|room:Eurytus|CanReach(HoMLeft)"
                 ],
                 "map_locations": [
                     {
@@ -960,14 +966,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432182|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(HoMLeft)"
+                    "^$lm2_npc|room:Porphyrion|CanReach(HoMLeft)"
                 ],
                 "map_locations": [
                     {
@@ -983,14 +992,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432183|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(HoMAwoken) and (IsDead(HoM Right Path))"
+                    "^$lm2_npc|room:Alcyoneus|CanReach(HoMAwoken) and (IsDead(HoM Right Path))"
                 ],
                 "map_locations": [
                     {

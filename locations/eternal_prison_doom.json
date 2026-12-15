@@ -134,18 +134,27 @@
                 "sections": [
                     {
                         "name": "Anubis Trials",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:430191|True"
+                        ]
                     },
                     {
                         "name": "NPC Glossary (Osiris)",
                         "item_count": 1,
                         "visibility_rules": [
                             "setting_glossanity_npc"
+                        ],
+                        "access_rules": [
+                            "^$lm2_npc|loc:432202|True"
                         ]
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(EPDMain) and (Has(Maat's Feather) and Has(Djed Pillar) and (Has(Claydoll Suit) or (Has(Ice Cloak) and OrbCount(1))) and (Has(Feather) or (CanReach(EPDEntrance) and CanReach(EPG))) and (Has(Gale Fibula) or CanStopTime or TrickyLogic or CanReach(EPG)) and (MeleeAttack or Has(Claydoll Suit)))"
+                    "^$lm2_npc|room:Osiris|CanReach(EPDMain) and (Has(Maat's Feather) and Has(Djed Pillar) and (Has(Claydoll Suit) or (Has(Ice Cloak) and OrbCount(1))) and (Has(Feather) or (CanReach(EPDEntrance) and CanReach(EPG))) and (Has(Gale Fibula) or CanStopTime or TrickyLogic or CanReach(EPG)) and (MeleeAttack or Has(Claydoll Suit)))"
+                ],
+                "visibility_rules": [
+                    "$lm2_npc_off"
                 ]
             },
             {
@@ -620,14 +629,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432200|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(EPDMain)"
+                    "^$lm2_npc|room:Neti|CanReach(EPDMain)"
                 ],
                 "map_locations": [
                     {
@@ -643,14 +655,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432201|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(EPDMain) and ((Has(Maat's Feather) or Has(Claydoll Suit)) and HorizontalAttack)"
+                    "^$lm2_npc|room:Anubis|CanReach(EPDMain) and ((Has(Maat's Feather) or Has(Claydoll Suit)) and HorizontalAttack)"
                 ],
                 "map_locations": [
                     {

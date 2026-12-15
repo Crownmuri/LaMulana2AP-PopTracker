@@ -10,6 +10,13 @@
                 }
             },
             {
+                "title": "NPC Doors",
+                "content": {
+                    "type": "layout",
+                    "key": "npc_doors_layout"
+                }
+            },
+            {
                 "title": "Escape Sequence",
                 "content": {
                     "type": "layout",

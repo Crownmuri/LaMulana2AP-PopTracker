@@ -1,0 +1,2382 @@
+[
+    {
+        "name": "NPC Door Shuffle",
+        "type": "toggle",
+        "codes": "setting_npc_entrances",
+        "img": "images/npc.png"
+    },
+    {
+        "name": "RoY Ve (E-6)",
+        "type": "toggle",
+        "codes": "npc_vedoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_vedoor.png"
+    },
+    {
+        "name": "Target for RoY Ve (E-6)",
+        "type": "static",
+        "codes": "target_npc_vedoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "RoY Vili (E-4)",
+        "type": "toggle",
+        "codes": "npc_vilidoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_vilidoor.png"
+    },
+    {
+        "name": "Target for RoY Vili (E-4)",
+        "type": "static",
+        "codes": "target_npc_vilidoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "RoY Sigyn (B-3)",
+        "type": "toggle",
+        "codes": "npc_sigyndoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_sigyndoor.png"
+    },
+    {
+        "name": "Target for RoY Sigyn (B-3)",
+        "type": "static",
+        "codes": "target_npc_sigyndoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "RoY Korobock (C-5)",
+        "type": "toggle",
+        "codes": "npc_korobockdoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_korobockdoor.png"
+    },
+    {
+        "name": "Target for RoY Korobock (C-5)",
+        "type": "static",
+        "codes": "target_npc_korobockdoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "VoD Xelpud (D-4)",
+        "type": "toggle",
+        "codes": "npc_xelpuddoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_xelpuddoor.png"
+    },
+    {
+        "name": "Target for VoD Xelpud (D-4)",
+        "type": "static",
+        "codes": "target_npc_xelpuddoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "VoD Nebur (C-4)",
+        "type": "toggle",
+        "codes": "npc_neburdoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_neburdoor.png"
+    },
+    {
+        "name": "Target for VoD Nebur (C-4)",
+        "type": "static",
+        "codes": "target_npc_neburdoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "VoD Alsedana (B-3)",
+        "type": "toggle",
+        "codes": "npc_alsedanagiltoriyodoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_alsedanagiltoriyodoor.png"
+    },
+    {
+        "name": "Target for VoD Alsedana (B-3)",
+        "type": "static",
+        "codes": "target_npc_alsedanagiltoriyodoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "VoD Modro (E-4)",
+        "type": "toggle",
+        "codes": "npc_modrodoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_modrodoor.png"
+    },
+    {
+        "name": "Target for VoD Modro (E-4)",
+        "type": "static",
+        "codes": "target_npc_modrodoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "VoD Sidro (E-4)",
+        "type": "toggle",
+        "codes": "npc_sidrodoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_sidrodoor.png"
+    },
+    {
+        "name": "Target for VoD Sidro (E-4)",
+        "type": "static",
+        "codes": "target_npc_sidrodoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Ann Frey (B-2)",
+        "type": "toggle",
+        "codes": "npc_freyrdoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_freyrdoor.png"
+    },
+    {
+        "name": "Target for Ann Frey (B-2)",
+        "type": "static",
+        "codes": "target_npc_freyrdoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Ann Pym (D-1)",
+        "type": "toggle",
+        "codes": "npc_pymdoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_pymdoor.png"
+    },
+    {
+        "name": "Target for Ann Pym (D-1)",
+        "type": "static",
+        "codes": "target_npc_pymdoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Ann Voluspa (D-4)",
+        "type": "toggle",
+        "codes": "npc_voluspadoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_voluspadoor.png"
+    },
+    {
+        "name": "Target for Ann Voluspa (D-4)",
+        "type": "static",
+        "codes": "target_npc_voluspadoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "IB Peibalusa (E-1)",
+        "type": "toggle",
+        "codes": "npc_peibalusadoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_peibalusadoor.png"
+    },
+    {
+        "name": "Target for IB Peibalusa (E-1)",
+        "type": "static",
+        "codes": "target_npc_peibalusadoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "IB Yama (E-6)",
+        "type": "toggle",
+        "codes": "npc_yamadoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_yamadoor.png"
+    },
+    {
+        "name": "Target for IB Yama (E-6)",
+        "type": "static",
+        "codes": "target_npc_yamadoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "IB Soma (F-2)",
+        "type": "toggle",
+        "codes": "npc_somadoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_somadoor.png"
+    },
+    {
+        "name": "Target for IB Soma (F-2)",
+        "type": "static",
+        "codes": "target_npc_somadoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "IB Mulbruk (G-3)",
+        "type": "toggle",
+        "codes": "npc_mulbrukdoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_mulbrukdoor.png"
+    },
+    {
+        "name": "Target for IB Mulbruk (G-3)",
+        "type": "static",
+        "codes": "target_npc_mulbrukdoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "IB Kubera (B-2)",
+        "type": "toggle",
+        "codes": "npc_kuberadoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_kuberadoor.png"
+    },
+    {
+        "name": "Target for IB Kubera (B-2)",
+        "type": "static",
+        "codes": "target_npc_kuberadoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "IB Alviss (G-7)",
+        "type": "toggle",
+        "codes": "npc_alvissdoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_alvissdoor.png"
+    },
+    {
+        "name": "Target for IB Alviss (G-7)",
+        "type": "static",
+        "codes": "target_npc_alvissdoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "IB Hiro Roderick (G-6)",
+        "type": "toggle",
+        "codes": "npc_hiroroderickdoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_hiroroderickdoor.png"
+    },
+    {
+        "name": "Target for IB Hiro Roderick (G-6)",
+        "type": "static",
+        "codes": "target_npc_hiroroderickdoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "IT Bounce Shot (D-4)",
+        "type": "toggle",
+        "codes": "npc_flash6door",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_flash6door.png"
+    },
+    {
+        "name": "Target for IT Bounce Shot (D-4)",
+        "type": "static",
+        "codes": "target_npc_flash6door",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "IT Miracle Witch (D-4)",
+        "type": "toggle",
+        "codes": "npc_flash8door",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_flash8door.png"
+    },
+    {
+        "name": "Target for IT Miracle Witch (D-4)",
+        "type": "static",
+        "codes": "target_npc_flash8door",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "IT Rose & Camellia (D-4)",
+        "type": "toggle",
+        "codes": "npc_flash2door",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_flash2door.png"
+    },
+    {
+        "name": "Target for IT Rose & Camellia (D-4)",
+        "type": "static",
+        "codes": "target_npc_flash2door",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "IT Death Village (D-4)",
+        "type": "toggle",
+        "codes": "npc_flash1door",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_flash1door.png"
+    },
+    {
+        "name": "Target for IT Death Village (D-4)",
+        "type": "static",
+        "codes": "target_npc_flash1door",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "IT BTK (A-1)",
+        "type": "toggle",
+        "codes": "npc_btkdoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_btkdoor.png"
+    },
+    {
+        "name": "Target for IT BTK (A-1)",
+        "type": "static",
+        "codes": "target_npc_btkdoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "IT Mekuri Master (D-4)",
+        "type": "toggle",
+        "codes": "npc_flash5door",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_flash5door.png"
+    },
+    {
+        "name": "Target for IT Mekuri Master (D-4)",
+        "type": "static",
+        "codes": "target_npc_flash5door",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "IT Space Capstar (D-4)",
+        "type": "toggle",
+        "codes": "npc_flash4door",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_flash4door.png"
+    },
+    {
+        "name": "Target for IT Space Capstar (D-4)",
+        "type": "static",
+        "codes": "target_npc_flash4door",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "IT Sinmara (C-3)",
+        "type": "toggle",
+        "codes": "npc_sinmaradoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_sinmaradoor.png"
+    },
+    {
+        "name": "Target for IT Sinmara (C-3)",
+        "type": "static",
+        "codes": "target_npc_sinmaradoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "IT Inanna (F-3)",
+        "type": "toggle",
+        "codes": "npc_inannadoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_inannadoor.png"
+    },
+    {
+        "name": "Target for IT Inanna (F-3)",
+        "type": "static",
+        "codes": "target_npc_inannadoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "IT Modgud (E-1)",
+        "type": "toggle",
+        "codes": "npc_modguddoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_modguddoor.png"
+    },
+    {
+        "name": "Target for IT Modgud (E-1)",
+        "type": "static",
+        "codes": "target_npc_modguddoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "IT FDC (D-4)",
+        "type": "toggle",
+        "codes": "npc_flash7door",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_flash7door.png"
+    },
+    {
+        "name": "Target for IT FDC (D-4)",
+        "type": "static",
+        "codes": "target_npc_flash7door",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "IT Lonely House (D-4)",
+        "type": "toggle",
+        "codes": "npc_flash3door",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_flash3door.png"
+    },
+    {
+        "name": "Target for IT Lonely House (D-4)",
+        "type": "static",
+        "codes": "target_npc_flash3door",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "IT Mino (C-4)",
+        "type": "toggle",
+        "codes": "npc_minodoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_minodoor.png"
+    },
+    {
+        "name": "Target for IT Mino (C-4)",
+        "type": "static",
+        "codes": "target_npc_minodoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "DF Shuhoka (B-5)",
+        "type": "toggle",
+        "codes": "npc_shuhokadoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_shuhokadoor.png"
+    },
+    {
+        "name": "Target for DF Shuhoka (B-5)",
+        "type": "static",
+        "codes": "target_npc_shuhokadoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "DF Brokkr (A-3)",
+        "type": "toggle",
+        "codes": "npc_brokkrdoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_brokkrdoor.png"
+    },
+    {
+        "name": "Target for DF Brokkr (A-3)",
+        "type": "static",
+        "codes": "target_npc_brokkrdoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "DF Eitri (A-3)",
+        "type": "toggle",
+        "codes": "npc_eitridoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_eitridoor.png"
+    },
+    {
+        "name": "Target for DF Eitri (A-3)",
+        "type": "static",
+        "codes": "target_npc_eitridoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "DF Hermod (D-4)",
+        "type": "toggle",
+        "codes": "npc_hermoddoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_hermoddoor.png"
+    },
+    {
+        "name": "Target for DF Hermod (D-4)",
+        "type": "static",
+        "codes": "target_npc_hermoddoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "DF Tyr (E-4)",
+        "type": "toggle",
+        "codes": "npc_tyrdoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_tyrdoor.png"
+    },
+    {
+        "name": "Target for DF Tyr (E-4)",
+        "type": "static",
+        "codes": "target_npc_tyrdoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "DF Thor (C-2)",
+        "type": "toggle",
+        "codes": "npc_thordoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_thordoor.png"
+    },
+    {
+        "name": "Target for DF Thor (C-2)",
+        "type": "static",
+        "codes": "target_npc_thordoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "SFG Mnemosyne (B-4)",
+        "type": "toggle",
+        "codes": "npc_mnemosynedoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_mnemosynedoor.png"
+    },
+    {
+        "name": "Target for SFG Mnemosyne (B-4)",
+        "type": "static",
+        "codes": "target_npc_mnemosynedoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "SFG Fairy General (C-4)",
+        "type": "toggle",
+        "codes": "npc_fairygeneraldoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_fairygeneraldoor.png"
+    },
+    {
+        "name": "Target for SFG Fairy General (C-4)",
+        "type": "static",
+        "codes": "target_npc_fairygeneraldoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "SFG Thrymr (D-5)",
+        "type": "toggle",
+        "codes": "npc_thrymrdoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_thrymrdoor.png"
+    },
+    {
+        "name": "Target for SFG Thrymr (D-5)",
+        "type": "static",
+        "codes": "target_npc_thrymrdoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "SFG Gerd (E-4)",
+        "type": "toggle",
+        "codes": "npc_gerddoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_gerddoor.png"
+    },
+    {
+        "name": "Target for SFG Gerd (E-4)",
+        "type": "static",
+        "codes": "target_npc_gerddoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "SFG Hydlit (A-5)",
+        "type": "toggle",
+        "codes": "npc_hydlitdoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_hydlitdoor.png"
+    },
+    {
+        "name": "Target for SFG Hydlit (A-5)",
+        "type": "static",
+        "codes": "target_npc_hydlitdoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "GotD Nekhbet (A-4)",
+        "type": "toggle",
+        "codes": "npc_nekhbetdoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_nekhbetdoor.png"
+    },
+    {
+        "name": "Target for GotD Nekhbet (A-4)",
+        "type": "static",
+        "codes": "target_npc_nekhbetdoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "GotD Nekhbet Flip (A-4)",
+        "type": "toggle",
+        "codes": "npc_nekhbetflippeddoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_nekhbetflippeddoor.png"
+    },
+    {
+        "name": "Target for GotD Nekhbet Flip (A-4)",
+        "type": "static",
+        "codes": "target_npc_nekhbetflippeddoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "GotD Thoth (B-5)",
+        "type": "toggle",
+        "codes": "npc_thothdoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_thothdoor.png"
+    },
+    {
+        "name": "Target for GotD Thoth (B-5)",
+        "type": "static",
+        "codes": "target_npc_thothdoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "GotD Nephthys (D-6)",
+        "type": "toggle",
+        "codes": "npc_nephthysdoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_nephthysdoor.png"
+    },
+    {
+        "name": "Target for GotD Nephthys (D-6)",
+        "type": "static",
+        "codes": "target_npc_nephthysdoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "GotD Isis (D-4)",
+        "type": "toggle",
+        "codes": "npc_isisdoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_isisdoor.png"
+    },
+    {
+        "name": "Target for GotD Isis (D-4)",
+        "type": "static",
+        "codes": "target_npc_isisdoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "GotD Horus / Ra (E-5)",
+        "type": "toggle",
+        "codes": "npc_horusradoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_horusradoor.png"
+    },
+    {
+        "name": "Target for GotD Horus / Ra (E-5)",
+        "type": "static",
+        "codes": "target_npc_horusradoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "GotD Aytum (B-3)",
+        "type": "toggle",
+        "codes": "npc_aytumdoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_aytumdoor.png"
+    },
+    {
+        "name": "Target for GotD Aytum (B-3)",
+        "type": "static",
+        "codes": "target_npc_aytumdoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "GotD Amen (B-2)",
+        "type": "toggle",
+        "codes": "npc_amendoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_amendoor.png"
+    },
+    {
+        "name": "Target for GotD Amen (B-2)",
+        "type": "static",
+        "codes": "target_npc_amendoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "TS Izanagi (C-3)",
+        "type": "toggle",
+        "codes": "npc_izanagidoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_izanagidoor.png"
+    },
+    {
+        "name": "Target for TS Izanagi (C-3)",
+        "type": "static",
+        "codes": "target_npc_izanagidoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "TS Ash Geen (C-4)",
+        "type": "toggle",
+        "codes": "npc_ashgeendoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_ashgeendoor.png"
+    },
+    {
+        "name": "Target for TS Ash Geen (C-4)",
+        "type": "static",
+        "codes": "target_npc_ashgeendoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "TS Shitateruhime (D-7)",
+        "type": "toggle",
+        "codes": "npc_shitateruhimedoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_shitateruhimedoor.png"
+    },
+    {
+        "name": "Target for TS Shitateruhime (D-7)",
+        "type": "static",
+        "codes": "target_npc_shitateruhimedoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "TS Kami-musubi (D-1)",
+        "type": "toggle",
+        "codes": "npc_kamimusubidoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_kamimusubidoor.png"
+    },
+    {
+        "name": "Target for TS Kami-musubi (D-1)",
+        "type": "static",
+        "codes": "target_npc_kamimusubidoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "TS Amenotokotachi (D-6)",
+        "type": "toggle",
+        "codes": "npc_amenotokotachidoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_amenotokotachidoor.png"
+    },
+    {
+        "name": "Target for TS Amenotokotachi (D-6)",
+        "type": "static",
+        "codes": "target_npc_amenotokotachidoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "HL Eros (A-3)",
+        "type": "toggle",
+        "codes": "npc_erosdoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_erosdoor.png"
+    },
+    {
+        "name": "Target for HL Eros (A-3)",
+        "type": "static",
+        "codes": "target_npc_erosdoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "HL Orpheus (A-2)",
+        "type": "toggle",
+        "codes": "npc_orpheusdoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_orpheusdoor.png"
+    },
+    {
+        "name": "Target for HL Orpheus (A-2)",
+        "type": "static",
+        "codes": "target_npc_orpheusdoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "HL Baphomet (B-1)",
+        "type": "toggle",
+        "codes": "npc_baphometdoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_baphometdoor.png"
+    },
+    {
+        "name": "Target for HL Baphomet (B-1)",
+        "type": "static",
+        "codes": "target_npc_baphometdoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "HL Megarock (A-3)",
+        "type": "toggle",
+        "codes": "npc_megarockdoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_megarockdoor.png"
+    },
+    {
+        "name": "Target for HL Megarock (A-3)",
+        "type": "static",
+        "codes": "target_npc_megarockdoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "HL Hermes (C-5)",
+        "type": "toggle",
+        "codes": "npc_hermesdoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_hermesdoor.png"
+    },
+    {
+        "name": "Target for HL Hermes (C-5)",
+        "type": "static",
+        "codes": "target_npc_hermesdoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Val Hoenir (A-3)",
+        "type": "toggle",
+        "codes": "npc_hoenirdoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_hoenirdoor.png"
+    },
+    {
+        "name": "Target for Val Hoenir (A-3)",
+        "type": "static",
+        "codes": "target_npc_hoenirdoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Val Bargain Duck (D-4)",
+        "type": "toggle",
+        "codes": "npc_bargainduckdoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_bargainduckdoor.png"
+    },
+    {
+        "name": "Target for Val Bargain Duck (D-4)",
+        "type": "static",
+        "codes": "target_npc_bargainduckdoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Val Bhaga (A-4)",
+        "type": "toggle",
+        "codes": "npc_bhagadoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_bhagadoor.png"
+    },
+    {
+        "name": "Target for Val Bhaga (A-4)",
+        "type": "static",
+        "codes": "target_npc_bhagadoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Val Pushan (C-1)",
+        "type": "toggle",
+        "codes": "npc_pushandoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_pushandoor.png"
+    },
+    {
+        "name": "Target for Val Pushan (C-1)",
+        "type": "static",
+        "codes": "target_npc_pushandoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "DSLM Aten-Ra B (C-6)",
+        "type": "toggle",
+        "codes": "npc_atenrabdoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_atenrabdoor.png"
+    },
+    {
+        "name": "Target for DSLM Aten-Ra B (C-6)",
+        "type": "static",
+        "codes": "target_npc_atenrabdoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "DSLM Aten-Ra A (C-5)",
+        "type": "toggle",
+        "codes": "npc_atenraadoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_atenraadoor.png"
+    },
+    {
+        "name": "Target for DSLM Aten-Ra A (C-5)",
+        "type": "static",
+        "codes": "target_npc_atenraadoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "DSLM Fairy Lieut. (B-6)",
+        "type": "toggle",
+        "codes": "npc_fairylieutenantdoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_fairylieutenantdoor.png"
+    },
+    {
+        "name": "Target for DSLM Fairy Lieut. (B-6)",
+        "type": "static",
+        "codes": "target_npc_fairylieutenantdoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "DSLM Amunet (B-3)",
+        "type": "toggle",
+        "codes": "npc_amunetdoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_amunetdoor.png"
+    },
+    {
+        "name": "Target for DSLM Amunet (B-3)",
+        "type": "static",
+        "codes": "target_npc_amunetdoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "DSLM Kero (C-2)",
+        "type": "toggle",
+        "codes": "npc_kerodoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_kerodoor.png"
+    },
+    {
+        "name": "Target for DSLM Kero (C-2)",
+        "type": "static",
+        "codes": "target_npc_kerodoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "DSLM Set (B-5)",
+        "type": "toggle",
+        "codes": "npc_setdoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_setdoor.png"
+    },
+    {
+        "name": "Target for DSLM Set (B-5)",
+        "type": "static",
+        "codes": "target_npc_setdoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "DSLM Nun (B-2)",
+        "type": "toggle",
+        "codes": "npc_nundoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_nundoor.png"
+    },
+    {
+        "name": "Target for DSLM Nun (B-2)",
+        "type": "static",
+        "codes": "target_npc_nundoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "AC Shennong (A-4)",
+        "type": "toggle",
+        "codes": "npc_shennongdoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_shennongdoor.png"
+    },
+    {
+        "name": "Target for AC Shennong (A-4)",
+        "type": "static",
+        "codes": "target_npc_shennongdoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "AC Pangu (C-5)",
+        "type": "toggle",
+        "codes": "npc_pangudoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_pangudoor.png"
+    },
+    {
+        "name": "Target for AC Pangu (C-5)",
+        "type": "static",
+        "codes": "target_npc_pangudoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "AC Venum (C-6)",
+        "type": "toggle",
+        "codes": "npc_venumdoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_venumdoor.png"
+    },
+    {
+        "name": "Target for AC Venum (C-6)",
+        "type": "static",
+        "codes": "target_npc_venumdoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "AC Zhuanxu (D-5)",
+        "type": "toggle",
+        "codes": "npc_zhuanxudoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_zhuanxudoor.png"
+    },
+    {
+        "name": "Target for AC Zhuanxu (D-5)",
+        "type": "static",
+        "codes": "target_npc_zhuanxudoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "HoM Fairylan (G-4)",
+        "type": "toggle",
+        "codes": "npc_fairylandoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_fairylandoor.png"
+    },
+    {
+        "name": "Target for HoM Fairylan (G-4)",
+        "type": "static",
+        "codes": "target_npc_fairylandoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "HoM Alcyoneus (F-3)",
+        "type": "toggle",
+        "codes": "npc_alcyoneusdoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_alcyoneusdoor.png"
+    },
+    {
+        "name": "Target for HoM Alcyoneus (F-3)",
+        "type": "static",
+        "codes": "target_npc_alcyoneusdoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "HoM Eurytus (E-2)",
+        "type": "toggle",
+        "codes": "npc_eurytusdoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_eurytusdoor.png"
+    },
+    {
+        "name": "Target for HoM Eurytus (E-2)",
+        "type": "static",
+        "codes": "target_npc_eurytusdoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "HoM Porphyrion (B-4)",
+        "type": "toggle",
+        "codes": "npc_porphyriondoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_porphyriondoor.png"
+    },
+    {
+        "name": "Target for HoM Porphyrion (B-4)",
+        "type": "static",
+        "codes": "target_npc_porphyriondoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "EPG Ereshkigal (F-2)",
+        "type": "toggle",
+        "codes": "npc_ereshkigaldoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_ereshkigaldoor.png"
+    },
+    {
+        "name": "Target for EPG Ereshkigal (F-2)",
+        "type": "static",
+        "codes": "target_npc_ereshkigaldoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "EPG Hades (B-5)",
+        "type": "toggle",
+        "codes": "npc_hadesdoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_hadesdoor.png"
+    },
+    {
+        "name": "Target for EPG Hades (B-5)",
+        "type": "static",
+        "codes": "target_npc_hadesdoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "EPG Fairy Corporal (D-6)",
+        "type": "toggle",
+        "codes": "npc_fairycorporaldoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_fairycorporaldoor.png"
+    },
+    {
+        "name": "Target for EPG Fairy Corporal (D-6)",
+        "type": "static",
+        "codes": "target_npc_fairycorporaldoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "EPG Izanami (C-7)",
+        "type": "toggle",
+        "codes": "npc_izanamidoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_izanamidoor.png"
+    },
+    {
+        "name": "Target for EPG Izanami (C-7)",
+        "type": "static",
+        "codes": "target_npc_izanamidoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "EPD Anubis (E-5)",
+        "type": "toggle",
+        "codes": "npc_anubisdoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_anubisdoor.png"
+    },
+    {
+        "name": "Target for EPD Anubis (E-5)",
+        "type": "static",
+        "codes": "target_npc_anubisdoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "EPD Neti (D-4)",
+        "type": "toggle",
+        "codes": "npc_netidoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_netidoor.png"
+    },
+    {
+        "name": "Target for EPD Neti (D-4)",
+        "type": "static",
+        "codes": "target_npc_netidoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "EPD Osiris (E-5)",
+        "type": "toggle",
+        "codes": "npc_osirisdoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_osirisdoor.png"
+    },
+    {
+        "name": "Target for EPD Osiris (E-5)",
+        "type": "static",
+        "codes": "target_npc_osirisdoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "GoG Hiner (B-4)",
+        "type": "toggle",
+        "codes": "npc_hinerdoor",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_hinerdoor.png"
+    },
+    {
+        "name": "Target for GoG Hiner (B-4)",
+        "type": "static",
+        "codes": "target_npc_hinerdoor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "EC Freya (A-1)",
+        "type": "toggle",
+        "codes": "npc_freyjal08door",
+        "category": "npc_door",
+        "img": "images/npc_doors/npc_freyjal08door.png"
+    },
+    {
+        "name": "Target for EC Freya (A-1)",
+        "type": "static",
+        "codes": "target_npc_freyjal08door",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Ve Room",
+        "type": "toggle",
+        "codes": "room_ve",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_ve.png"
+    },
+    {
+        "name": "Location of Ve",
+        "type": "static",
+        "codes": "target_room_ve",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Vili Room",
+        "type": "toggle",
+        "codes": "room_vili",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_vili.png"
+    },
+    {
+        "name": "Location of Vili",
+        "type": "static",
+        "codes": "target_room_vili",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Sigyn Room",
+        "type": "toggle",
+        "codes": "room_sigyn",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_sigyn.png"
+    },
+    {
+        "name": "Location of Sigyn",
+        "type": "static",
+        "codes": "target_room_sigyn",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Korobock Room",
+        "type": "toggle",
+        "codes": "room_korobock",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_korobock.png"
+    },
+    {
+        "name": "Location of Korobock",
+        "type": "static",
+        "codes": "target_room_korobock",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Xelpud Room",
+        "type": "toggle",
+        "codes": "room_xelpud",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_xelpud.png"
+    },
+    {
+        "name": "Location of Xelpud",
+        "type": "static",
+        "codes": "target_room_xelpud",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Nebur Room",
+        "type": "toggle",
+        "codes": "room_nebur",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_nebur.png"
+    },
+    {
+        "name": "Location of Nebur",
+        "type": "static",
+        "codes": "target_room_nebur",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Alsedana Room",
+        "type": "toggle",
+        "codes": "room_alsedanagiltoriyo",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_alsedanagiltoriyo.png"
+    },
+    {
+        "name": "Location of Alsedana",
+        "type": "static",
+        "codes": "target_room_alsedanagiltoriyo",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Modro Room",
+        "type": "toggle",
+        "codes": "room_modro",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_modro.png"
+    },
+    {
+        "name": "Location of Modro",
+        "type": "static",
+        "codes": "target_room_modro",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Sidro Room",
+        "type": "toggle",
+        "codes": "room_sidro",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_sidro.png"
+    },
+    {
+        "name": "Location of Sidro",
+        "type": "static",
+        "codes": "target_room_sidro",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Frey Room",
+        "type": "toggle",
+        "codes": "room_freyr",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_freyr.png"
+    },
+    {
+        "name": "Location of Frey",
+        "type": "static",
+        "codes": "target_room_freyr",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Pym Room",
+        "type": "toggle",
+        "codes": "room_pym",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_pym.png"
+    },
+    {
+        "name": "Location of Pym",
+        "type": "static",
+        "codes": "target_room_pym",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Voluspa Room",
+        "type": "toggle",
+        "codes": "room_voluspa",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_voluspa.png"
+    },
+    {
+        "name": "Location of Voluspa",
+        "type": "static",
+        "codes": "target_room_voluspa",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Peibalusa Room",
+        "type": "toggle",
+        "codes": "room_peibalusa",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_peibalusa.png"
+    },
+    {
+        "name": "Location of Peibalusa",
+        "type": "static",
+        "codes": "target_room_peibalusa",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Yama Room",
+        "type": "toggle",
+        "codes": "room_yama",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_yama.png"
+    },
+    {
+        "name": "Location of Yama",
+        "type": "static",
+        "codes": "target_room_yama",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Soma Room",
+        "type": "toggle",
+        "codes": "room_soma",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_soma.png"
+    },
+    {
+        "name": "Location of Soma",
+        "type": "static",
+        "codes": "target_room_soma",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Mulbruk Room",
+        "type": "toggle",
+        "codes": "room_mulbruk",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_mulbruk.png"
+    },
+    {
+        "name": "Location of Mulbruk",
+        "type": "static",
+        "codes": "target_room_mulbruk",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Kubera Room",
+        "type": "toggle",
+        "codes": "room_kubera",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_kubera.png"
+    },
+    {
+        "name": "Location of Kubera",
+        "type": "static",
+        "codes": "target_room_kubera",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Alviss Room",
+        "type": "toggle",
+        "codes": "room_alviss",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_alviss.png"
+    },
+    {
+        "name": "Location of Alviss",
+        "type": "static",
+        "codes": "target_room_alviss",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Hiro Roderick Room",
+        "type": "toggle",
+        "codes": "room_hiroroderick",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_hiroroderick.png"
+    },
+    {
+        "name": "Location of Hiro Roderick",
+        "type": "static",
+        "codes": "target_room_hiroroderick",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Bounce Shot Room",
+        "type": "toggle",
+        "codes": "room_flash6",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_flash6.png"
+    },
+    {
+        "name": "Location of Bounce Shot",
+        "type": "static",
+        "codes": "target_room_flash6",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Miracle Witch Room",
+        "type": "toggle",
+        "codes": "room_flash8",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_flash8.png"
+    },
+    {
+        "name": "Location of Miracle Witch",
+        "type": "static",
+        "codes": "target_room_flash8",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Rose & Camellia Room",
+        "type": "toggle",
+        "codes": "room_flash2",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_flash2.png"
+    },
+    {
+        "name": "Location of Rose & Camellia",
+        "type": "static",
+        "codes": "target_room_flash2",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Death Village Room",
+        "type": "toggle",
+        "codes": "room_flash1",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_flash1.png"
+    },
+    {
+        "name": "Location of Death Village",
+        "type": "static",
+        "codes": "target_room_flash1",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "BTK Room",
+        "type": "toggle",
+        "codes": "room_btk",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_btk.png"
+    },
+    {
+        "name": "Location of BTK",
+        "type": "static",
+        "codes": "target_room_btk",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Mekuri Master Room",
+        "type": "toggle",
+        "codes": "room_flash5",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_flash5.png"
+    },
+    {
+        "name": "Location of Mekuri Master",
+        "type": "static",
+        "codes": "target_room_flash5",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Space Capstar Room",
+        "type": "toggle",
+        "codes": "room_flash4",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_flash4.png"
+    },
+    {
+        "name": "Location of Space Capstar",
+        "type": "static",
+        "codes": "target_room_flash4",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Sinmara Room",
+        "type": "toggle",
+        "codes": "room_sinmara",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_sinmara.png"
+    },
+    {
+        "name": "Location of Sinmara",
+        "type": "static",
+        "codes": "target_room_sinmara",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Inanna Room",
+        "type": "toggle",
+        "codes": "room_inanna",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_inanna.png"
+    },
+    {
+        "name": "Location of Inanna",
+        "type": "static",
+        "codes": "target_room_inanna",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Modgud Room",
+        "type": "toggle",
+        "codes": "room_modgud",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_modgud.png"
+    },
+    {
+        "name": "Location of Modgud",
+        "type": "static",
+        "codes": "target_room_modgud",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "FDC Room",
+        "type": "toggle",
+        "codes": "room_flash7",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_flash7.png"
+    },
+    {
+        "name": "Location of FDC",
+        "type": "static",
+        "codes": "target_room_flash7",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Lonely House Room",
+        "type": "toggle",
+        "codes": "room_flash3",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_flash3.png"
+    },
+    {
+        "name": "Location of Lonely House",
+        "type": "static",
+        "codes": "target_room_flash3",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Mino Room",
+        "type": "toggle",
+        "codes": "room_mino",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_mino.png"
+    },
+    {
+        "name": "Location of Mino",
+        "type": "static",
+        "codes": "target_room_mino",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Shuhoka Room",
+        "type": "toggle",
+        "codes": "room_shuhoka",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_shuhoka.png"
+    },
+    {
+        "name": "Location of Shuhoka",
+        "type": "static",
+        "codes": "target_room_shuhoka",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Brokkr Room",
+        "type": "toggle",
+        "codes": "room_brokkr",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_brokkr.png"
+    },
+    {
+        "name": "Location of Brokkr",
+        "type": "static",
+        "codes": "target_room_brokkr",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Eitri Room",
+        "type": "toggle",
+        "codes": "room_eitri",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_eitri.png"
+    },
+    {
+        "name": "Location of Eitri",
+        "type": "static",
+        "codes": "target_room_eitri",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Hermod Room",
+        "type": "toggle",
+        "codes": "room_hermod",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_hermod.png"
+    },
+    {
+        "name": "Location of Hermod",
+        "type": "static",
+        "codes": "target_room_hermod",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Tyr Room",
+        "type": "toggle",
+        "codes": "room_tyr",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_tyr.png"
+    },
+    {
+        "name": "Location of Tyr",
+        "type": "static",
+        "codes": "target_room_tyr",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Thor Room",
+        "type": "toggle",
+        "codes": "room_thor",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_thor.png"
+    },
+    {
+        "name": "Location of Thor",
+        "type": "static",
+        "codes": "target_room_thor",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Mnemosyne Room",
+        "type": "toggle",
+        "codes": "room_mnemosyne",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_mnemosyne.png"
+    },
+    {
+        "name": "Location of Mnemosyne",
+        "type": "static",
+        "codes": "target_room_mnemosyne",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Fairy General Room",
+        "type": "toggle",
+        "codes": "room_fairygeneral",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_fairygeneral.png"
+    },
+    {
+        "name": "Location of Fairy General",
+        "type": "static",
+        "codes": "target_room_fairygeneral",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Thrymr Room",
+        "type": "toggle",
+        "codes": "room_thrymr",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_thrymr.png"
+    },
+    {
+        "name": "Location of Thrymr",
+        "type": "static",
+        "codes": "target_room_thrymr",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Gerd Room",
+        "type": "toggle",
+        "codes": "room_gerd",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_gerd.png"
+    },
+    {
+        "name": "Location of Gerd",
+        "type": "static",
+        "codes": "target_room_gerd",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Hydlit Room",
+        "type": "toggle",
+        "codes": "room_hydlit",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_hydlit.png"
+    },
+    {
+        "name": "Location of Hydlit",
+        "type": "static",
+        "codes": "target_room_hydlit",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Nekhbet Room",
+        "type": "toggle",
+        "codes": "room_nekhbet",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_nekhbet.png"
+    },
+    {
+        "name": "Location of Nekhbet",
+        "type": "static",
+        "codes": "target_room_nekhbet",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Nekhbet Flip Room",
+        "type": "toggle",
+        "codes": "room_nekhbetflipped",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_nekhbetflipped.png"
+    },
+    {
+        "name": "Location of Nekhbet Flip",
+        "type": "static",
+        "codes": "target_room_nekhbetflipped",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Thoth Room",
+        "type": "toggle",
+        "codes": "room_thoth",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_thoth.png"
+    },
+    {
+        "name": "Location of Thoth",
+        "type": "static",
+        "codes": "target_room_thoth",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Nephthys Room",
+        "type": "toggle",
+        "codes": "room_nephthys",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_nephthys.png"
+    },
+    {
+        "name": "Location of Nephthys",
+        "type": "static",
+        "codes": "target_room_nephthys",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Isis Room",
+        "type": "toggle",
+        "codes": "room_isis",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_isis.png"
+    },
+    {
+        "name": "Location of Isis",
+        "type": "static",
+        "codes": "target_room_isis",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Horus / Ra Room",
+        "type": "toggle",
+        "codes": "room_horusra",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_horusra.png"
+    },
+    {
+        "name": "Location of Horus / Ra",
+        "type": "static",
+        "codes": "target_room_horusra",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Aytum Room",
+        "type": "toggle",
+        "codes": "room_aytum",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_aytum.png"
+    },
+    {
+        "name": "Location of Aytum",
+        "type": "static",
+        "codes": "target_room_aytum",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Amen Room",
+        "type": "toggle",
+        "codes": "room_amen",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_amen.png"
+    },
+    {
+        "name": "Location of Amen",
+        "type": "static",
+        "codes": "target_room_amen",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Izanagi Room",
+        "type": "toggle",
+        "codes": "room_izanagi",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_izanagi.png"
+    },
+    {
+        "name": "Location of Izanagi",
+        "type": "static",
+        "codes": "target_room_izanagi",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Ash Geen Room",
+        "type": "toggle",
+        "codes": "room_ashgeen",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_ashgeen.png"
+    },
+    {
+        "name": "Location of Ash Geen",
+        "type": "static",
+        "codes": "target_room_ashgeen",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Shitateruhime Room",
+        "type": "toggle",
+        "codes": "room_shitateruhime",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_shitateruhime.png"
+    },
+    {
+        "name": "Location of Shitateruhime",
+        "type": "static",
+        "codes": "target_room_shitateruhime",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Kami-musubi Room",
+        "type": "toggle",
+        "codes": "room_kamimusubi",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_kamimusubi.png"
+    },
+    {
+        "name": "Location of Kami-musubi",
+        "type": "static",
+        "codes": "target_room_kamimusubi",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Amenotokotachi Room",
+        "type": "toggle",
+        "codes": "room_amenotokotachi",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_amenotokotachi.png"
+    },
+    {
+        "name": "Location of Amenotokotachi",
+        "type": "static",
+        "codes": "target_room_amenotokotachi",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Eros Room",
+        "type": "toggle",
+        "codes": "room_eros",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_eros.png"
+    },
+    {
+        "name": "Location of Eros",
+        "type": "static",
+        "codes": "target_room_eros",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Orpheus Room",
+        "type": "toggle",
+        "codes": "room_orpheus",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_orpheus.png"
+    },
+    {
+        "name": "Location of Orpheus",
+        "type": "static",
+        "codes": "target_room_orpheus",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Baphomet Room",
+        "type": "toggle",
+        "codes": "room_baphomet",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_baphomet.png"
+    },
+    {
+        "name": "Location of Baphomet",
+        "type": "static",
+        "codes": "target_room_baphomet",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Megarock Room",
+        "type": "toggle",
+        "codes": "room_megarock",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_megarock.png"
+    },
+    {
+        "name": "Location of Megarock",
+        "type": "static",
+        "codes": "target_room_megarock",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Hermes Room",
+        "type": "toggle",
+        "codes": "room_hermes",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_hermes.png"
+    },
+    {
+        "name": "Location of Hermes",
+        "type": "static",
+        "codes": "target_room_hermes",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Hoenir Room",
+        "type": "toggle",
+        "codes": "room_hoenir",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_hoenir.png"
+    },
+    {
+        "name": "Location of Hoenir",
+        "type": "static",
+        "codes": "target_room_hoenir",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Bargain Duck Room",
+        "type": "toggle",
+        "codes": "room_bargainduck",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_bargainduck.png"
+    },
+    {
+        "name": "Location of Bargain Duck",
+        "type": "static",
+        "codes": "target_room_bargainduck",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Bhaga Room",
+        "type": "toggle",
+        "codes": "room_bhaga",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_bhaga.png"
+    },
+    {
+        "name": "Location of Bhaga",
+        "type": "static",
+        "codes": "target_room_bhaga",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Pushan Room",
+        "type": "toggle",
+        "codes": "room_pushan",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_pushan.png"
+    },
+    {
+        "name": "Location of Pushan",
+        "type": "static",
+        "codes": "target_room_pushan",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Aten-Ra B Room",
+        "type": "toggle",
+        "codes": "room_atenrab",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_atenrab.png"
+    },
+    {
+        "name": "Location of Aten-Ra B",
+        "type": "static",
+        "codes": "target_room_atenrab",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Aten-Ra A Room",
+        "type": "toggle",
+        "codes": "room_atenraa",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_atenraa.png"
+    },
+    {
+        "name": "Location of Aten-Ra A",
+        "type": "static",
+        "codes": "target_room_atenraa",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Fairy Lieut. Room",
+        "type": "toggle",
+        "codes": "room_fairylieutenant",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_fairylieutenant.png"
+    },
+    {
+        "name": "Location of Fairy Lieut.",
+        "type": "static",
+        "codes": "target_room_fairylieutenant",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Amunet Room",
+        "type": "toggle",
+        "codes": "room_amunet",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_amunet.png"
+    },
+    {
+        "name": "Location of Amunet",
+        "type": "static",
+        "codes": "target_room_amunet",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Kero Room",
+        "type": "toggle",
+        "codes": "room_kero",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_kero.png"
+    },
+    {
+        "name": "Location of Kero",
+        "type": "static",
+        "codes": "target_room_kero",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Set Room",
+        "type": "toggle",
+        "codes": "room_set",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_set.png"
+    },
+    {
+        "name": "Location of Set",
+        "type": "static",
+        "codes": "target_room_set",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Nun Room",
+        "type": "toggle",
+        "codes": "room_nun",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_nun.png"
+    },
+    {
+        "name": "Location of Nun",
+        "type": "static",
+        "codes": "target_room_nun",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Shennong Room",
+        "type": "toggle",
+        "codes": "room_shennong",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_shennong.png"
+    },
+    {
+        "name": "Location of Shennong",
+        "type": "static",
+        "codes": "target_room_shennong",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Pangu Room",
+        "type": "toggle",
+        "codes": "room_pangu",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_pangu.png"
+    },
+    {
+        "name": "Location of Pangu",
+        "type": "static",
+        "codes": "target_room_pangu",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Venum Room",
+        "type": "toggle",
+        "codes": "room_venum",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_venum.png"
+    },
+    {
+        "name": "Location of Venum",
+        "type": "static",
+        "codes": "target_room_venum",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Zhuanxu Room",
+        "type": "toggle",
+        "codes": "room_zhuanxu",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_zhuanxu.png"
+    },
+    {
+        "name": "Location of Zhuanxu",
+        "type": "static",
+        "codes": "target_room_zhuanxu",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Fairylan Room",
+        "type": "toggle",
+        "codes": "room_fairylan",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_fairylan.png"
+    },
+    {
+        "name": "Location of Fairylan",
+        "type": "static",
+        "codes": "target_room_fairylan",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Alcyoneus Room",
+        "type": "toggle",
+        "codes": "room_alcyoneus",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_alcyoneus.png"
+    },
+    {
+        "name": "Location of Alcyoneus",
+        "type": "static",
+        "codes": "target_room_alcyoneus",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Eurytus Room",
+        "type": "toggle",
+        "codes": "room_eurytus",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_eurytus.png"
+    },
+    {
+        "name": "Location of Eurytus",
+        "type": "static",
+        "codes": "target_room_eurytus",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Porphyrion Room",
+        "type": "toggle",
+        "codes": "room_porphyrion",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_porphyrion.png"
+    },
+    {
+        "name": "Location of Porphyrion",
+        "type": "static",
+        "codes": "target_room_porphyrion",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Ereshkigal Room",
+        "type": "toggle",
+        "codes": "room_ereshkigal",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_ereshkigal.png"
+    },
+    {
+        "name": "Location of Ereshkigal",
+        "type": "static",
+        "codes": "target_room_ereshkigal",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Hades Room",
+        "type": "toggle",
+        "codes": "room_hades",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_hades.png"
+    },
+    {
+        "name": "Location of Hades",
+        "type": "static",
+        "codes": "target_room_hades",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Fairy Corporal Room",
+        "type": "toggle",
+        "codes": "room_fairycorporal",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_fairycorporal.png"
+    },
+    {
+        "name": "Location of Fairy Corporal",
+        "type": "static",
+        "codes": "target_room_fairycorporal",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Izanami Room",
+        "type": "toggle",
+        "codes": "room_izanami",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_izanami.png"
+    },
+    {
+        "name": "Location of Izanami",
+        "type": "static",
+        "codes": "target_room_izanami",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Anubis Room",
+        "type": "toggle",
+        "codes": "room_anubis",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_anubis.png"
+    },
+    {
+        "name": "Location of Anubis",
+        "type": "static",
+        "codes": "target_room_anubis",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Neti Room",
+        "type": "toggle",
+        "codes": "room_neti",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_neti.png"
+    },
+    {
+        "name": "Location of Neti",
+        "type": "static",
+        "codes": "target_room_neti",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Osiris Room",
+        "type": "toggle",
+        "codes": "room_osiris",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_osiris.png"
+    },
+    {
+        "name": "Location of Osiris",
+        "type": "static",
+        "codes": "target_room_osiris",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Hiner Room",
+        "type": "toggle",
+        "codes": "room_hiner",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_hiner.png"
+    },
+    {
+        "name": "Location of Hiner",
+        "type": "static",
+        "codes": "target_room_hiner",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Freya Room",
+        "type": "toggle",
+        "codes": "room_freyjal08",
+        "category": "npc_room",
+        "img": "images/npc_doors/room_freyjal08.png"
+    },
+    {
+        "name": "Location of Freya",
+        "type": "static",
+        "codes": "target_room_freyjal08",
+        "img": "images/npc_doors/unmapped.png"
+    },
+    {
+        "name": "Fobos (not shuffled)",
+        "type": "static",
+        "codes": "npcfixed_fobos",
+        "img": "images/npc_doors/npcfixed_fobos.png"
+    },
+    {
+        "name": "Fobos (not shuffled)",
+        "type": "static",
+        "codes": "target_npcfixed_fobos",
+        "img": "images/npc_doors/target_npcfixed_fobos.png"
+    },
+    {
+        "name": "Haja (hot spring) (not shuffled)",
+        "type": "static",
+        "codes": "npcfixed_haja",
+        "img": "images/npc_doors/npcfixed_haja.png"
+    },
+    {
+        "name": "Haja (hot spring) (not shuffled)",
+        "type": "static",
+        "codes": "target_npcfixed_haja",
+        "img": "images/npc_doors/target_npcfixed_haja.png"
+    },
+    {
+        "name": "Enimul (hot spring) (not shuffled)",
+        "type": "static",
+        "codes": "npcfixed_enimul",
+        "img": "images/npc_doors/npcfixed_enimul.png"
+    },
+    {
+        "name": "Enimul (hot spring) (not shuffled)",
+        "type": "static",
+        "codes": "target_npcfixed_enimul",
+        "img": "images/npc_doors/target_npcfixed_enimul.png"
+    },
+    {
+        "name": "Brihaspathi (not shuffled)",
+        "type": "static",
+        "codes": "npcfixed_brihaspathi",
+        "img": "images/npc_doors/npcfixed_brihaspathi.png"
+    },
+    {
+        "name": "Brihaspathi (not shuffled)",
+        "type": "static",
+        "codes": "target_npcfixed_brihaspathi",
+        "img": "images/npc_doors/target_npcfixed_brihaspathi.png"
+    },
+    {
+        "name": "Sykick (hot spring) (not shuffled)",
+        "type": "static",
+        "codes": "npcfixed_sykick",
+        "img": "images/npc_doors/npcfixed_sykick.png"
+    },
+    {
+        "name": "Sykick (hot spring) (not shuffled)",
+        "type": "static",
+        "codes": "target_npcfixed_sykick",
+        "img": "images/npc_doors/target_npcfixed_sykick.png"
+    }
+]

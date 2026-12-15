@@ -315,21 +315,21 @@
                         "name": "Shop Slot 1",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(GotD)"
+                            "^$lm2_npc|loc:430235|CanReach(GotD)"
                         ]
                     },
                     {
                         "name": "Shop Slot 2",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(GotD)"
+                            "^$lm2_npc|loc:430236|CanReach(GotD)"
                         ]
                     },
                     {
                         "name": "Shop Slot 3",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(GotD)"
+                            "^$lm2_npc|loc:430237|CanReach(GotD)"
                         ]
                     },
                     {
@@ -339,12 +339,15 @@
                             "setting_glossanity_npc"
                         ],
                         "access_rules": [
-                            "^$lm2_logic|CanReach(GotD)"
+                            "^$lm2_npc|loc:432098|CanReach(GotD)"
                         ]
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(GotD)"
+                    "^$lm2_npc|room:Aytum|CanReach(GotD)"
+                ],
+                "visibility_rules": [
+                    "$lm2_npc_off"
                 ]
             },
             {
@@ -823,14 +826,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432092|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(GotD)"
+                    "^$lm2_npc|room:Amen|CanReach(GotD)"
                 ],
                 "map_locations": [
                     {
@@ -846,14 +852,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432093|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(GotD)"
+                    "^$lm2_npc|room:Nekhbet,NekhbetFlipped|CanReach(GotD)"
                 ],
                 "map_locations": [
                     {
@@ -869,14 +878,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432094|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(GotD)"
+                    "^$lm2_npc|room:Isis|CanReach(GotD)"
                 ],
                 "map_locations": [
                     {
@@ -890,7 +902,6 @@
             {
                 "name": "Horus",
                 "sections": [
-
                     {
                         "name": "NPC Glossary (Horus)",
                         "item_count": 1,
@@ -898,7 +909,7 @@
                             "setting_glossanity_npc"
                         ],
                         "access_rules": [
-                            "^$lm2_logic|CanReach(GotD)"
+                            "^$lm2_npc|loc:432095|CanReach(GotD)"
                         ]
                     },
                     {
@@ -908,7 +919,7 @@
                             "setting_glossanity_npc"
                         ],
                         "access_rules": [
-                            "^$lm2_logic|CanReach(GotD) and (CanReach(DSLMMain) and PuzzleFinished(White Pedestals))"
+                            "^$lm2_npc|loc:432150|CanReach(GotD) and (CanReach(DSLMMain) and PuzzleFinished(White Pedestals))"
                         ]
                     }
                 ],
@@ -919,6 +930,9 @@
                         "y": 610,
                         "size": 15
                     }
+                ],
+                "visibility_rules": [
+                    "$lm2_npc_off"
                 ]
             },
             {
@@ -926,14 +940,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432096|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(GotD)"
+                    "^$lm2_npc|room:Nephthys|CanReach(GotD)"
                 ],
                 "map_locations": [
                     {
@@ -949,14 +966,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432097|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(GotD)"
+                    "^$lm2_npc|room:Thoth|CanReach(GotD)"
                 ],
                 "map_locations": [
                     {

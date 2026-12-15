@@ -91,6 +91,13 @@ local SUBWEAPONS = {
 }
 
 function Has(item_name)
+    -- NPC door shuffle talk events (defined with the NPC graph below).
+    local npc_event = NPC_EVENTS and NPC_EVENTS[item_name]
+    if npc_event then
+        if not NpcDoorsOn() then return true end
+        return npc_event()
+    end
+
     local ankh_code = ANKH_GUARDIAN_MAP[item_name]
     if ankh_code then
         local setting = Tracker:FindObjectForCode("setting_guardian_ankhs")
@@ -784,6 +791,23 @@ for _k, _hard in pairs(EVENT_HARDLOGIC) do
     end
 end
 
+-- NPC door pockets: events moved into a pocket (NPC_POCKET_EVENTS, generated;
+-- e.g. Garm Statue Puzzle and Ratatoskr 4 in EPGLeft) use the pocket's reach
+-- and replacement rule while npc_entrances is on. Tiers are already folded in.
+local NPC_EVENT_LOGIC, NPC_EVENT_REQS = {}, {}
+for _k, _e in pairs(NPC_POCKET_EVENTS or {}) do
+    NPC_EVENT_REQS[_k] = _e.logic
+    NPC_EVENT_LOGIC[_k] = "CanReach(" .. _e.pocket .. ") and (" .. _e.logic .. ")"
+end
+local function _event_logic(key)
+    if NPC_EVENT_LOGIC[key] and NpcDoorsOn() then return NPC_EVENT_LOGIC[key] end
+    return EVENT_LOGIC[key]
+end
+local function _event_reqs(key)
+    if NPC_EVENT_REQS[key] and NpcDoorsOn() then return NPC_EVENT_REQS[key] end
+    return EVENT_REQS[key]
+end
+
 function IsDead(boss)
     local boss_key = string.lower(boss):gsub("%s+","_"):gsub("'","")
     local code = "boss_" .. boss_key
@@ -800,7 +824,7 @@ function IsDead(boss)
 
     -- 2. If it's a Miniboss, evaluate its specific logic string automatically
     if EVENT_LOGIC[boss_key] then
-        return eval_logic_bool(EVENT_LOGIC[boss_key])
+        return eval_logic_bool(_event_logic(boss_key))
     end
 
     -- 3. Fallback (warn about missing entries, default to true)
@@ -812,7 +836,8 @@ function PuzzleFinished(p)
     local puzzle_key = string.lower(p):gsub("%s+","_"):gsub("'","")
     
     if EVENT_LOGIC[puzzle_key] then
-        return eval_logic_bool(EVENT_LOGIC[puzzle_key])
+        -- NpcRewrite: Sakit Puzzle needs Hades talked to under NPC door shuffle.
+        return eval_logic_bool(NpcRewrite(_event_logic(puzzle_key)))
     end
     
     return true
@@ -837,7 +862,7 @@ function CanKill(boss)
         return IsDead(boss) or MeleeAttack() or HorizontalAttack()
     end
     if EVENT_REQS[boss_key] then
-        return eval_logic_bool(EVENT_REQS[boss_key])
+        return eval_logic_bool(_event_reqs(boss_key))
     end
     return MeleeAttack() or HorizontalAttack()
 end
@@ -850,7 +875,7 @@ function CanKillHere(boss)
     local boss_key = string.lower(boss):gsub("%s+","_"):gsub("'","")
     if has("boss_" .. boss_key) then return true end
     if EVENT_REQS[boss_key] then
-        return eval_logic_bool(EVENT_REQS[boss_key])
+        return eval_logic_bool(_event_reqs(boss_key))
     end
     return CanKill(boss)
 end
@@ -1538,6 +1563,156 @@ ER_ENTRANCES_BY_AREA = {
     },
 }
 
+-- ============================================================
+-- NPC door shuffle (npc_entrances; worlds/lamulana2/npc_doors.py)
+-- Each door spot is one more shuffleable entrance in its Door.AreaID, taken
+-- with the door's logic. Each NPC room is a dead-end pseudo-area
+-- "NPCRoom<ID>" with no exits, reached through ER_PAIRINGS like any other
+-- arrival: ER_PAIRINGS[door or gate] = room code. A door spot as an arrival
+-- puts you in its AreaID. The door entries are tagged npc = true and are
+-- skipped while the option is off, so the vanilla graph is untouched.
+-- Data: npc_doors_data.lua (generated from NpcDoors.json).
+-- ============================================================
+function NpcDoorsOn() return has("setting_npc_entrances") end
+
+NPC_ROOM_CODES = {}
+NPC_DOOR_CODES = {}
+-- Pockets (NpcDoors.json "Pockets"; npc_doors.py create_npc_regions): door
+-- spots behind an obstacle inside their area sit in a pocket region
+-- (NPC_POCKETS, generated; d.area = the pocket) that exists only while
+-- npc_entrances is on. Entries lead in from other areas, Exits lead out
+-- (none = the doors are the only way out). A gate paired with a door spot
+-- lands in its pocket. The apworld gives a pocket its AreaID as game_area_id,
+-- so it inherits that area's backside / Oannes checkpoint flags, which the
+-- RequireFDC / RequireTotem gates read.
+NPC_POCKET_ENTRIES = {}  -- from area -> { {pocket region, logic} }
+for region, p in pairs(NPC_POCKETS or {}) do
+    for _, e in ipairs(p.entries) do
+        NPC_POCKET_ENTRIES[e[1]] = NPC_POCKET_ENTRIES[e[1]] or {}
+        table.insert(NPC_POCKET_ENTRIES[e[1]], { region, e[2] })
+    end
+    if BACKSIDE_AREAS[p.area] then BACKSIDE_AREAS[region] = true end
+    if OANNES_CHECKPOINT_AREAS[p.area] then OANNES_CHECKPOINT_AREAS[region] = true end
+end
+if NPC_DOORS then
+    for _, d in ipairs(NPC_DOORS) do
+        NPC_DOOR_CODES[d.code] = d
+        ER_ENTRANCE_DATA[d.code] = { area = d.area }
+        local list = ER_ENTRANCES_BY_AREA[d.area]
+        if not list then
+            list = {}
+            ER_ENTRANCES_BY_AREA[d.area] = list
+        end
+        list[#list + 1] = { code = d.code, logic = d.logic, is_soul_gate = false, vanilla_cost = nil,
+                            vanilla_target_area = NPC_ROOMS[d.room].area, npc = true }
+    end
+    for _, r in pairs(NPC_ROOMS) do
+        NPC_ROOM_CODES[r.code] = r
+        ER_ENTRANCE_DATA[r.code] = { area = r.area }
+    end
+end
+
+-- Talk events (server-side event locations in the apworld): "can reach that
+-- NPC's room". Only referenced through the swaps below, which apply only
+-- while the option is on; off, they answer true so nothing changes.
+-- Room IDs can be renamed in NpcDoors.json (Freyr -> Frey was requested):
+-- the first ID that exists wins.
+local function _room_reach(...)
+    for _, id in ipairs({ ... }) do
+        if NPC_ROOMS and NPC_ROOMS[id] then return CanReach("NPCRoom" .. id) end
+    end
+    return false
+end
+NPC_EVENTS = {
+    ["Talked to Xelpud"] = function() return _room_reach("Xelpud") end,
+    ["Talked to Hades"] = function() return _room_reach("Hades") end,
+    ["Talked to Frey"] = function() return _room_reach("Frey", "Freyr") end,
+    ["Talked to Voluspa"] = function() return _room_reach("Voluspa") end,
+    -- Aten-Ra's ankh: talk chain Horus -> Aten-Ra A -> Horus -> Aten-Ra B.
+    -- The rooms stay enterable, so in logic it is just reaching all three.
+    ["Talked to Horus"] = function() return _room_reach("HorusRa") end,
+    ["Talked to Aten-Ra A"] = function() return _room_reach("AtenRaA") end,
+    ["Talked to Aten-Ra B"] = function() return _room_reach("AtenRaB") end,
+    ["Freya's Pendant Delivered"] = function()
+        return _room_reach("Frey", "Freyr") and Has("Freya's Pendant")
+    end,
+    -- 2026-12-14: Osiris needs Anubis (OsirisDoor logic in NpcDoors.json);
+    -- Surtr's ankh needs the Light Scythe handed to Sinmara; one Four Trials
+    -- trial is Eros; Frey's Ship / the Anchor need Brokkr + Eitri; Maat's
+    -- Feather needs Shennong.
+    ["Talked to Anubis"] = function() return _room_reach("Anubis") end,
+    ["Light Scythe Delivered"] = function()
+        return _room_reach("Sinmara") and Has("Light Scythe")
+    end,
+    ["Talked to Eros"] = function() return _room_reach("Eros") end,
+    ["Talked to Brokkr"] = function() return _room_reach("Brokkr") end,
+    ["Talked to Eitri"] = function() return _room_reach("Eitri") end,
+    ["Talked to Shennong"] = function() return _room_reach("Shennong") end,
+}
+
+-- World.json rules that stand in for "can talk to NPC X", rewritten while the
+-- option is on (npc_doors.py TALK_LOGIC_EDITS). Each pattern is matched
+-- literally and is specific to the rules it targets: the three fairies, the
+-- Kujata fight (both its normal and minimal branch start with this), and the
+-- Sakit puzzle + its glossary. The Mausoleum A-5 exit, the rubble exit and the
+-- f01Right Xelpud gate are edge rules, patched in get_dynamic_exits.
+local NPC_RULE_SUBS = {
+    { "HasAnkhFor(Kujata) and", "HasAnkhFor(Kujata) and Has(Talked to Frey) and Has(Talked to Voluspa) and" },
+    { "HasAnkhFor(Aten Ra) and", "HasAnkhFor(Aten Ra) and Has(Talked to Horus) and Has(Talked to Aten-Ra A) and Has(Talked to Aten-Ra B) and" },
+    { "(Has(Enga Musica) and IsDead(Vidofnir))", "(Has(Talked to Hades) and IsDead(Vidofnir))" },
+    -- Proxies for Sinmara / Eros / Brokkr+Eitri / Shennong (npc_doors.py
+    -- TALK_LOGIC_EDITS, 2026-12-14). Surtr matches both normal and minimal.
+    { "HasAnkhFor(Surtr) and", "HasAnkhFor(Surtr) and Has(Light Scythe Delivered) and" },
+    { "CanReach(HL) and IsDead(Fenrir)", "Has(Talked to Eros) and IsDead(Fenrir)" },
+    { "IsDead(Ixtab) and (Has(Origin Sigil) or Has(Feather) or Has(Grapple Claw))", "IsDead(Ixtab) and (Has(Origin Sigil) or Has(Feather) or Has(Grapple Claw)) and Has(Talked to Brokkr) and Has(Talked to Eitri)" },
+    { "CanReach(DF Main) and Has(Glove)", "Has(Talked to Brokkr) and Has(Talked to Eitri) and Has(Glove)" },
+    { "CanReach(AC Tablet) and IsDead(Ammit)", "Has(Talked to Shennong) and IsDead(Ammit)" },
+}
+local _npc_rewrite_cache = {}
+local function _plain(s) return (s:gsub("[%^%$%(%)%%%.%[%]%*%+%-%?]", "%%%0")) end
+function NpcRewrite(expr)
+    if not NpcDoorsOn() then return expr end
+    local cached = _npc_rewrite_cache[expr]
+    if cached then return cached end
+    local out = expr
+    for _, sub in ipairs(NPC_RULE_SUBS) do
+        out = out:gsub(_plain(sub[1]), (sub[2]:gsub("%%", "%%%%")))
+    end
+    _npc_rewrite_cache[expr] = out
+    return out
+end
+
+-- Edge-rule swaps (npc_doors.py): exit, area -> replacement while on.
+NPC_EDGE_LOGIC = {
+    -- Mausoleum of Giants Left Door (A-5): CanReach(Annwfn Main) -> Talked to Frey
+    ["er_mausoleum_of_giants_left_door__a_5"] = function(logic) return "Has(Talked to Frey)" end,
+    -- f01Right (VoD Main F-5 -> GoG): Xelpud opens the way to the ruins
+    ["er_village_of_departure_main__f_5"] = function(logic)
+        return "(" .. logic .. ") and Has(Talked to Xelpud)"
+    end,
+}
+
+-- ExitLogic(code): the exit's own edge rule as the flood fill uses it (with
+-- the NPC_EDGE_LOGIC swap while npc_entrances is on). Entrance markers whose
+-- exit is NPC-gated call this instead of hard-coding the World.json rule, so
+-- e.g. the Mausoleum A-5 marker follows "Talked to Frey" when Frey's room was
+-- shuffled away from Annwfn.
+function ExitLogic(code)
+    local data = ER_ENTRANCE_DATA[code]
+    local list = data and ER_ENTRANCES_BY_AREA[data.area]
+    if not list then return false end
+    for _, e in ipairs(list) do
+        if e.code == code then
+            local logic = e.logic
+            if NpcDoorsOn() and NPC_EDGE_LOGIC[code] then
+                logic = NPC_EDGE_LOGIC[code](logic)
+            end
+            return eval_logic_bool(logic)
+        end
+    end
+    return false
+end
+
 ENTRANCE_CODES = {}
 
 for code, _ in pairs(ER_ENTRANCE_DATA) do
@@ -1594,16 +1769,43 @@ local function get_dynamic_exits(area_id)
                 end
             end
 
+            -- NPC door shuffle: Freyr opens the Mausoleum rubble instead of
+            -- merely reaching Annwfn (npc_doors.py TALK_LOGIC_EDITS).
+            if area_id == "MausoleumofGiantsRubble" and target_area == "MausoleumofGiants"
+                and NpcDoorsOn() then
+                edge_logic = "CanWarp or Has(Talked to Frey)"
+            end
+
             -- Static exits are never re-pointed, so live target == vanilla.
             table.insert(exits, {target_area, edge_logic, target_area})
         end
     end
 
+    -- 1b. NPC door pockets (npc_entrances only): Entries in, Exits out.
+    -- Internal edges (slot 4 nil): no FDC gate, as in the apworld.
+    if NpcDoorsOn() then
+        for _, e in ipairs(NPC_POCKET_ENTRIES[area_id] or {}) do
+            table.insert(exits, {e[1], e[2], e[1]})
+        end
+        local p = NPC_POCKETS and NPC_POCKETS[area_id]
+        if p then
+            for _, e in ipairs(p.exits) do
+                table.insert(exits, {e[1], e[2], e[1]})
+            end
+        end
+    end
+
     -- 2. Add ER mapped exits OR Vanilla exits based on the setting
     if ER_ENTRANCES_BY_AREA and ER_ENTRANCES_BY_AREA[area_id] then
+        local npc_on = NpcDoorsOn()
         for _, entrance in ipairs(ER_ENTRANCES_BY_AREA[area_id]) do
+          -- NPC door spots only exist while npc_entrances is on.
+          if npc_on or not entrance.npc then
             local edge_logic = entrance.logic
-            
+            if npc_on and NPC_EDGE_LOGIC[entrance.code] then
+                edge_logic = NPC_EDGE_LOGIC[entrance.code](edge_logic)
+            end
+
             -- Inject soul gate cost check using the manually-toggled cost item.
             if entrance.is_soul_gate then
                 edge_logic = string.format("(%s) and SoulGateCost(%s)", edge_logic, entrance.code)
@@ -1654,6 +1856,7 @@ local function get_dynamic_exits(area_id)
                                          entrance.vanilla_target_area, true})
                 end
             end
+          end
         end
     end
 
@@ -1764,7 +1967,7 @@ LOGIC_FUNCS = {
     Has=Has, IsDead=IsDead, PuzzleFinished=PuzzleFinished, CanWarp=CanWarp,
     CanChant=CanChant, CanUse=CanUse, CanReach=CanReach, CanStopTime=CanStopTime,
     CanSpinCorridor=CanSpinCorridor, CanSealCorridor=CanSealCorridor, CanKill=CanKill,
-    CanKillHere=CanKillHere, ERVanilla=ERVanilla,
+    CanKillHere=CanKillHere, ERVanilla=ERVanilla, ExitLogic=ExitLogic,
     MeleeAttack=MeleeAttack, HorizontalAttack=HorizontalAttack,
     OrbCount=OrbCount, SkullCount=SkullCount, GuardianKills=GuardianKills,
     SoulGateCost=SoulGateCost,
@@ -1787,6 +1990,7 @@ end)
 function lm2_logic(expression)
     -- Reachability cache is invalidated by the "invalidate_reach_cache" watch
     -- when items/entrances change, so it's safe to reuse across rule evals.
+    expression = NpcRewrite(expression)
 
     local function run()
         local tokens = tokenize(expression)
@@ -1815,12 +2019,89 @@ function lm2_logic(expression)
     return ACCESS_RED
 end
 
+-- NPC door shuffle rule for an NPC-room check (generated into the shared
+-- location files as ^$lm2_npc|<key>|<original rule>):
+--   key "loc:<ap id>"  -> one check: reach its room(s) and its room Logic
+--   key "room:<A,B>"   -> a location holding room checks: reach any room
+-- With the option off the original World.json rule applies unchanged.
+local _npc_expr_cache = {}
+local function _npc_expr(key)
+    local cached = _npc_expr_cache[key]
+    if cached then return cached end
+    local kind, rest = key:match("^(%a+):(.*)$")
+    local rooms, logic
+    if kind == "fairy" then
+        -- A Fairy Guild officer unlocks his fairy once Freya's Pendant is
+        -- with Frey: reach his room (wherever it was shuffled).
+        local expr = "CanReach(NPCRoom" .. rest .. ") and Has(Fairy Guild Pass) and Has(Freya's Pendant Delivered)"
+        _npc_expr_cache[key] = expr
+        return expr
+    elseif kind == "event" then
+        -- Map marker of a pocket event (puzzle / miniboss): the pocket reach
+        -- plus CanKillHere, which honours a ticked marker (boss_* toggle) and
+        -- reads the pocket's requirements while the option is on.
+        local p = NPC_POCKET_EVENTS and NPC_POCKET_EVENTS[rest]
+        if not p then return nil end
+        local expr = "CanReach(" .. p.pocket .. ") and CanKillHere(" .. rest .. ")"
+        _npc_expr_cache[key] = expr
+        return expr
+    elseif kind == "loc" then
+        local rule = NPC_LOC_RULES and NPC_LOC_RULES[tonumber(rest)]
+        if not rule then return nil end
+        if rule.pocket then
+            -- Pocket check: moved into the door's pocket region.
+            local expr = "CanReach(" .. rule.pocket .. ")"
+            if rule.logic ~= "True" then expr = expr .. " and (" .. rule.logic .. ")" end
+            _npc_expr_cache[key] = expr
+            return expr
+        end
+        rooms, logic = rule.rooms, rule.logic
+    elseif kind == "room" then
+        rooms = {}
+        for r in rest:gmatch("[^,]+") do rooms[#rooms + 1] = r end
+    else
+        return nil
+    end
+    local reach = {}
+    for _, r in ipairs(rooms) do reach[#reach + 1] = "CanReach(NPCRoom" .. r .. ")" end
+    local expr = "(" .. table.concat(reach, " or ") .. ")"
+    if logic and logic ~= "True" then expr = expr .. " and (" .. logic .. ")" end
+    _npc_expr_cache[key] = expr
+    return expr
+end
+
+function lm2_npc(key, expression)
+    if NpcDoorsOn() then
+        local expr = _npc_expr(key)
+        if expr then return lm2_logic(expr) end
+        print("LM2 Logic: unknown NPC rule key " .. tostring(key))
+        return ACCESS_RED
+    end
+    return lm2_logic(expression or "False")
+end
+-- Cursed chest moved into a pocket: ^$lm2_npc_cursed|<key>|<id>|<original>.
+-- Keeps the Mulana Talisman gate; only the reach rule swaps.
+function lm2_npc_cursed(key, id, expression)
+    if NpcDoorsOn() then
+        local expr = _npc_expr(key)
+        if expr then return lm2_cursed(id, expr) end
+        print("LM2 Logic: unknown NPC rule key " .. tostring(key))
+        return ACCESS_RED
+    end
+    return lm2_cursed(id, expression or "False")
+end
+function lm2_npc_on() return NpcDoorsOn() end
+function lm2_npc_off() return not NpcDoorsOn() end
+
 function lm2_cursed(id, reachability)
     -- A cursed chest cannot be opened until the Mulana Talisman is found, so
     -- show it as unreachable (red) rather than yellow until then.
     if Cursed(id) and not Has("Mulana Talisman") then
         return ACCESS_RED
     end
+
+    -- NPC talk swaps (Anchor / Maat's Feather / Four Trials are cursed chests).
+    reachability = NpcRewrite(reachability)
 
     -- Reachability via the normal (intuitive) pass.
     _GLITCH_ACTIVE = false

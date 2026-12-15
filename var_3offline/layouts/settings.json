@@ -42,6 +42,7 @@
                                         "setting_shuffle_guardian_souls",
                                         "setting_guardian_ankhs",
                                         "setting_gate_entrances",
+                                        "setting_npc_entrances",
                                         "setting_decoupled_entrances",
                                         "setting_autotrack_entrances",
                                         "setting_autoswitch_map",

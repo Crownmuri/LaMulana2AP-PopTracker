@@ -58,6 +58,7 @@ Tracker:AddItems("items/logic.json")
 Tracker:AddItems("items/settings.json")
 Tracker:AddItems(ER .. "items/entrances.json")
 Tracker:AddItems(ER .. "items/escape.json")
+Tracker:AddItems(ER .. "items/npc_doors.json")
 Tracker:AddItems("items/shop_marks.json")
 Tracker:AddItems("items/cursed.json")
 
@@ -84,6 +85,7 @@ Tracker:AddLocations("locations/spiral_hell.json")
 Tracker:AddLocations("locations/tower_of_oannes.json")
 Tracker:AddLocations("locations/starting_shop.json")
 Tracker:AddLocations(ER .. "locations/entrances.json")
+Tracker:AddLocations(ER .. "locations/npc_doors.json")
 Tracker:AddLocations("locations/potlegend.json")
 Tracker:AddLocations("locations/enemyglossary.json")
 Tracker:AddLocations("locations/glossarylegend.json")
@@ -93,6 +95,7 @@ Tracker:AddLocations("locations/glossarylegend.json")
 -- Maps
 -- ============================================================
 Tracker:AddMaps("maps/maps.json")
+Tracker:AddMaps(ER .. "maps/npc_rooms.json")
 
 -- ============================================================
 -- Layouts
@@ -104,12 +107,15 @@ Tracker:AddLayouts("layouts/broadcast.json")
 Tracker:AddLayouts("layouts/settings.json")
 Tracker:AddLayouts(ER .. "layouts/entrances.json")
 Tracker:AddLayouts(ER .. "layouts/escape.json")
+Tracker:AddLayouts(ER .. "layouts/npc_doors.json")
 Tracker:AddLayouts("layouts/shops.json")
 
 
 -- ============================================================
 -- Logic
 -- ============================================================
+-- NPC door shuffle tables first: logic.lua and entrance_mapping.lua read them at load.
+ScriptHost:LoadScript(ER .. "scripts/npc_doors_data.lua")
 ScriptHost:LoadScript(ER .. "scripts/logic.lua")
 ScriptHost:LoadScript(ER .. "scripts/entrance_mapping.lua")
 ScriptHost:LoadScript(ER .. "scripts/escape_route.lua")
@@ -118,3 +124,14 @@ ScriptHost:LoadScript(ER .. "scripts/escape_route.lua")
 -- AP Autotracking
 -- ============================================================
 ScriptHost:LoadScript("scripts/autotracking.lua")
+
+-- NPC door shuffle: each NPC-room check is also hosted on its door triangle
+-- (var_0er/locations/npc_doors.json), so AP clears both sections.
+if LOCATION_MAPPING and NPC_EXTRA_PATHS then
+    for id, paths in pairs(NPC_EXTRA_PATHS) do
+        local list = LOCATION_MAPPING[id]
+        if list then
+            for _, p in ipairs(paths) do list[#list + 1] = p end
+        end
+    end
+end

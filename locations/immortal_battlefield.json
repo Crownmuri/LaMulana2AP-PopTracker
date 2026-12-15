@@ -28,21 +28,21 @@
                         "name": "Shop Slot 1",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(IBTop)"
+                            "^$lm2_npc|loc:430226|CanReach(IBTop)"
                         ]
                     },
                     {
                         "name": "Shop Slot 2",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(IBTop)"
+                            "^$lm2_npc|loc:430227|CanReach(IBTop)"
                         ]
                     },
                     {
                         "name": "Shop Slot 3",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(IBTop)"
+                            "^$lm2_npc|loc:430228|CanReach(IBTop)"
                         ]
                     },
                     {
@@ -52,12 +52,15 @@
                             "setting_glossanity_npc"
                         ],
                         "access_rules": [
-                            "^$lm2_logic|CanReach(IBTop)"
+                            "^$lm2_npc|loc:432041|CanReach(IBTop)"
                         ]
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(IBTop)"
+                    "^$lm2_npc|room:Peibalusa|CanReach(IBTop)"
+                ],
+                "visibility_rules": [
+                    "$lm2_npc_off"
                 ]
             },
             {
@@ -499,11 +502,17 @@
                 "sections": [
                     {
                         "name": "Dialogue",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:430190|True"
+                        ]
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(IBMain) and (CanReach(Annwfn Main) and GuardianKills(4))"
+                    "^$lm2_npc|room:Mulbruk|CanReach(IBMain) and (CanReach(Annwfn Main) and GuardianKills(4))"
+                ],
+                "visibility_rules": [
+                    "$lm2_npc_off"
                 ]
             },
             {
@@ -639,21 +648,21 @@
                         "name": "Shop Slot 1",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(IBRight) and (IsDead(Cetus))"
+                            "^$lm2_npc|loc:430229|CanReach(IBRight) and (IsDead(Cetus))"
                         ]
                     },
                     {
                         "name": "Shop Slot 2",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(IBRight) and (IsDead(Cetus))"
+                            "^$lm2_npc|loc:430230|CanReach(IBRight) and (IsDead(Cetus))"
                         ]
                     },
                     {
                         "name": "Shop Slot 3",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(IBRight) and (IsDead(Cetus))"
+                            "^$lm2_npc|loc:430231|CanReach(IBRight) and (IsDead(Cetus))"
                         ]
                     },
                     {
@@ -663,12 +672,15 @@
                             "setting_glossanity_npc"
                         ],
                         "access_rules": [
-                            "^$lm2_logic|CanReach(IBRight) and (IsDead(Cetus))"
+                            "^$lm2_npc|loc:432042|CanReach(IBRight) and (IsDead(Cetus))"
                         ]
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(IBRight)"
+                    "^$lm2_npc|room:HiroRoderick|CanReach(IBRight)"
+                ],
+                "visibility_rules": [
+                    "$lm2_npc_off"
                 ]
             },
             {
@@ -1753,14 +1765,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432036|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(IBTopLeft)"
+                    "^$lm2_npc|room:Kubera|CanReach(IBTopLeft)"
                 ],
                 "map_locations": [
                     {
@@ -1776,14 +1791,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432037|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(IBMain)"
+                    "^$lm2_npc|room:Soma|CanReach(IBMain)"
                 ],
                 "map_locations": [
                     {
@@ -1799,14 +1817,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432038|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(IBMain) and (Has(Feather) or Has(Grapple Claw) or IsDead(Cetus) or TrickyLogic)"
+                    "^$lm2_npc|room:Yama|CanReach(IBMain) and (Has(Feather) or Has(Grapple Claw) or IsDead(Cetus) or TrickyLogic)"
                 ],
                 "map_locations": [
                     {
@@ -1822,14 +1843,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432039|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(IBDinosaur)"
+                    "^$lm2_npc|room:Alviss|CanReach(IBDinosaur)"
                 ],
                 "map_locations": [
                     {

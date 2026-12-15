@@ -255,21 +255,21 @@
                         "name": "Shop Slot 1",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(DFMain) and (Has(Birth Sigil))"
+                            "^$lm2_npc|loc:430208|CanReach(DFMain) and (Has(Birth Sigil))"
                         ]
                     },
                     {
                         "name": "Shop Slot 2",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(DFMain) and (Has(Birth Sigil))"
+                            "^$lm2_npc|loc:430209|CanReach(DFMain) and (Has(Birth Sigil))"
                         ]
                     },
                     {
                         "name": "Shop Slot 3",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(DFMain) and (Has(Birth Sigil))"
+                            "^$lm2_npc|loc:430210|CanReach(DFMain) and (Has(Birth Sigil))"
                         ]
                     },
                     {
@@ -279,12 +279,15 @@
                             "setting_glossanity_npc"
                         ],
                         "access_rules": [
-                            "^$lm2_logic|CanReach(DFMain) and (Has(Birth Sigil))"
+                            "^$lm2_npc|loc:432069|CanReach(DFMain) and (Has(Birth Sigil))"
                         ]
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(DFMain)"
+                    "^$lm2_npc|room:Shuhoka|CanReach(DFMain)"
+                ],
+                "visibility_rules": [
+                    "$lm2_npc_off"
                 ]
             },
             {
@@ -760,14 +763,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432064|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(DFRight)"
+                    "^$lm2_npc|room:Hermod|CanReach(DFRight)"
                 ],
                 "map_locations": [
                     {
@@ -793,18 +799,24 @@
                 "sections": [
                     {
                         "name": "NPC Glossary (Brokkr)",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432065|True"
+                        ]
                     },
                     {
                         "name": "NPC Glossary (Eitri)",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432066|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(DFMain)"
+                    "^$lm2_npc|room:Brokkr,Eitri|CanReach(DFMain)"
                 ]
             },
             {
@@ -812,14 +824,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432067|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(DFRight)"
+                    "^$lm2_npc|room:Tyr|CanReach(DFRight)"
                 ],
                 "map_locations": [
                     {
@@ -836,14 +851,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432068|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(DFTop)"
+                    "^$lm2_npc|room:Thor|CanReach(DFTop)"
                 ],
                 "map_locations": [
                     {

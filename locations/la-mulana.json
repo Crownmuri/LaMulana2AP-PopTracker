@@ -31,11 +31,17 @@
                 "sections": [
                     {
                         "name": "Dialogue",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:430185|True"
+                        ]
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(VoD)"
+                    "^$lm2_npc|room:Xelpud|CanReach(VoD)"
+                ],
+                "visibility_rules": [
+                    "$lm2_npc_off"
                 ]
             },
             {
@@ -103,11 +109,17 @@
                 "sections": [
                     {
                         "name": "Dialogue",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:430183|True"
+                        ]
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(VoD) and (IsDead(Vritra) or GuardianKills(6))"
+                    "^$lm2_npc|room:AlsedanaGiltoriyo|CanReach(VoD) and (IsDead(Vritra) or GuardianKills(6))"
+                ],
+                "visibility_rules": [
+                    "$lm2_npc_off"
                 ]
             },
             {
@@ -177,26 +189,29 @@
                         "name": "Shop Slot 1",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(VoD)"
+                            "^$lm2_npc|loc:430192|CanReach(VoD)"
                         ]
                     },
                     {
                         "name": "Shop Slot 2",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(VoD)"
+                            "^$lm2_npc|loc:430193|CanReach(VoD)"
                         ]
                     },
                     {
                         "name": "Shop Slot 3",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(VoD)"
+                            "^$lm2_npc|loc:430194|CanReach(VoD)"
                         ]
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(VoD)"
+                    "^$lm2_npc|room:Nebur|CanReach(VoD)"
+                ],
+                "visibility_rules": [
+                    "$lm2_npc_off"
                 ]
             },
             {
@@ -230,21 +245,21 @@
                         "name": "Shop Slot 1",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(VoD)"
+                            "^$lm2_npc|loc:430195|CanReach(VoD)"
                         ]
                     },
                     {
                         "name": "Shop Slot 2",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(VoD)"
+                            "^$lm2_npc|loc:430196|CanReach(VoD)"
                         ]
                     },
                     {
                         "name": "Shop Slot 3",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(VoD)"
+                            "^$lm2_npc|loc:430197|CanReach(VoD)"
                         ]
                     },
                     {
@@ -254,12 +269,15 @@
                             "setting_glossanity_npc"
                         ],
                         "access_rules": [
-                            "^$lm2_logic|CanReach(VoD) and (Has(Ruins Encyclopedia))"
+                            "^$lm2_npc|loc:432225|CanReach(VoD) and (Has(Ruins Encyclopedia))"
                         ]
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(VoD)"
+                    "^$lm2_npc|room:Modro|CanReach(VoD)"
+                ],
+                "visibility_rules": [
+                    "$lm2_npc_off"
                 ]
             },
             {
@@ -293,21 +311,21 @@
                         "name": "Shop Slot 1",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(VoD)"
+                            "^$lm2_npc|loc:430198|CanReach(VoD)"
                         ]
                     },
                     {
                         "name": "Shop Slot 2",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(VoD)"
+                            "^$lm2_npc|loc:430199|CanReach(VoD)"
                         ]
                     },
                     {
                         "name": "Shop Slot 3",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(VoD)"
+                            "^$lm2_npc|loc:430200|CanReach(VoD)"
                         ]
                     },
                     {
@@ -317,12 +335,15 @@
                             "setting_glossanity_npc"
                         ],
                         "access_rules": [
-                            "^$lm2_logic|CanReach(VoD) and (Has(Ruins Encyclopedia))"
+                            "^$lm2_npc|loc:432224|CanReach(VoD) and (Has(Ruins Encyclopedia))"
                         ]
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(VoD)"
+                    "^$lm2_npc|room:Sidro|CanReach(VoD)"
+                ],
+                "visibility_rules": [
+                    "$lm2_npc_off"
                 ]
             },
             {
@@ -510,28 +531,28 @@
                         "name": "Shop Slot 1",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(GateofGuidance) and (CanReach(Gate of Illusion) and HorizontalAttack)"
+                            "^$lm2_npc|loc:430201|CanReach(GateofGuidance) and (CanReach(Gate of Illusion) and HorizontalAttack)"
                         ]
                     },
                     {
                         "name": "Shop Slot 2",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(GateofGuidance) and (CanReach(Gate of Illusion) and HorizontalAttack)"
+                            "^$lm2_npc|loc:430202|CanReach(GateofGuidance) and (CanReach(Gate of Illusion) and HorizontalAttack)"
                         ]
                     },
                     {
                         "name": "Shop Slot 3",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(GateofGuidance) and (CanReach(Gate of Illusion) and HorizontalAttack)"
+                            "^$lm2_npc|loc:430203|CanReach(GateofGuidance) and (CanReach(Gate of Illusion) and HorizontalAttack)"
                         ]
                     },
                     {
                         "name": "Shop Slot 4",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(GateofGuidance) and (CanReach(Gate of Illusion) and HorizontalAttack and GuardianKills(3))"
+                            "^$lm2_npc|loc:430204|CanReach(GateofGuidance) and (CanReach(Gate of Illusion) and HorizontalAttack and GuardianKills(3))"
                         ]
                     },
                     {
@@ -541,12 +562,15 @@
                             "setting_glossanity_npc"
                         ],
                         "access_rules": [
-                            "^$lm2_logic|CanReach(GateofGuidance) and (Has(Ruins Encyclopedia) or (CanReach(Gate of Illusion) and HorizontalAttack and GuardianKills(3)))"
+                            "^$lm2_npc|loc:432226|CanReach(GateofGuidance) and (Has(Ruins Encyclopedia) or (CanReach(Gate of Illusion) and HorizontalAttack and GuardianKills(3)))"
                         ]
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(GateofGuidance)"
+                    "^$lm2_npc|room:Hiner|CanReach(GateofGuidance)"
+                ],
+                "visibility_rules": [
+                    "$lm2_npc_off"
                 ]
             },
             {
@@ -653,11 +677,17 @@
                 "sections": [
                     {
                         "name": "Dialogue",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:430187|True"
+                        ]
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(EndlessCorridor)"
+                    "^$lm2_npc|room:FreyjaL08|CanReach(EndlessCorridor)"
+                ],
+                "visibility_rules": [
+                    "$lm2_npc_off"
                 ]
             },
             {

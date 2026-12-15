@@ -1412,6 +1412,19 @@ function lm2_logic(expression)
     return ACCESS_RED
 end
 
+-- NPC door shuffle (npc_entrances) is ER-only. The shared location files wrap
+-- every NPC-room check as ^$lm2_npc|<key>|<rule> and hide them behind
+-- $lm2_npc_off; var_0er/scripts/logic.lua swaps in the room-based rule. Here
+-- the option does not exist, so the original rule always applies.
+function lm2_npc(key, expression)
+    return lm2_logic(expression or "False")
+end
+function lm2_npc_cursed(key, id, expression)
+    return lm2_cursed(id, expression or "False")
+end
+function lm2_npc_on() return false end
+function lm2_npc_off() return true end
+
 function lm2_cursed(id, reachability)
     -- A cursed chest cannot be opened until the Mulana Talisman is found, so
     -- show it as unreachable (red) rather than yellow until then.

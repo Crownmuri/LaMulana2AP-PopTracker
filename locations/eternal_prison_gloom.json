@@ -129,11 +129,14 @@
                 "sections": [
                     {
                         "name": "Mural",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:430164|True"
+                        ]
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(EPG) and ((CanUse(Bomb) or (OutOfLogic and Has(Bomb))) and Has(Snapshot) and Has(Enga Musica))"
+                    "^$lm2_npc|loc:430164|CanReach(EPG) and ((CanUse(Bomb) or (OutOfLogic and Has(Bomb))) and Has(Snapshot) and Has(Enga Musica))"
                 ]
             },
             {
@@ -160,11 +163,14 @@
                 "sections": [
                     {
                         "name": "FreeStanding",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:430139|True"
+                        ]
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(EPG) and (IsDead(Ratatoskr 4))"
+                    "^$lm2_npc|loc:430139|CanReach(EPG) and (IsDead(Ratatoskr 4))"
                 ]
             },
             {
@@ -184,7 +190,7 @@
                         "item_count": 1,
                         "hosted_item": "boss_key_fairy",
                         "access_rules": [
-                            "^$lm2_logic|CanReach(EPG) and (Has(Fairy Guild Pass) and Has(Freya's Pendant) and CanReach(Annwfn Right))"
+                            "^$lm2_logic|CanReach(EPG) and (Has(Fairy Guild Pass) and Has(Freya's Pendant) and CanReach(Annwfn Main))"
                         ]
                     },
                     {
@@ -194,9 +200,12 @@
                             "setting_glossanity_npc"
                         ],
                         "access_rules": [
-                            "^$lm2_logic|CanReach(EPG)"
+                            "^$lm2_npc|loc:432203|CanReach(EPG)"
                         ]
                     }
+                ],
+                "visibility_rules": [
+                    "$lm2_npc_off"
                 ]
             },
             {
@@ -209,7 +218,7 @@
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(EPG) and (Has(Enga Musica) and Has(Feather) and CanChant(Fire) and CanChant(Earth) and CanChant(Sun))"
+                    "^$lm2_npc|event:garm_statue_puzzle|CanReach(EPG) and (Has(Enga Musica) and Has(Feather) and CanChant(Fire) and CanChant(Earth) and CanChant(Sun))"
                 ]
             },
             {
@@ -236,11 +245,14 @@
                 "sections": [
                     {
                         "name": "FreeStanding",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:430071|True"
+                        ]
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(EPG) and (Has(Key Fairy) and Has(Life Sigil) and PuzzleFinished(Garm Statue Puzzle))"
+                    "^$lm2_npc|loc:430071|CanReach(EPG) and (Has(Key Fairy) and Has(Life Sigil) and PuzzleFinished(Garm Statue Puzzle))"
                 ]
             },
             {
@@ -274,7 +286,7 @@
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(EPG) and CanKill(Ratatoskr 4)"
+                    "^$lm2_npc|event:ratatoskr_4|CanReach(EPG) and CanKill(Ratatoskr 4)"
                 ]
             },
             {
@@ -290,14 +302,17 @@
                 "sections": [
                     {
                         "name": "Pot",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:430687|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
                     "setting_potsanity_low_value"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(EPG) and (PuzzleFinished(Garm Statue Puzzle))"
+                    "^$lm2_npc|loc:430687|CanReach(EPG) and (PuzzleFinished(Garm Statue Puzzle))"
                 ]
             },
             {
@@ -313,14 +328,17 @@
                 "sections": [
                     {
                         "name": "Pot",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:430685|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
                     "setting_potsanity_bomb"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(EPG) and (HorizontalAttack and Has(Enga Musica))"
+                    "^$lm2_npc|loc:430685|CanReach(EPG) and (HorizontalAttack and Has(Enga Musica))"
                 ]
             },
             {
@@ -336,14 +354,17 @@
                 "sections": [
                     {
                         "name": "Pot",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:430689|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
                     "setting_potsanity_bomb"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(EPG) and (PuzzleFinished(Garm Statue Puzzle) and HorizontalAttack)"
+                    "^$lm2_npc|loc:430689|CanReach(EPG) and (PuzzleFinished(Garm Statue Puzzle) and HorizontalAttack)"
                 ]
             },
             {
@@ -359,14 +380,17 @@
                 "sections": [
                     {
                         "name": "Pot",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:430688|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
                     "setting_potsanity_earth_spear"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(EPG) and (PuzzleFinished(Garm Statue Puzzle))"
+                    "^$lm2_npc|loc:430688|CanReach(EPG) and (PuzzleFinished(Garm Statue Puzzle))"
                 ]
             },
             {
@@ -681,14 +705,17 @@
                 "sections": [
                     {
                         "name": "Pot",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:430679|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
                     "setting_potsanity_high_value"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(EPG) and ((((Has(Feather) or Has(Grapple Claw)) and HorizontalAttack and CanWarp) or IsDead(Vidofnir)))"
+                    "^$lm2_npc|loc:430679|CanReach(EPG) and ((((Has(Feather) or Has(Grapple Claw)) and HorizontalAttack and CanWarp) or IsDead(Vidofnir)))"
                 ]
             },
             {
@@ -696,14 +723,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432194|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(EPG) and ((((Has(Feather) or Has(Grapple Claw)) and HorizontalAttack) or IsDead(Vidofnir)))"
+                    "^$lm2_npc|room:Ereshkigal|CanReach(EPG) and ((((Has(Feather) or Has(Grapple Claw)) and HorizontalAttack) or IsDead(Vidofnir)))"
                 ],
                 "map_locations": [
                     {
@@ -719,14 +749,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432195|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(EPG) and (Has(Enga Musica) and Has(Feather))"
+                    "^$lm2_npc|room:Hades|CanReach(EPG) and (Has(Enga Musica) and Has(Feather))"
                 ],
                 "map_locations": [
                     {
@@ -788,14 +821,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432198|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(EPG)"
+                    "^$lm2_npc|room:Izanami|CanReach(EPG)"
                 ],
                 "map_locations": [
                     {

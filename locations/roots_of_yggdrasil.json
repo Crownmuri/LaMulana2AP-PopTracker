@@ -362,21 +362,21 @@
                         "name": "Shop Slot 1",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(RoYBottom)"
+                            "^$lm2_npc|loc:430205|CanReach(RoYBottom)"
                         ]
                     },
                     {
                         "name": "Shop Slot 2",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(RoYBottom)"
+                            "^$lm2_npc|loc:430206|CanReach(RoYBottom)"
                         ]
                     },
                     {
                         "name": "Shop Slot 3",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(RoYBottom)"
+                            "^$lm2_npc|loc:430207|CanReach(RoYBottom)"
                         ]
                     },
                     {
@@ -386,12 +386,15 @@
                             "setting_glossanity_npc"
                         ],
                         "access_rules": [
-                            "^$lm2_logic|CanReach(RoYBottom)"
+                            "^$lm2_npc|loc:432012|CanReach(RoYBottom)"
                         ]
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(RoYBottom)"
+                    "^$lm2_npc|room:Korobock|CanReach(RoYBottom)"
+                ],
+                "visibility_rules": [
+                    "$lm2_npc_off"
                 ]
             },
             {
@@ -816,14 +819,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432009|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(RoY)"
+                    "^$lm2_npc|room:Sigyn|CanReach(RoY)"
                 ]
             },
             {
@@ -840,14 +846,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432010|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(RoYMiddle)"
+                    "^$lm2_npc|room:Vili|CanReach(RoYMiddle)"
                 ]
             },
             {
@@ -864,14 +873,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432011|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(RoYBottom)"
+                    "^$lm2_npc|room:Ve|CanReach(RoYBottom)"
                 ]
             }
         ],

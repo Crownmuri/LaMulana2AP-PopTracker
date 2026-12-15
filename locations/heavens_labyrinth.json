@@ -100,21 +100,21 @@
                         "name": "Shop Slot 1",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(HL) and (Has(Grapple Claw) and Has(Feather))"
+                            "^$lm2_npc|loc:430247|CanReach(HL) and (Has(Grapple Claw) and Has(Feather))"
                         ]
                     },
                     {
                         "name": "Shop Slot 2",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(HL) and (Has(Grapple Claw) and Has(Feather))"
+                            "^$lm2_npc|loc:430248|CanReach(HL) and (Has(Grapple Claw) and Has(Feather))"
                         ]
                     },
                     {
                         "name": "Shop Slot 3",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(HL) and (Has(Grapple Claw) and Has(Feather))"
+                            "^$lm2_npc|loc:430249|CanReach(HL) and (Has(Grapple Claw) and Has(Feather))"
                         ]
                     },
                     {
@@ -124,12 +124,15 @@
                             "setting_glossanity_npc"
                         ],
                         "access_rules": [
-                            "^$lm2_logic|CanReach(HL) and (Has(Grapple Claw) and Has(Feather))"
+                            "^$lm2_npc|loc:432124|CanReach(HL) and (Has(Grapple Claw) and Has(Feather))"
                         ]
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(HL)"
+                    "^$lm2_npc|room:Megarock|CanReach(HL)"
+                ],
+                "visibility_rules": [
+                    "$lm2_npc_off"
                 ]
             },
             {
@@ -859,14 +862,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432120|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(HL)"
+                    "^$lm2_npc|room:Hermes|CanReach(HL)"
                 ],
                 "map_locations": [
                     {
@@ -882,14 +888,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432121|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(HL)"
+                    "^$lm2_npc|room:Eros|CanReach(HL)"
                 ],
                 "map_locations": [
                     {
@@ -905,14 +914,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432122|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(HL)"
+                    "^$lm2_npc|room:Orpheus|CanReach(HL)"
                 ],
                 "map_locations": [
                     {
@@ -928,14 +940,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432123|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(HL) and (HorizontalAttack or CanReach(HLSpun))"
+                    "^$lm2_npc|room:Baphomet|CanReach(HL) and (HorizontalAttack or CanReach(HLSpun))"
                 ],
                 "map_locations": [
                     {

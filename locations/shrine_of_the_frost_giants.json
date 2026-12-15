@@ -91,7 +91,7 @@
                         "item_count": 1,
                         "hosted_item": "boss_weapon_fairy",
                         "access_rules": [
-                            "^$lm2_logic|CanReach(SotFGMain) and (Has(Fairy Guild Pass) and Has(Freya's Pendant) and CanReach(Annwfn Right))"
+                            "^$lm2_logic|CanReach(SotFGMain) and (Has(Fairy Guild Pass) and Has(Freya's Pendant) and CanReach(Annwfn Main))"
                         ]
                     },
                     {
@@ -101,9 +101,12 @@
                             "setting_glossanity_npc"
                         ],
                         "access_rules": [
-                            "^$lm2_logic|CanReach(SotFGMain)"
+                            "^$lm2_npc|loc:432086|CanReach(SotFGMain)"
                         ]
                     }
+                ],
+                "visibility_rules": [
+                    "$lm2_npc_off"
                 ]
             },
             {
@@ -437,21 +440,21 @@
                         "name": "Shop Slot 1",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(SotFGLeft) and ((((Has(Snow Shoes) and Has(Gale Fibula)) or CanStopTime) and PuzzleFinished(Bergelmir)) or (TrickyLogic and PuzzleFinished(Bergelmir)))"
+                            "^$lm2_npc|loc:430232|CanReach(SotFGLeft) and ((((Has(Snow Shoes) and Has(Gale Fibula)) or CanStopTime) and PuzzleFinished(Bergelmir)) or (TrickyLogic and PuzzleFinished(Bergelmir)))"
                         ]
                     },
                     {
                         "name": "Shop Slot 2",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(SotFGLeft) and ((((Has(Snow Shoes) and Has(Gale Fibula)) or CanStopTime) and PuzzleFinished(Bergelmir)) or (TrickyLogic and PuzzleFinished(Bergelmir)))"
+                            "^$lm2_npc|loc:430233|CanReach(SotFGLeft) and ((((Has(Snow Shoes) and Has(Gale Fibula)) or CanStopTime) and PuzzleFinished(Bergelmir)) or (TrickyLogic and PuzzleFinished(Bergelmir)))"
                         ]
                     },
                     {
                         "name": "Shop Slot 3",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(SotFGLeft) and ((((Has(Snow Shoes) and Has(Gale Fibula)) or CanStopTime) and PuzzleFinished(Bergelmir)) or (TrickyLogic and PuzzleFinished(Bergelmir)))"
+                            "^$lm2_npc|loc:430234|CanReach(SotFGLeft) and ((((Has(Snow Shoes) and Has(Gale Fibula)) or CanStopTime) and PuzzleFinished(Bergelmir)) or (TrickyLogic and PuzzleFinished(Bergelmir)))"
                         ]
                     },
                     {
@@ -461,12 +464,15 @@
                             "setting_glossanity_npc"
                         ],
                         "access_rules": [
-                            "^$lm2_logic|CanReach(SotFGLeft) and ((((Has(Snow Shoes) and Has(Gale Fibula)) or CanStopTime) and PuzzleFinished(Bergelmir)) or (TrickyLogic and PuzzleFinished(Bergelmir)))"
+                            "^$lm2_npc|loc:432085|CanReach(SotFGLeft) and ((((Has(Snow Shoes) and Has(Gale Fibula)) or CanStopTime) and PuzzleFinished(Bergelmir)) or (TrickyLogic and PuzzleFinished(Bergelmir)))"
                         ]
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(SotFGLeft)"
+                    "^$lm2_npc|room:Hydlit|CanReach(SotFGLeft)"
+                ],
+                "visibility_rules": [
+                    "$lm2_npc_off"
                 ]
             },
             {
@@ -926,14 +932,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432013|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
                     "setting_glossanity_scannable"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(SotFGLeft) and (Has(Hand Scanner) and PuzzleFinished(Bergelmir))"
+                    "^$lm2_npc|loc:432013|CanReach(SotFGLeft) and (Has(Hand Scanner) and PuzzleFinished(Bergelmir))"
                 ],
                 "map_locations": [
                     {
@@ -1094,14 +1103,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432082|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(SotFGMain)"
+                    "^$lm2_npc|room:Gerd|CanReach(SotFGMain)"
                 ],
                 "map_locations": [
                     {
@@ -1118,14 +1130,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432083|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(SotFGMain) and (Has(Birth Sigil))"
+                    "^$lm2_npc|room:Thrymr|CanReach(SotFGMain) and (Has(Birth Sigil))"
                 ],
                 "map_locations": [
                     {
@@ -1142,14 +1157,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432084|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(SotFGLeft) and (PuzzleFinished(Bergelmir))"
+                    "^$lm2_npc|room:Mnemosyne|CanReach(SotFGLeft) and (PuzzleFinished(Bergelmir))"
                 ],
                 "map_locations": [
                     {

@@ -125,21 +125,21 @@
                         "name": "Shop Slot 1",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(ITBottom) and (Has(Feather) or Glitch(Costume Clip) or TrickyLogic)"
+                            "^$lm2_npc|loc:430217|CanReach(ITBottom) and (Has(Feather) or Glitch(Costume Clip) or TrickyLogic)"
                         ]
                     },
                     {
                         "name": "Shop Slot 2",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(ITBottom) and (Has(Feather) or Glitch(Costume Clip) or TrickyLogic)"
+                            "^$lm2_npc|loc:430218|CanReach(ITBottom) and (Has(Feather) or Glitch(Costume Clip) or TrickyLogic)"
                         ]
                     },
                     {
                         "name": "Shop Slot 3",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(ITBottom) and (Has(Feather) or Glitch(Costume Clip) or TrickyLogic)"
+                            "^$lm2_npc|loc:430219|CanReach(ITBottom) and (Has(Feather) or Glitch(Costume Clip) or TrickyLogic)"
                         ]
                     },
                     {
@@ -149,12 +149,15 @@
                             "setting_glossanity_npc"
                         ],
                         "access_rules": [
-                            "^$lm2_logic|CanReach(ITBottom) and (Has(Feather) or Glitch(Costume Clip) or TrickyLogic)"
+                            "^$lm2_npc|loc:432056|CanReach(ITBottom) and (Has(Feather) or Glitch(Costume Clip) or TrickyLogic)"
                         ]
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(ITBottom)"
+                    "^$lm2_npc|room:Mino|CanReach(ITBottom)"
+                ],
+                "visibility_rules": [
+                    "$lm2_npc_off"
                 ]
             },
             {
@@ -382,21 +385,21 @@
                         "name": "Shop Slot 1",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(ITLeft) and ((HorizontalAttack and Has(Feather)) or MeleeAttack or (CanUse(Earth Spear) or (OutOfLogic and Has(Earth Spear))) or ((CanUse(Flare Gun) or (OutOfLogic and Has(Flare Gun))) and (CanWarp or Has(Feather))) or (CanUse(Caltrops) or (OutOfLogic and Has(Caltrops))) or (CanUse(Bomb) or (OutOfLogic and Has(Bomb))) or Has(Claydoll Suit) or (TrickyLogic and ((CanUse(Shuriken) or (OutOfLogic and Has(Shuriken))) or (CanUse(Rolling Shuriken) or (OutOfLogic and Has(Rolling Shuriken))) or (CanUse(Chakram) or (OutOfLogic and Has(Chakram))) or (CanUse(Pistol) or (OutOfLogic and Has(Pistol))))))"
+                            "^$lm2_npc|loc:430214|CanReach(ITLeft) and ((HorizontalAttack and Has(Feather)) or MeleeAttack or (CanUse(Earth Spear) or (OutOfLogic and Has(Earth Spear))) or ((CanUse(Flare Gun) or (OutOfLogic and Has(Flare Gun))) and (CanWarp or Has(Feather))) or (CanUse(Caltrops) or (OutOfLogic and Has(Caltrops))) or (CanUse(Bomb) or (OutOfLogic and Has(Bomb))) or Has(Claydoll Suit) or (TrickyLogic and ((CanUse(Shuriken) or (OutOfLogic and Has(Shuriken))) or (CanUse(Rolling Shuriken) or (OutOfLogic and Has(Rolling Shuriken))) or (CanUse(Chakram) or (OutOfLogic and Has(Chakram))) or (CanUse(Pistol) or (OutOfLogic and Has(Pistol))))))"
                         ]
                     },
                     {
                         "name": "Shop Slot 2",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(ITLeft) and ((HorizontalAttack and Has(Feather)) or MeleeAttack or (CanUse(Earth Spear) or (OutOfLogic and Has(Earth Spear))) or ((CanUse(Flare Gun) or (OutOfLogic and Has(Flare Gun))) and (CanWarp or Has(Feather))) or (CanUse(Caltrops) or (OutOfLogic and Has(Caltrops))) or (CanUse(Bomb) or (OutOfLogic and Has(Bomb))) or Has(Claydoll Suit) or (TrickyLogic and ((CanUse(Shuriken) or (OutOfLogic and Has(Shuriken))) or (CanUse(Rolling Shuriken) or (OutOfLogic and Has(Rolling Shuriken))) or (CanUse(Chakram) or (OutOfLogic and Has(Chakram))) or (CanUse(Pistol) or (OutOfLogic and Has(Pistol))))))"
+                            "^$lm2_npc|loc:430215|CanReach(ITLeft) and ((HorizontalAttack and Has(Feather)) or MeleeAttack or (CanUse(Earth Spear) or (OutOfLogic and Has(Earth Spear))) or ((CanUse(Flare Gun) or (OutOfLogic and Has(Flare Gun))) and (CanWarp or Has(Feather))) or (CanUse(Caltrops) or (OutOfLogic and Has(Caltrops))) or (CanUse(Bomb) or (OutOfLogic and Has(Bomb))) or Has(Claydoll Suit) or (TrickyLogic and ((CanUse(Shuriken) or (OutOfLogic and Has(Shuriken))) or (CanUse(Rolling Shuriken) or (OutOfLogic and Has(Rolling Shuriken))) or (CanUse(Chakram) or (OutOfLogic and Has(Chakram))) or (CanUse(Pistol) or (OutOfLogic and Has(Pistol))))))"
                         ]
                     },
                     {
                         "name": "Shop Slot 3",
                         "item_count": 1,
                         "access_rules": [
-                            "^$lm2_logic|CanReach(ITLeft) and ((HorizontalAttack and Has(Feather)) or MeleeAttack or (CanUse(Earth Spear) or (OutOfLogic and Has(Earth Spear))) or ((CanUse(Flare Gun) or (OutOfLogic and Has(Flare Gun))) and (CanWarp or Has(Feather))) or (CanUse(Caltrops) or (OutOfLogic and Has(Caltrops))) or (CanUse(Bomb) or (OutOfLogic and Has(Bomb))) or Has(Claydoll Suit) or (TrickyLogic and ((CanUse(Shuriken) or (OutOfLogic and Has(Shuriken))) or (CanUse(Rolling Shuriken) or (OutOfLogic and Has(Rolling Shuriken))) or (CanUse(Chakram) or (OutOfLogic and Has(Chakram))) or (CanUse(Pistol) or (OutOfLogic and Has(Pistol))))))"
+                            "^$lm2_npc|loc:430216|CanReach(ITLeft) and ((HorizontalAttack and Has(Feather)) or MeleeAttack or (CanUse(Earth Spear) or (OutOfLogic and Has(Earth Spear))) or ((CanUse(Flare Gun) or (OutOfLogic and Has(Flare Gun))) and (CanWarp or Has(Feather))) or (CanUse(Caltrops) or (OutOfLogic and Has(Caltrops))) or (CanUse(Bomb) or (OutOfLogic and Has(Bomb))) or Has(Claydoll Suit) or (TrickyLogic and ((CanUse(Shuriken) or (OutOfLogic and Has(Shuriken))) or (CanUse(Rolling Shuriken) or (OutOfLogic and Has(Rolling Shuriken))) or (CanUse(Chakram) or (OutOfLogic and Has(Chakram))) or (CanUse(Pistol) or (OutOfLogic and Has(Pistol))))))"
                         ]
                     },
                     {
@@ -406,12 +409,15 @@
                             "setting_glossanity_npc"
                         ],
                         "access_rules": [
-                            "^$lm2_logic|CanReach(ITLeft) and ((HorizontalAttack and Has(Feather)) or MeleeAttack or (CanUse(Earth Spear) or (OutOfLogic and Has(Earth Spear))) or ((CanUse(Flare Gun) or (OutOfLogic and Has(Flare Gun))) and (CanWarp or Has(Feather))) or (CanUse(Caltrops) or (OutOfLogic and Has(Caltrops))) or (CanUse(Bomb) or (OutOfLogic and Has(Bomb))) or Has(Claydoll Suit) or (TrickyLogic and ((CanUse(Shuriken) or (OutOfLogic and Has(Shuriken))) or (CanUse(Rolling Shuriken) or (OutOfLogic and Has(Rolling Shuriken))) or (CanUse(Chakram) or (OutOfLogic and Has(Chakram))) or (CanUse(Pistol) or (OutOfLogic and Has(Pistol))))))"
+                            "^$lm2_npc|loc:432055|CanReach(ITLeft) and ((HorizontalAttack and Has(Feather)) or MeleeAttack or (CanUse(Earth Spear) or (OutOfLogic and Has(Earth Spear))) or ((CanUse(Flare Gun) or (OutOfLogic and Has(Flare Gun))) and (CanWarp or Has(Feather))) or (CanUse(Caltrops) or (OutOfLogic and Has(Caltrops))) or (CanUse(Bomb) or (OutOfLogic and Has(Bomb))) or Has(Claydoll Suit) or (TrickyLogic and ((CanUse(Shuriken) or (OutOfLogic and Has(Shuriken))) or (CanUse(Rolling Shuriken) or (OutOfLogic and Has(Rolling Shuriken))) or (CanUse(Chakram) or (OutOfLogic and Has(Chakram))) or (CanUse(Pistol) or (OutOfLogic and Has(Pistol))))))"
                         ]
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(ITLeft)"
+                    "^$lm2_npc|room:BTK|CanReach(ITLeft)"
+                ],
+                "visibility_rules": [
+                    "$lm2_npc_off"
                 ]
             },
             {
@@ -1234,14 +1240,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432052|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(ITSinmara)"
+                    "^$lm2_npc|room:Sinmara|CanReach(ITSinmara)"
                 ],
                 "map_locations": [
                     {
@@ -1257,14 +1266,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432053|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(ITRight) and (Has(Life Sigil))"
+                    "^$lm2_npc|room:Modgud|CanReach(ITRight) and (Has(Life Sigil))"
                 ],
                 "map_locations": [
                     {
@@ -1280,14 +1292,17 @@
                 "sections": [
                     {
                         "name": "Glossary",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:432054|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
-                    "setting_glossanity_npc"
+                    "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(ITRight) and (Has(Feather) or (Has(Grapple Claw) and CanReach(ITEntrance)) or CanReach(EPDMain) or CanReach(EPG))"
+                    "^$lm2_npc|room:Inanna|CanReach(ITRight) and (Has(Feather) or (Has(Grapple Claw) and CanReach(ITEntrance)) or CanReach(EPDMain) or CanReach(EPG))"
                 ],
                 "map_locations": [
                     {
