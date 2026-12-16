@@ -819,7 +819,7 @@
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(GotDWedjet) and PuzzleFinished(White Pedestals)"
+                    "^$lm2_logic|CanReach(GotDWedjet) and (PuzzleFinished(White Pedestals) or Start(GotD))"
                 ]
             },
             {
@@ -1538,7 +1538,7 @@
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(HLGate) and ((Has(Feather) or Has(Grapple Claw)) and IsDead(Griffin) and IsDead(Arachne) and IsDead(Scylla))"
+                    "^$lm2_logic|CanReach(HLGate) and (((Has(Feather) or Has(Grapple Claw)) and IsDead(Griffin) and IsDead(Arachne) and IsDead(Scylla)) or Start(HL))"
                 ]
             },
             {

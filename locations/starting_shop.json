@@ -84,6 +84,20 @@
         "visibility_rules": [ "^$lm2_logic|Start(SotFGGrail)" ]
     },
     {
+        "name": "Starting Shop GotD",
+        "map_locations": [
+            { "map": "Gate of the Dead", "x": 927, "y": 250 },
+            { "map": "Full Map", "x": 2585, "y": 595, "size": 50 },
+            { "map": "Full Map (+DLC)", "x": 2585, "y": 595, "size": 50 }
+        ],
+        "sections": [
+            { "name": "Shop Slot 1", "item_count": 1 },
+            { "name": "Shop Slot 2", "item_count": 1 },
+            { "name": "Shop Slot 3", "item_count": 1 }
+        ],
+        "visibility_rules": [ "^$lm2_logic|Start(GotD)" ]
+    },
+    {
         "name": "Starting Shop TS",
         "map_locations": [
             { "map": "Takamagahara Shrine", "x": 539, "y": 201 },
@@ -96,6 +110,20 @@
             { "name": "Shop Slot 3", "item_count": 1 }
         ],
         "visibility_rules": [ "^$lm2_logic|Start(TSLeft)" ]
+    },
+    {
+        "name": "Starting Shop HL",
+        "map_locations": [
+            { "map": "Heavens Labyrinth", "x": 605, "y": 340 },
+            { "map": "Full Map", "x": 1050, "y": 1257, "size": 50 },
+            { "map": "Full Map (+DLC)", "x": 1050, "y": 1257, "size": 50 }
+        ],
+        "sections": [
+            { "name": "Shop Slot 1", "item_count": 1 },
+            { "name": "Shop Slot 2", "item_count": 1 },
+            { "name": "Shop Slot 3", "item_count": 1 }
+        ],
+        "visibility_rules": [ "^$lm2_logic|Start(HL)" ]
     },
     {
         "name": "Starting Shop Val",
@@ -152,5 +180,33 @@
             { "name": "Shop Slot 3", "item_count": 1 }
         ],
         "visibility_rules": [ "^$lm2_logic|Start(HoMTop)" ]
+    },
+    {
+        "name": "Starting Shop EPG",
+        "map_locations": [
+            { "map": "Eternal Prison - Gloom", "x": 825, "y": 422 },
+            { "map": "Full Map", "x": 2155, "y": 2966, "size": 50 },
+            { "map": "Full Map (+DLC)", "x": 2155, "y": 2966, "size": 50 }
+        ],
+        "sections": [
+            { "name": "Shop Slot 1", "item_count": 1 },
+            { "name": "Shop Slot 2", "item_count": 1 },
+            { "name": "Shop Slot 3", "item_count": 1 }
+        ],
+        "visibility_rules": [ "^$lm2_logic|Start(EPG)" ]
+    },
+    {
+        "name": "Starting Shop EPD",
+        "map_locations": [
+            { "map": "Eternal Prison - Doom", "x": 430, "y": 385 },
+            { "map": "Full Map", "x": 1713, "y": 2744, "size": 50 },
+            { "map": "Full Map (+DLC)", "x": 1713, "y": 2744, "size": 50 }
+        ],
+        "sections": [
+            { "name": "Shop Slot 1", "item_count": 1 },
+            { "name": "Shop Slot 2", "item_count": 1 },
+            { "name": "Shop Slot 3", "item_count": 1 }
+        ],
+        "visibility_rules": [ "^$lm2_logic|Start(EPDHel)" ]
     }
 ]

@@ -43,8 +43,18 @@
                 "inherit_codes": false
             },
             {
+                "img": "images/Settings/Start_GotD.png",
+                "codes": "start_gotd",
+                "inherit_codes": false
+            },
+            {
                 "img": "images/Settings/Start_TS.png",
                 "codes": "start_ts",
+                "inherit_codes": false
+            },
+            {
+                "img": "images/Settings/Start_HL.png",
+                "codes": "start_hl",
                 "inherit_codes": false
             },
             {
@@ -65,6 +75,16 @@
             {
                 "img": "images/Settings/Start_HoM.png",
                 "codes": "start_hom",
+                "inherit_codes": false
+            },
+            {
+                "img": "images/Settings/Start_EPG.png",
+                "codes": "start_epg",
+                "inherit_codes": false
+            },
+            {
+                "img": "images/Settings/Start_EPD.png",
+                "codes": "start_epd",
                 "inherit_codes": false
             }
         ]

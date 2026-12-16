@@ -428,11 +428,15 @@ STARTING_AREA_IDS = {
     [4] = "ITLeft",
     [5] = "DFMain",
     [6] = "SotFGGrail",
-    [7] = "TSLeft",
-    [8] = "ValhallaMain",
-    [9] = "DSLMMain",
-    [10] = "ACTablet",
-    [11] = "HoMTop"
+    [7] = "GotD",
+    [8] = "TSLeft",
+    [9] = "HL",
+    [10] = "ValhallaMain",
+    [11] = "DSLMMain",
+    [12] = "ACTablet",
+    [13] = "HoMTop",
+    [14] = "EPG",
+    [15] = "EPDHel"
 }
 
 function GetStartingAreaID()
@@ -1032,13 +1036,14 @@ FORWARD_EXITS = {
     ["DSLMTop"] = {{"DSLMMain", "Has(Feather) or CanWarp"}, {"ValhallaMain", "CanWarp or CanSpinCorridor"}, {"SotFGBlood", "CanSpinCorridor"}, {"ACBlood", "CanSpinCorridor"}, {"HoMRight", "CanSpinCorridor"}, {"EPDEntrance", "CanSpinCorridor and CanChant(Sun) and CanChant(Moon) and CanChant(Sea) and CanWarp"}},
     ["EPDEntrance"] = {{"EPDMain", "True"}, {"ACBlood", "CanSpinCorridor"}, {"HoMRight", "CanSpinCorridor"}},
     ["EPDMain"] = {{"EPDEntrance", "IsDead(Hraesvelgr) and Has(Feather)"}, {"EPDTop", "Has(Feather) and Has(Grapple Claw) and Has(Glove)"}, {"EPG", "Has(Grapple Claw) and (Has(Gale Fibula) or CanStopTime or TrickyLogic) and (Has(Claydoll Suit) or (Has(Ice Cloak) and OrbCount(1) and Has(Anchor)))"},{"DFTop", "True"}, {"VoD", "True"}, {"ITRight", "True"}, {"TSBottom", "True"}},
-    ["EPDTop"] = {{"EPDHel", "(IsDead(Vidofnir) and SoulGateCost(er_icefire_treetop_vidofnir_soul_gate__d_6)) and IsDead(Hraesvelgr) and PuzzleFinished(Garm Statue Puzzle) and (CanUse(Bomb) or (OutOfLogic and Has(Bomb))) and Has(Holy Grail) and Has(Grapple Claw) and Has(Gale Fibula) and Has(Claydoll Suit) and Has(Glove) and Has(Anchor) and Has(Feather) and (Has(Hand Scanner) or Setting(AutoScan))"}},
+    ["EPDTop"] = {{"EPDHel", "(IsDead(Vidofnir) and SoulGateCost(er_icefire_treetop_vidofnir_soul_gate__d_6)) and IsDead(Hraesvelgr) and PuzzleFinished(Garm Statue Puzzle) and (CanUse(Bomb) or (OutOfLogic and Has(Bomb))) and Has(Holy Grail) and Has(Grapple Claw) and Has(Gale Fibula) and Has(Claydoll Suit) and Has(Glove) and Has(Anchor) and Has(Feather) and (Has(Hand Scanner) or Setting(AutoScan))"}, {"DFTop", "(OrbCount(3) or Has(Ice Cloak) or Has(Claydoll Suit)) or (Start(EPDHel) and HorizontalAttack)"}, {"VoD", "(OrbCount(3) or Has(Ice Cloak) or Has(Claydoll Suit)) or (Start(EPDHel) and HorizontalAttack)"}, {"ITRight", "(OrbCount(3) or Has(Ice Cloak) or Has(Claydoll Suit)) or (Start(EPDHel) and HorizontalAttack)"}, {"TSBottom", "(OrbCount(3) or Has(Ice Cloak) or Has(Claydoll Suit)) or (Start(EPDHel) and HorizontalAttack)"}},
+    ["EPDHel"] = {{"EPDTop", "True"}, {"VoD", "True"}},
     ["EPG"] = {{"EPDMain", "(Has(Claydoll Suit) or (Has(Ice Cloak) and OrbCount(1)) or Has(Grapple Claw)) and Has(Feather)"}, {"EPDTop", "Has(Death Sigil) and (Has(Feather) or ((Has(Hand Scanner) or Setting(AutoScan)) and Has(Future Development Company) and CanWarp))"}, {"DFTop", "True"}, {"VoD", "True"}, {"ITRight", "True"}, {"TSBottom", "True"}},
     ["GateofGuidance"] = {{"GateofGuidanceRightLadder", "IsDead(Heimdall)"}},
     ["GateofGuidanceLeft"] = {{"GateofGuidance", "CanReach(Mausoleum of Giants)"}},
     ["GotD"] = {{"GotDWedjet", "True"}},
     ["GotDWedjet"] = {{"GotD", "CanWarp or (Has(Pepper) and Has(Birth Sigil) and CanChant(Sun) and CanKillHere(Unicorn))"}},
-    ["HL"] = {{"HLSpun", "CanChant(Heaven)"}, {"HLStatue", "CanWarp"}},
+    ["HL"] = {{"HLSpun", "CanChant(Heaven)"}, {"HLGate", "Start(HL)"}, {"HLStatue", "CanWarp"}},
     ["HLCog"] = {{"HLStatue", "CanWarp"}},
     ["HLGate"] = {{"HL", "CanWarp"}},
     ["HLSpun"] = {{"HLGate", "(Has(Feather) or Has(Grapple Claw)) and IsDead(Glasya Labolas)"}, {"HLStatue", "IsDead(Scylla)"}},
@@ -1355,7 +1360,7 @@ ER_ENTRANCES_BY_AREA = {
         { code = "er_dark_star_lord_s_mausoleum_gate__d_7", logic = "Setting(Random Gates)", is_soul_gate = false, vanilla_cost = nil, vanilla_target_area = "GotDWedjet" },
     },
     ["GotDWedjet"] = {
-        { code = "er_gate_of_the_dead_wedjat_gate__f_5", logic = "PuzzleFinished(White Pedestals)", is_soul_gate = false, vanilla_cost = nil, vanilla_target_area = "DSLMMain" },
+        { code = "er_gate_of_the_dead_wedjat_gate__f_5", logic = "PuzzleFinished(White Pedestals) or Start(GotD)", is_soul_gate = false, vanilla_cost = nil, vanilla_target_area = "DSLMMain" },
     },
     ["DSLMPyramid"] = {
         { code = "er_dark_star_lord_s_mausoleum_pyramid", logic = "Has(Pyramid Crystal) and Has(Destiny Tablet) and CanChant(Heaven) and CanChant(Moon) and CanChant(Fire) and CanChant(Sea) and CanChant(Sun)", is_soul_gate = false, vanilla_cost = nil, vanilla_target_area = "Nibiru" },
@@ -1403,7 +1408,7 @@ ER_ENTRANCES_BY_AREA = {
         { code = "er_hall_of_malice_gate__c_1", logic = "Setting(Random Gates)", is_soul_gate = false, vanilla_cost = nil, vanilla_target_area = "HLGate" },
     },
     ["HLGate"] = {
-        { code = "er_heavens_labyrinth_gate__d_1", logic = "(Has(Feather) or Has(Grapple Claw)) and IsDead(Griffin) and IsDead(Arachne) and IsDead(Scylla)", is_soul_gate = false, vanilla_cost = nil, vanilla_target_area = "HoMTop" },
+        { code = "er_heavens_labyrinth_gate__d_1", logic = "((Has(Feather) or Has(Grapple Claw)) and IsDead(Griffin) and IsDead(Arachne) and IsDead(Scylla)) or Start(HL)", is_soul_gate = false, vanilla_cost = nil, vanilla_target_area = "HoMTop" },
     },
     ["HLCog"] = {
         { code = "er_heavens_labyrinth_monster_s_jaw", logic = "False", is_soul_gate = false, vanilla_cost = nil, vanilla_target_area = "TSNeckEntrance" },

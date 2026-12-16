@@ -483,7 +483,7 @@
                     "setting_potsanity_low_value"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(EPDTop) and ((OrbCount(3) or Has(Ice Cloak) or Has(Claydoll Suit)) and HorizontalAttack)"
+                    "^$lm2_logic|CanReach(EPDTop) and ((Start(EPDHel) or OrbCount(3) or Has(Ice Cloak) or Has(Claydoll Suit)) and HorizontalAttack)"
                 ]
             },
             {
@@ -506,7 +506,7 @@
                     "setting_potsanity_caltrops"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(EPDTop) and (OrbCount(3) or Has(Ice Cloak) or Has(Claydoll Suit))"
+                    "^$lm2_logic|CanReach(EPDTop) and ((OrbCount(3) or Has(Ice Cloak) or Has(Claydoll Suit)) or (Start(EPDHel) and HorizontalAttack))"
                 ]
             },
             {
@@ -529,7 +529,7 @@
                     "setting_potsanity_flare"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(EPDTop)"
+                    "^$lm2_logic|CanReach(EPDTop) and ((Has(Feather) and Has(Grapple Claw) and Has(Glove)) or (HorizontalAttack and Has(Death Sigil) and (Has(Feather) or ((Has(Hand Scanner) or Setting(AutoScan)) and Has(Future Development Company) and CanWarp))) or (Start(EPDHel) and HorizontalAttack))"
                 ]
             },
             {
@@ -552,7 +552,7 @@
                     "setting_potsanity_low_value"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(EPDTop)"
+                    "^$lm2_logic|CanReach(EPDTop) and ((Has(Feather) and Has(Grapple Claw) and Has(Glove)) or (HorizontalAttack and Has(Death Sigil) and (Has(Feather) or ((Has(Hand Scanner) or Setting(AutoScan)) and Has(Future Development Company) and CanWarp))) or (Start(EPDHel) and HorizontalAttack))"
                 ]
             },
             {
@@ -613,7 +613,7 @@
                     "setting_glossanity_scannable"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(EPDTop) and ((OrbCount(3) or Has(Ice Cloak) or Has(Claydoll Suit)) and Has(Hand Scanner) and Has(Feather) and HorizontalAttack)"
+                    "^$lm2_logic|CanReach(EPDTop) and (((OrbCount(3) or Has(Ice Cloak) or Has(Claydoll Suit)) and Has(Hand Scanner) and HorizontalAttack) or (Start(EPDHel) and Has(Hand Scanner)))"
                 ],
                 "map_locations": [
                     {

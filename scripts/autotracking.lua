@@ -1323,6 +1323,10 @@ local STARTING_AREA_TO_STAGE = {
     [75] = 9,   -- DSLMMain
     [81] = 10,  -- ACTablet
     [84] = 11,  -- HoMTop
+    [59] = 12,  -- GotD
+    [68] = 13,  -- HL
+    [91] = 14,  -- EPG
+    [90] = 15,  -- EPDHel (EPD grail, f15RHoly)
 }
 
 local function set_stage(code, stage)
