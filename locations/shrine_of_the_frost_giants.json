@@ -251,7 +251,7 @@
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(SotFGGrail)"
+                    "^$lm2_logic|CanReach(SotFGGrail) and (HorizontalAttack or (CanReach(SotFGLeft) and CanWarp))"
                 ]
             },
             {
@@ -485,7 +485,7 @@
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(SotFGLeft) and ((Has(Feather) or HorizontalAttack) and CanChant(Earth) and CanChant(Moon) and CanChant(Heaven))"
+                    "^$lm2_npc|event:bergelmir|CanReach(SotFGLeft) and ((Has(Feather) or HorizontalAttack) and CanChant(Earth) and CanChant(Moon) and CanChant(Heaven))"
                 ]
             },
             {
@@ -865,6 +865,9 @@
                         "item_count": 1,
                         "visibility_rules": [
                             "setting_potsanity_high_value"
+                        ],
+                        "access_rules": [
+                            "^$lm2_npc|loc:430546|True"
                         ]
                     },
                     {
@@ -872,11 +875,14 @@
                         "item_count": 1,
                         "visibility_rules": [
                             "setting_glossanity_freestanding"
+                        ],
+                        "access_rules": [
+                            "^$lm2_npc|loc:432229|True"
                         ]
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(SotFGLeft) and (MeleeAttack or Has(Claydoll Suit) or (CanUse(Earth Spear) or (OutOfLogic and Has(Earth Spear))) or (CanUse(Caltrops) or (OutOfLogic and Has(Caltrops))) or (CanUse(Bomb) or (OutOfLogic and Has(Bomb))) or (CanUse(Pistol) or (OutOfLogic and Has(Pistol))) or ((CanUse(Flare Gun) or (OutOfLogic and Has(Flare Gun))) and Has(Feather)))"
+                    "^$lm2_npc|loc:430546|CanReach(SotFGLeft) and (MeleeAttack or Has(Claydoll Suit) or (CanUse(Earth Spear) or (OutOfLogic and Has(Earth Spear))) or (CanUse(Caltrops) or (OutOfLogic and Has(Caltrops))) or (CanUse(Bomb) or (OutOfLogic and Has(Bomb))) or (CanUse(Pistol) or (OutOfLogic and Has(Pistol))) or ((CanUse(Flare Gun) or (OutOfLogic and Has(Flare Gun))) and Has(Feather)))"
                 ]
             },
             {
@@ -1181,7 +1187,8 @@
             }
         ],
         "access_rules": [
-            "^$lm2_logic|CanReach(SotFGBalor) or CanReach(SotFGGrail) or CanReach(SotFGLeft) or CanReach(SotFGMain) or CanReach(SotFGTop)"
+            "^$lm2_logic|CanReach(SotFGBalor) or CanReach(SotFGGrail) or CanReach(SotFGLeft) or CanReach(SotFGMain) or CanReach(SotFGTop)",
+            "^$lm2_npc_area|CanReach(NPCPocketSotFGBergelmir) or CanReach(NPCPocketSotFGMnemosyne) or CanReach(NPCPocketSotFGSnowDrop)"
         ]
     },
     {

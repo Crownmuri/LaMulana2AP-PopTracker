@@ -292,12 +292,12 @@
                         "hosted_item": "cursed_430102",
                         "clear_as_group": false,
                         "access_rules": [
-                            "^$lm2_cursed|430102|CanReach(RoYMiddle)"
+                            "^$lm2_npc_cursed|loc:430102|430102|CanReach(RoYMiddle)"
                         ]
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(RoYMiddle)"
+                    "^$lm2_npc|loc:430102|CanReach(RoYMiddle)"
                 ]
             },
             {
@@ -603,14 +603,17 @@
                 "sections": [
                     {
                         "name": "Pot",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:430425|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
                     "setting_potsanity_low_value"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(RoYMiddle) and (HorizontalAttack)"
+                    "^$lm2_npc|loc:430425|CanReach(RoYMiddle) and (HorizontalAttack)"
                 ]
             },
             {
@@ -888,7 +891,8 @@
             }
         ],
         "access_rules": [
-            "^$lm2_logic|CanReach(RoY) or CanReach(RoYBottom) or CanReach(RoYMiddle)"
+            "^$lm2_logic|CanReach(RoY) or CanReach(RoYBottom) or CanReach(RoYMiddle)",
+            "^$lm2_npc_area|CanReach(NPCPocketRoYVili)"
         ]
     }
 ]

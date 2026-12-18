@@ -657,14 +657,17 @@
                 "sections": [
                     {
                         "name": "Pot",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:430608|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
                     "setting_potsanity_low_value"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(ValhallaMain) and (HorizontalAttack)"
+                    "^$lm2_npc|loc:430608|CanReach(ValhallaMain) and (HorizontalAttack)"
                 ]
             },
             {
@@ -885,7 +888,8 @@
             }
         ],
         "access_rules": [
-            "^$lm2_logic|CanReach(ValhallaMain) or CanReach(ValhallaTop) or CanReach(ValhallaTopRight)"
+            "^$lm2_logic|CanReach(ValhallaMain) or CanReach(ValhallaTop) or CanReach(ValhallaTopRight)",
+            "^$lm2_npc_area|CanReach(NPCPocketValhallaDuck)"
         ]
     }
 ]

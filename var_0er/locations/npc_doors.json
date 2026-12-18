@@ -52,7 +52,7 @@
                         "hosted_item": "npc_vilidoor",
                         "item_size": "150,16",
                         "access_rules": [
-                            "^$lm2_logic|CanReach(RoYMiddle) and (True)"
+                            "^$lm2_logic|CanReach(NPCPocketRoYVili) and (True)"
                         ]
                     },
                     {
@@ -228,7 +228,7 @@
                         "hosted_item": "npc_neburdoor",
                         "item_size": "150,16",
                         "access_rules": [
-                            "^$lm2_logic|CanReach(NPCPocketNebur) and ((True) and Has(Talked to Xelpud))"
+                            "^$lm2_logic|CanReach(NPCPocketVoDNebur) and ((True) and Has(Talked to Xelpud))"
                         ]
                     },
                     {
@@ -279,7 +279,7 @@
                         "hosted_item": "npc_alsedanagiltoriyodoor",
                         "item_size": "150,16",
                         "access_rules": [
-                            "^$lm2_logic|CanReach(NPCPocketAlsedanaGiltoriyo) and ((True) and Has(Talked to Xelpud))"
+                            "^$lm2_logic|CanReach(NPCPocketVoDAlsedana) and ((True) and Has(Talked to Xelpud))"
                         ]
                     },
                     {
@@ -330,7 +330,7 @@
                         "hosted_item": "npc_modrodoor",
                         "item_size": "150,16",
                         "access_rules": [
-                            "^$lm2_logic|CanReach(NPCPocketModro) and ((True) and Has(Talked to Xelpud))"
+                            "^$lm2_logic|CanReach(NPCPocketVoDModro) and ((True) and Has(Talked to Xelpud))"
                         ]
                     },
                     {
@@ -381,7 +381,7 @@
                         "hosted_item": "npc_sidrodoor",
                         "item_size": "150,16",
                         "access_rules": [
-                            "^$lm2_logic|CanReach(NPCPocketSidro) and ((True) and Has(Talked to Xelpud))"
+                            "^$lm2_logic|CanReach(NPCPocketVoDSidro) and ((True) and Has(Talked to Xelpud))"
                         ]
                     },
                     {
@@ -455,7 +455,7 @@
                         "hosted_item": "npc_pymdoor",
                         "item_size": "150,16",
                         "access_rules": [
-                            "^$lm2_logic|CanReach(NPCPocketPym) and (True)"
+                            "^$lm2_logic|CanReach(NPCPocketAnnwfnPym) and (True)"
                         ]
                     },
                     {
@@ -559,7 +559,7 @@
                         "hosted_item": "npc_yamadoor",
                         "item_size": "150,16",
                         "access_rules": [
-                            "^$lm2_logic|CanReach(NPCPocketYama) and (True)"
+                            "^$lm2_logic|CanReach(NPCPocketIBYama) and (True)"
                         ]
                     },
                     {
@@ -633,7 +633,7 @@
                         "hosted_item": "npc_mulbrukdoor",
                         "item_size": "150,16",
                         "access_rules": [
-                            "^$lm2_logic|CanReach(NPCPocketMulbruk) and (CanReach(AnnwfnMain))"
+                            "^$lm2_logic|CanReach(NPCPocketIBMulbruk) and (CanReach(AnnwfnMain))"
                         ]
                     },
                     {
@@ -737,7 +737,7 @@
                         "hosted_item": "npc_hiroroderickdoor",
                         "item_size": "150,16",
                         "access_rules": [
-                            "^$lm2_logic|CanReach(NPCPocketHiroRoderick) and (IsDead(Cetus))"
+                            "^$lm2_logic|CanReach(NPCPocketIBHiro) and (IsDead(Cetus))"
                         ]
                     },
                     {
@@ -901,7 +901,7 @@
                         "hosted_item": "npc_btkdoor",
                         "item_size": "150,16",
                         "access_rules": [
-                            "^$lm2_logic|CanReach(ITLeft) and (((HorizontalAttack and Has(Feather)) or MeleeAttack or CanUse(Earth Spear) or (CanUse(Flare Gun) and (CanWarp or Has(Feather))) or CanUse(Caltrops) or CanUse(Bomb) or Has(Claydoll Suit)) or (TrickyLogic and ((HorizontalAttack and Has(Feather)) or MeleeAttack or CanUse(Shuriken) or CanUse(Rolling Shuriken) or CanUse(Earth Spear) or (CanUse(Flare Gun) and (CanWarp or Has(Feather))) or CanUse(Caltrops) or CanUse(Chakram) or CanUse(Bomb) or CanUse(Pistol) or Has(Claydoll Suit))))"
+                            "^$lm2_logic|CanReach(NPCPocketITBTK) and (True)"
                         ]
                     },
                     {
@@ -1021,7 +1021,7 @@
                         "hosted_item": "npc_inannadoor",
                         "item_size": "150,16",
                         "access_rules": [
-                            "^$lm2_logic|CanReach(NPCPocketInanna) and (True)"
+                            "^$lm2_logic|CanReach(NPCPocketITInanna) and (True)"
                         ]
                     },
                     {
@@ -1155,7 +1155,7 @@
                         "hosted_item": "npc_minodoor",
                         "item_size": "150,16",
                         "access_rules": [
-                            "^$lm2_logic|CanReach(NPCPocketMino) and (True)"
+                            "^$lm2_logic|CanReach(NPCPocketITMino) and (True)"
                         ]
                     },
                     {
@@ -1199,7 +1199,7 @@
                         "hosted_item": "npc_shuhokadoor",
                         "item_size": "150,16",
                         "access_rules": [
-                            "^$lm2_logic|CanReach(NPCPocketShuhoka) and (True)"
+                            "^$lm2_logic|CanReach(NPCPocketDFShuhoka) and (True)"
                         ]
                     },
                     {
@@ -1218,7 +1218,7 @@
                     {
                         "map": "Divine Fortress",
                         "x": 65,
-                        "y": 317,
+                        "y": 312,
                         "size": 30,
                         "shape": "diamond"
                     }
@@ -1247,8 +1247,8 @@
                 "map_locations": [
                     {
                         "map": "Divine Fortress",
-                        "x": 87,
-                        "y": 317,
+                        "x": 65,
+                        "y": 344,
                         "size": 30,
                         "shape": "diamond"
                     }
@@ -1379,7 +1379,7 @@
                         "hosted_item": "npc_mnemosynedoor",
                         "item_size": "150,16",
                         "access_rules": [
-                            "^$lm2_logic|CanReach(NPCPocketMnemosyne) and (True)"
+                            "^$lm2_logic|CanReach(NPCPocketSotFGMnemosyne) and (True)"
                         ]
                     },
                     {
@@ -1439,7 +1439,7 @@
                         "hosted_item": "npc_thrymrdoor",
                         "item_size": "150,16",
                         "access_rules": [
-                            "^$lm2_logic|CanReach(NPCPocketThrymr) and (True)"
+                            "^$lm2_logic|CanReach(NPCPocketSotFGThrymr) and (True)"
                         ]
                     },
                     {
@@ -1513,7 +1513,7 @@
                         "hosted_item": "npc_hydlitdoor",
                         "item_size": "150,16",
                         "access_rules": [
-                            "^$lm2_logic|CanReach(NPCPocketHydlit) and (True)"
+                            "^$lm2_logic|CanReach(NPCPocketSotFGHydlit) and (True)"
                         ]
                     },
                     {
@@ -1561,8 +1561,8 @@
                 "map_locations": [
                     {
                         "map": "Gate of the Dead",
-                        "x": 46,
-                        "y": 428,
+                        "x": 24,
+                        "y": 517,
                         "size": 30,
                         "shape": "diamond"
                     }
@@ -1901,7 +1901,7 @@
                         "hosted_item": "npc_kamimusubidoor",
                         "item_size": "150,16",
                         "access_rules": [
-                            "^$lm2_logic|CanReach(NPCPocketKamiMusubi) and (True)"
+                            "^$lm2_logic|CanReach(NPCPocketTSKamiMusubi) and (True)"
                         ]
                     },
                     {
@@ -1931,7 +1931,7 @@
                         "hosted_item": "npc_amenotokotachidoor",
                         "item_size": "150,16",
                         "access_rules": [
-                            "^$lm2_logic|CanReach(TSBottom) and (True)"
+                            "^$lm2_logic|CanReach(TSCorridor) and (True)"
                         ]
                     },
                     {
@@ -2021,7 +2021,7 @@
                         "hosted_item": "npc_baphometdoor",
                         "item_size": "150,16",
                         "access_rules": [
-                            "^$lm2_logic|CanReach(NPCPocketBaphomet) and (True)"
+                            "^$lm2_logic|CanReach(NPCPocketHLBaphomet) and (True)"
                         ]
                     },
                     {
@@ -2065,7 +2065,7 @@
                         "hosted_item": "npc_megarockdoor",
                         "item_size": "150,16",
                         "access_rules": [
-                            "^$lm2_logic|CanReach(NPCPocketMegarock) and (True)"
+                            "^$lm2_logic|CanReach(NPCPocketHLMegarock) and (True)"
                         ]
                     },
                     {
@@ -2169,7 +2169,7 @@
                         "hosted_item": "npc_bargainduckdoor",
                         "item_size": "150,16",
                         "access_rules": [
-                            "^$lm2_logic|CanReach(ValhallaMain) and (True)"
+                            "^$lm2_logic|CanReach(NPCPocketValhallaDuck) and (True)"
                         ]
                     },
                     {
@@ -2319,7 +2319,7 @@
                         "hosted_item": "npc_fairylieutenantdoor",
                         "item_size": "150,16",
                         "access_rules": [
-                            "^$lm2_logic|CanReach(NPCPocketFairyLieutenant) and (HorizontalAttack)"
+                            "^$lm2_logic|CanReach(NPCPocketDSLMFairy) and (HorizontalAttack)"
                         ]
                     },
                     {
@@ -2349,7 +2349,7 @@
                         "hosted_item": "npc_amunetdoor",
                         "item_size": "150,16",
                         "access_rules": [
-                            "^$lm2_logic|CanReach(NPCPocketAmunet) and (True)"
+                            "^$lm2_logic|CanReach(NPCPocketDSLMAmunet) and (True)"
                         ]
                     },
                     {
@@ -2393,7 +2393,7 @@
                         "hosted_item": "npc_kerodoor",
                         "item_size": "150,16",
                         "access_rules": [
-                            "^$lm2_logic|CanReach(NPCPocketKero) and (True)"
+                            "^$lm2_logic|CanReach(NPCPocketDSLMKero) and (True)"
                         ]
                     },
                     {
@@ -2453,7 +2453,7 @@
                         "hosted_item": "npc_nundoor",
                         "item_size": "150,16",
                         "access_rules": [
-                            "^$lm2_logic|CanReach(NPCPocketNun) and (True)"
+                            "^$lm2_logic|CanReach(NPCPocketDSLMStars) and (True)"
                         ]
                     },
                     {
@@ -2557,7 +2557,7 @@
                         "hosted_item": "npc_venumdoor",
                         "item_size": "150,16",
                         "access_rules": [
-                            "^$lm2_logic|CanReach(NPCPocketVenum) and (True)"
+                            "^$lm2_logic|CanReach(NPCPocketACVenum) and (True)"
                         ]
                     },
                     {
@@ -2631,7 +2631,7 @@
                         "hosted_item": "npc_fairylandoor",
                         "item_size": "150,16",
                         "access_rules": [
-                            "^$lm2_logic|CanReach(NPCPocketFairylan) and (True)"
+                            "^$lm2_logic|CanReach(NPCPocketHoMFairylan) and (True)"
                         ]
                     },
                     {
@@ -2661,7 +2661,7 @@
                         "hosted_item": "npc_alcyoneusdoor",
                         "item_size": "150,16",
                         "access_rules": [
-                            "^$lm2_logic|CanReach(NPCPocketAlcyoneus) and (True)"
+                            "^$lm2_logic|CanReach(NPCPocketHoMAlcyoneus) and (True)"
                         ]
                     },
                     {
@@ -2751,7 +2751,7 @@
                         "hosted_item": "npc_ereshkigaldoor",
                         "item_size": "150,16",
                         "access_rules": [
-                            "^$lm2_logic|CanReach(NPCPocketEreshkigal) and (True)"
+                            "^$lm2_logic|CanReach(NPCPocketEPGEreshkigal) and (True)"
                         ]
                     },
                     {
@@ -2781,7 +2781,7 @@
                         "hosted_item": "npc_hadesdoor",
                         "item_size": "150,16",
                         "access_rules": [
-                            "^$lm2_logic|CanReach(NPCPocketHades) and (True)"
+                            "^$lm2_logic|CanReach(NPCPocketEPGHades) and (True)"
                         ]
                     },
                     {
@@ -2945,7 +2945,7 @@
                         "hosted_item": "npc_osirisdoor",
                         "item_size": "150,16",
                         "access_rules": [
-                            "^$lm2_logic|CanReach(NPCPocketOsiris) and (True)"
+                            "^$lm2_logic|CanReach(NPCPocketEPDOsiris) and (True)"
                         ]
                     },
                     {

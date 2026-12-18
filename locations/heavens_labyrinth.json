@@ -66,12 +66,12 @@
                         "hosted_item": "cursed_430149",
                         "clear_as_group": false,
                         "access_rules": [
-                            "^$lm2_cursed|430149|CanReach(HL) and ((Has(Grapple Claw) or Glitch(Costume Clip)) and Has(Feather))"
+                            "^$lm2_npc_cursed|loc:430149|430149|CanReach(HL) and ((Has(Grapple Claw) or Glitch(Costume Clip)) and Has(Feather))"
                         ]
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(HL) and ((Has(Grapple Claw) or Glitch(Costume Clip)) and Has(Feather))"
+                    "^$lm2_npc|loc:430149|CanReach(HL) and ((Has(Grapple Claw) or Glitch(Costume Clip)) and Has(Feather))"
                 ]
             },
             {
@@ -446,14 +446,17 @@
                 "sections": [
                     {
                         "name": "Pot",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:430589|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
                     "setting_potsanity_earth_spear"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(HL) and (HorizontalAttack and Has(Feather) and Has(Grapple Claw))"
+                    "^$lm2_npc|loc:430589|CanReach(HL) and (HorizontalAttack and Has(Feather) and Has(Grapple Claw))"
                 ]
             },
             {
@@ -469,14 +472,17 @@
                 "sections": [
                     {
                         "name": "Pot",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:430592|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
                     "setting_potsanity_low_value"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(HL) and (Has(Grapple Claw))"
+                    "^$lm2_npc|loc:430592|CanReach(HL) and (Has(Grapple Claw))"
                 ]
             },
             {
@@ -637,7 +643,7 @@
                     "setting_potsanity_chakram"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(HL)"
+                    "^$lm2_logic|CanReach(HLSG)"
                 ]
             },
             {
@@ -963,7 +969,8 @@
             }
         ],
         "access_rules": [
-            "^$lm2_logic|CanReach(HL) or CanReach(HLCog) or CanReach(HLSpun) or CanReach(HLStatue) or CanReach(HLGate)"
+            "^$lm2_logic|CanReach(HL) or CanReach(HLCog) or CanReach(HLSpun) or CanReach(HLStatue) or CanReach(HLGate) or CanReach(HLSG)",
+            "^$lm2_npc_area|CanReach(NPCPocketHLAfterMegarock) or CanReach(NPCPocketHLBelowMegarock) or CanReach(NPCPocketHLCrystalSkull)"
         ]
     }
 ]

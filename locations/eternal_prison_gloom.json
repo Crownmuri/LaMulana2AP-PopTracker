@@ -890,7 +890,8 @@
             }
         ],
         "access_rules": [
-            "^$lm2_logic|CanReach(EPG)"
+            "^$lm2_logic|CanReach(EPG)",
+            "^$lm2_npc_area|CanReach(NPCPocketEPGEreshkigal) or CanReach(NPCPocketEPGLeft)"
         ]
     }
 ]

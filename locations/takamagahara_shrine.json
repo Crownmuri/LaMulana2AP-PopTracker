@@ -153,7 +153,7 @@
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(TSMain) and CanKill(Raijin and Fujin)"
+                    "^$lm2_logic|CanReach(TSRaijinFujin) and CanKill(Raijin and Fujin)"
                 ]
             },
             {
@@ -251,12 +251,12 @@
                         "hosted_item": "cursed_430146",
                         "clear_as_group": false,
                         "access_rules": [
-                            "^$lm2_cursed|430146|CanReach(TSBottom) and (Has(Life Sigil) and (Has(Feather) or CanWarp) and HorizontalAttack)"
+                            "^$lm2_cursed|430146|CanReach(TSCorridor) and (Has(Life Sigil) and (Has(Feather) or CanWarp) and HorizontalAttack)"
                         ]
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(TSBottom) and (Has(Life Sigil) and (Has(Feather) or CanWarp) and HorizontalAttack)"
+                    "^$lm2_logic|CanReach(TSCorridor) and (Has(Life Sigil) and (Has(Feather) or CanWarp) and HorizontalAttack)"
                 ]
             },
             {
@@ -287,12 +287,12 @@
                         "hosted_item": "cursed_430011",
                         "clear_as_group": false,
                         "access_rules": [
-                            "^$lm2_cursed|430011|CanReach(TSBottom) and (IsDead(Daji) and Has(Feather))"
+                            "^$lm2_cursed|430011|CanReach(TSCorridor) and (IsDead(Daji) and Has(Feather))"
                         ]
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(TSBottom) and (IsDead(Daji) and Has(Feather))"
+                    "^$lm2_logic|CanReach(TSCorridor) and (IsDead(Daji) and Has(Feather))"
                 ]
             },
             {
@@ -313,7 +313,7 @@
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(TSBottom) and CanKill(Daji)"
+                    "^$lm2_logic|CanReach(TSCorridor) and CanKill(Daji)"
                 ]
             },
             {
@@ -577,7 +577,7 @@
                     "setting_potsanity_bomb"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(TSMain) and (CanKill(Raijin and Fujin) or CanWarp)"
+                    "^$lm2_logic|CanReach(TSRaijinFujin) and (CanReach(TSNeck) or CanWarp or CanKill(Raijin and Fujin))"
                 ]
             },
             {
@@ -761,7 +761,7 @@
                     "setting_potsanity_high_value"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(TSBottom)"
+                    "^$lm2_logic|CanReach(TSCorridor)"
                 ]
             },
             {
@@ -784,7 +784,7 @@
                     "setting_potsanity_low_value"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(TSBottom) and (HorizontalAttack)"
+                    "^$lm2_logic|CanReach(TSCorridor) and (HorizontalAttack)"
                 ]
             },
             {
@@ -891,7 +891,7 @@
                     "setting_glossanity_freestanding"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(TSMain) and (CanKill(Raijin and Fujin) or CanWarp)"
+                    "^$lm2_logic|CanReach(TSRaijinFujin) and (CanReach(TSMain) or CanWarp or CanKill(Raijin and Fujin))"
                 ],
                 "map_locations": [
                     {
@@ -914,7 +914,7 @@
                     "setting_glossanity_freestanding"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(TSMain) and ((CanUse(Flare Gun) or (OutOfLogic and Has(Flare Gun))))"
+                    "^$lm2_logic|CanReach(TSCorridor) and ((CanUse(Flare Gun) or (OutOfLogic and Has(Flare Gun))))"
                 ],
                 "map_locations": [
                     {
@@ -1041,7 +1041,7 @@
                     "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_npc|room:Amenotokotachi|CanReach(TSBottom)"
+                    "^$lm2_npc|room:Amenotokotachi|CanReach(TSCorridor)"
                 ],
                 "map_locations": [
                     {
@@ -1077,7 +1077,7 @@
             }
         ],
         "access_rules": [
-            "^$lm2_logic|CanReach(TSBlood) or CanReach(TSBottom) or CanReach(TSEntrance) or CanReach(TSLeft) or CanReach(TSMain) or CanReach(TSNeck)"
+            "^$lm2_logic|CanReach(TSBlood) or CanReach(TSBottom) or CanReach(TSCorridor) or CanReach(TSEntrance) or CanReach(TSLeft) or CanReach(TSMain) or CanReach(TSNeck) or CanReach(TSRaijinFujin)"
         ]
     }
 ]

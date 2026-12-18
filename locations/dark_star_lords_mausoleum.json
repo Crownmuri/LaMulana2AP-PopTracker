@@ -459,12 +459,12 @@
                         "hosted_item": "cursed_430009",
                         "clear_as_group": false,
                         "access_rules": [
-                            "^$lm2_cursed|430009|CanReach(DSLMTop) and (IsDead(Ammit) and HorizontalAttack)"
+                            "^$lm2_npc_cursed|loc:430009|430009|CanReach(DSLMTop) and (IsDead(Ammit) and HorizontalAttack)"
                         ]
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(DSLMTop) and (IsDead(Ammit) and HorizontalAttack)"
+                    "^$lm2_npc|loc:430009|CanReach(DSLMTop) and (IsDead(Ammit) and HorizontalAttack)"
                 ]
             },
             {
@@ -506,7 +506,7 @@
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(DSLMTop) and CanKill(Ammit)"
+                    "^$lm2_npc|event:ammit|CanReach(DSLMTop) and CanKill(Ammit)"
                 ]
             },
             {
@@ -660,14 +660,17 @@
                 "sections": [
                     {
                         "name": "Pot",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:430619|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
                     "setting_potsanity_low_value"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(DSLMMain) and (HorizontalAttack and (CanReach(DSLMTop) or Has(Grapple Claw) or Has(Feather)))"
+                    "^$lm2_npc|loc:430619|CanReach(DSLMMain) and (HorizontalAttack and (CanReach(DSLMTop) or Has(Grapple Claw) or Has(Feather)))"
                 ]
             },
             {
@@ -683,14 +686,17 @@
                 "sections": [
                     {
                         "name": "Pot",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:430621|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
                     "setting_potsanity_earth_spear"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(DSLMMain) and ((HorizontalAttack and (CanReach(DSLMTop) or Has(Grapple Claw) or Has(Feather))) or ((CanUse(Flare Gun) or (OutOfLogic and Has(Flare Gun))) and Has(Feather)))"
+                    "^$lm2_npc|loc:430621|CanReach(DSLMMain) and ((HorizontalAttack and (CanReach(DSLMTop) or Has(Grapple Claw) or Has(Feather))) or ((CanUse(Flare Gun) or (OutOfLogic and Has(Flare Gun))) and Has(Feather)))"
                 ]
             },
             {
@@ -959,14 +965,17 @@
                 "sections": [
                     {
                         "name": "Pot",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:430617|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
                     "setting_potsanity_low_value"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(DSLMTop) and (Has(Feather))"
+                    "^$lm2_npc|loc:430617|CanReach(DSLMTop) and (Has(Feather))"
                 ]
             },
             {
@@ -1034,14 +1043,17 @@
                 "sections": [
                     {
                         "name": "Pot",
-                        "item_count": 1
+                        "item_count": 1,
+                        "access_rules": [
+                            "^$lm2_npc|loc:430618|True"
+                        ]
                     }
                 ],
                 "visibility_rules": [
                     "setting_potsanity_chakram"
                 ],
                 "access_rules": [
-                    "^$lm2_logic|CanReach(DSLMTop) and (Has(Feather))"
+                    "^$lm2_npc|loc:430618|CanReach(DSLMTop) and (Has(Feather))"
                 ]
             },
             {
@@ -1180,7 +1192,7 @@
                     "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_npc|room:Amunet|CanReach(DSLMTop) and (Has(Feather) or CanWarp)"
+                    "^$lm2_npc|room:Amunet|CanReach(DSLMTop) and (HorizontalAttack or CanWarp)"
                 ],
                 "map_locations": [
                     {
@@ -1206,7 +1218,7 @@
                     "setting_glossanity_npc,$lm2_npc_off"
                 ],
                 "access_rules": [
-                    "^$lm2_npc|room:Nun|CanReach(DSLMMain) and (Has(Feather))"
+                    "^$lm2_npc|room:Nun|CanReach(DSLMTop) and (Has(Feather))"
                 ],
                 "map_locations": [
                     {
@@ -1242,7 +1254,8 @@
             }
         ],
         "access_rules": [
-            "^$lm2_logic|CanReach(DSLMMain) or CanReach(DSLMTop)"
+            "^$lm2_logic|CanReach(DSLMMain) or CanReach(DSLMTop)",
+            "^$lm2_npc_area|CanReach(NPCPocketDSLMAmmitReward) or CanReach(NPCPocketDSLMAmunet) or CanReach(NPCPocketDSLMAtumPot) or CanReach(NPCPocketDSLMKeroPot) or CanReach(NPCPocketDSLMStars)"
         ]
     },
     {

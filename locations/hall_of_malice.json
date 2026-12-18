@@ -1015,7 +1015,8 @@
             }
         ],
         "access_rules": [
-            "^$lm2_logic|CanReach(HoMLeft) or CanReach(HoMRight) or CanReach(HoMAwoken) or CanReach(HoMTop)"
+            "^$lm2_logic|CanReach(HoMLeft) or CanReach(HoMRight) or CanReach(HoMAwoken) or CanReach(HoMTop)",
+            "^$lm2_npc_area|CanReach(NPCPocketHoMAlcyoneus)"
         ]
     }
 ]

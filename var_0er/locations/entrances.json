@@ -2454,7 +2454,7 @@
                     }
                 ],
                 "access_rules": [
-                    "^$lm2_soulgate|er_heavens_labyrinth_soul_gate__e_5|CanReach(HL)"
+                    "^$lm2_soulgate|er_heavens_labyrinth_soul_gate__e_5|CanReach(HLSG)"
                 ],
                 "children": [
                     {

@@ -667,8 +667,8 @@ local EVENT_LOGIC = {
     ["unicorn"] = "CanReach(GotD) and OrbCount(1) and ((Has(Katana) and Has(Vajra)) or Has(Leather Whip) or Has(Axe) or (CanUse(Rolling Shuriken) or (OutOfLogic and Has(Rolling Shuriken))) or (CanUse(Earth Spear) or (OutOfLogic and Has(Earth Spear))) or (CanUse(Flare Gun) or (OutOfLogic and Has(Flare Gun))) or (CanUse(Bomb) or (OutOfLogic and Has(Bomb))) or (CanUse(Chakram) or (OutOfLogic and Has(Chakram))) or (CanUse(Pistol) or (OutOfLogic and Has(Pistol))))",
 
     -- Takamagahara Shrine
-    ["raijin_and_fujin"] = "CanReach(TSMain) and Has(Mjolnir) and OrbCount(1)",
-    ["daji"] = "CanReach(TSBottom) and OrbCount(2) and ((Has(Chain Whip) and (Has(Gauntlet) or Has(Spaulder))) or (Has(Knife) and Has(Spaulder) and Has(Feather)) or (Has(Rapier) and Has(Gauntlet) and Has(Spaulder) and Has(Feather)) or Has(Flail Whip) or Has(Axe) or Has(Katana) or ((CanUse(Pistol) or (OutOfLogic and Has(Pistol))) and Has(Feather)) or ((CanUse(Rolling Shuriken) or (OutOfLogic and Has(Rolling Shuriken))) and Has(Ring) and Has(Feather)) or ((CanUse(Chakram) or (OutOfLogic and Has(Chakram))) and (Has(Ring) or Has(Feather))) or (CanUse(Bomb) or (OutOfLogic and Has(Bomb))) or (CanUse(Flare Gun) or (OutOfLogic and Has(Flare Gun))) or (((CanUse(Earth Spear) or (OutOfLogic and Has(Earth Spear))) or (CanUse(Caltrops) or (OutOfLogic and Has(Caltrops)))) and Has(Ring)))",
+    ["raijin_and_fujin"] = "CanReach(TSRaijinFujin) and Has(Mjolnir) and OrbCount(1)",
+    ["daji"] = "CanReach(TSCorridor) and OrbCount(2) and ((Has(Chain Whip) and (Has(Gauntlet) or Has(Spaulder))) or (Has(Knife) and Has(Spaulder) and Has(Feather)) or (Has(Rapier) and Has(Gauntlet) and Has(Spaulder) and Has(Feather)) or Has(Flail Whip) or Has(Axe) or Has(Katana) or ((CanUse(Pistol) or (OutOfLogic and Has(Pistol))) and Has(Feather)) or ((CanUse(Rolling Shuriken) or (OutOfLogic and Has(Rolling Shuriken))) and Has(Ring) and Has(Feather)) or ((CanUse(Chakram) or (OutOfLogic and Has(Chakram))) and (Has(Ring) or Has(Feather))) or (CanUse(Bomb) or (OutOfLogic and Has(Bomb))) or (CanUse(Flare Gun) or (OutOfLogic and Has(Flare Gun))) or (((CanUse(Earth Spear) or (OutOfLogic and Has(Earth Spear))) or (CanUse(Caltrops) or (OutOfLogic and Has(Caltrops)))) and Has(Ring)))",
     ["belial"] = "CanReach(TSBlood) and Has(Life Sigil) and Has(Cog of Antiquity) and (Has(Claydoll Suit) or (Has(Ice Cloak) and OrbCount(6))) and ((Has(Egg of Creation) and OrbCount(6) and (Has(Claydoll Suit) or (CanUse(Pistol) or (OutOfLogic and Has(Pistol))) or (CanUse(Earth Spear) or (OutOfLogic and Has(Earth Spear))) or ((CanUse(Rolling Shuriken) or (OutOfLogic and Has(Rolling Shuriken))) and Has(Ring)) or (Has(Katana) and Has(Feather)))) or (CanStopTime and OrbCount(3) and ((Has(Axe) and (Has(Gauntlet) or Has(Spaulder))) or (Has(Katana) and (Has(Vajra) or Has(Spaulder))) or (Has(Rapier) and Has(Vajra)) or (Has(Knife) and (Has(Vajra) or Has(Spaulder))) or (Has(Chain Whip) and (Has(Vajra) or Has(Gauntlet) or Has(Spaulder))))))",
 
     -- Heavens Labyrinth
@@ -741,8 +741,8 @@ local EVENT_HARDLOGIC = {
     ["balor"] = "CanReach(SotFGBalor)",
     ["tezcatlipoca"] = "CanReach(SotFGBloodTez) and Has(Glove)",
     ["unicorn"] = "CanReach(GotD)",
-    ["raijin_and_fujin"] = "CanReach(TSMain)",
-    ["daji"] = "CanReach(TSBottom) and ((Has(Chain Whip) and (Has(Gauntlet) or Has(Spaulder))) or (Has(Knife) and Has(Spaulder) and Has(Feather)) or (Has(Rapier) and Has(Gauntlet) and Has(Spaulder) and Has(Feather)) or Has(Flail Whip) or Has(Axe) or Has(Katana) or (CanUse(Pistol) and Has(Feather)) or (CanUse(Rolling Shuriken) and Has(Ring) and Has(Feather)) or (CanUse(Chakram) and (Has(Ring) or Has(Feather))) or CanUse(Bomb) or CanUse(Flare Gun) or ((CanUse(Earth Spear) or CanUse(Caltrops)) and Has(Ring)))",
+    ["raijin_and_fujin"] = "CanReach(TSRaijinFujin)",
+    ["daji"] = "CanReach(TSCorridor) and ((Has(Chain Whip) and (Has(Gauntlet) or Has(Spaulder))) or (Has(Knife) and Has(Spaulder) and Has(Feather)) or (Has(Rapier) and Has(Gauntlet) and Has(Spaulder) and Has(Feather)) or Has(Flail Whip) or Has(Axe) or Has(Katana) or (CanUse(Pistol) and Has(Feather)) or (CanUse(Rolling Shuriken) and Has(Ring) and Has(Feather)) or (CanUse(Chakram) and (Has(Ring) or Has(Feather))) or CanUse(Bomb) or CanUse(Flare Gun) or ((CanUse(Earth Spear) or CanUse(Caltrops)) and Has(Ring)))",
     ["belial"] = "CanReach(TSBlood) and Has(Life Sigil) and Has(Cog of Antiquity) and (Has(Claydoll Suit) or Has(Ice Cloak)) and Has(Egg of Creation)",
     ["glasya_labolas"] = "CanReach(HLSpun) and CanWarp",
     ["griffin"] = "CanReach(HLSpun) and (Has(Gale Fibula) or CanStopTime) and (Has(Glove) or Glitch(Costume Clip)) and Has(Life Sigil) and IsDead(Glasya Labolas)",
@@ -1043,10 +1043,11 @@ FORWARD_EXITS = {
     ["GateofGuidanceLeft"] = {{"GateofGuidance", "CanReach(Mausoleum of Giants)"}},
     ["GotD"] = {{"GotDWedjet", "True"}},
     ["GotDWedjet"] = {{"GotD", "CanWarp or (Has(Pepper) and Has(Birth Sigil) and CanChant(Sun) and CanKillHere(Unicorn))"}},
-    ["HL"] = {{"HLSpun", "CanChant(Heaven)"}, {"HLGate", "Start(HL)"}, {"HLStatue", "CanWarp"}},
+    ["HL"] = {{"HLSpun", "CanChant(Heaven)"}, {"HLGate", "Start(HL)"}, {"HLStatue", "CanWarp"}, {"HLSG", "HorizontalAttack"}},
     ["HLCog"] = {{"HLStatue", "CanWarp"}},
     ["HLGate"] = {{"HL", "CanWarp"}},
-    ["HLSpun"] = {{"HLGate", "(Has(Feather) or Has(Grapple Claw)) and IsDead(Glasya Labolas)"}, {"HLStatue", "IsDead(Scylla)"}},
+    ["HLSG"] = {{"HL", "True"}},
+    ["HLSpun"] = {{"HLGate", "(Has(Feather) or Has(Grapple Claw)) and IsDead(Glasya Labolas)"}, {"HLStatue", "IsDead(Scylla)"}, {"HLSG", "HorizontalAttack"}},
     ["HoMLeft"] = {{"HoMTop", "Has(HoM Ladder)"}, {"HoMRight", "CanWarp or HorizontalAttack"}},
     ["HoMRight"] = {{"HoMLeft", "HorizontalAttack"}, {"ACBlood", "CanSpinCorridor"}, {"SotFGBlood", "CanSpinCorridor"}, {"EPDEntrance", "CanSpinCorridor and CanChant(Sun) and CanChant(Moon) and CanChant(Sea) and CanWarp"}},
     ["HoMTop"] = {{"HoMAwoken", "Has(Cog of Antiquity) and (Has(Life Sigil) or Setting(Not Life for HoM))"}, {"HoMLeft", "True"}},
@@ -1060,7 +1061,7 @@ FORWARD_EXITS = {
     ["IBLeftSG"] = {{"IBBottom", "True"}},
     ["IBMain"] = {{"IBTopLeft", "True"}, {"IBRight", "True"}, {"IBDinosaur", "(Has(Anchor) or Has(Fish Suit) or Has(Claydoll Suit)) and (IsDead(Cetus) or Has(Feather) or CanWarp)"}, {"IBBottom", "True"}},
     ["IBMoon"] = {{"IBDinosaur", "Has(Life Sigil) and (CanWarp or (CanReach(IBMain) and (Has(Anchor) or Has(Fish Suit) or Has(Claydoll Suit)) and (IsDead(Cetus) or Has(Feather) or CanWarp)) or ((Has(Grapple Claw) or Glitch(Costume Clip)) and ERVanilla(er_immortal_battlefield_alviss_down_ladder__g_7)))"}},
-    ["IBRight"] = {{"IBMain", "HorizontalAttack and (Has(Feather) or Has(Grapple Claw))"}},
+    ["IBRight"] = {{"IBMain", "(HorizontalAttack and (Has(Feather) or Has(Grapple Claw))) or (TrickyLogic and HorizontalAttack)"}},
     ["IBTop"] = {{"IBTopLeft", "CanWarp or (Has(Feather) and ((CanUse(Earth Spear) or (OutOfLogic and Has(Earth Spear))) or (CanUse(Chakram) or (OutOfLogic and Has(Chakram))) or (CanUse(Bomb) or (OutOfLogic and Has(Bomb))) or (CanUse(Rolling Shuriken) or (OutOfLogic and Has(Rolling Shuriken))) or (CanUse(Caltrops) or (OutOfLogic and Has(Caltrops))) or (CanUse(Flare Gun) or (OutOfLogic and Has(Flare Gun))))) or (Has(Glove) and ((CanUse(Earth Spear) or (OutOfLogic and Has(Earth Spear))) or (CanUse(Chakram) or (OutOfLogic and Has(Chakram))) or (CanUse(Bomb) or (OutOfLogic and Has(Bomb))) or (CanUse(Rolling Shuriken) or (OutOfLogic and Has(Rolling Shuriken))) or (CanUse(Caltrops) or (OutOfLogic and Has(Caltrops)))))"}, {"IBMain", "IsDead(Cetus)"}, {"IBCetusLadder", "IsDead(Cetus)"}},
     ["IBTopLeft"] = {{"IBTop", "(Has(Feather) and ((CanUse(Earth Spear) or (OutOfLogic and Has(Earth Spear))) or (CanUse(Chakram) or (OutOfLogic and Has(Chakram))) or (CanUse(Bomb) or (OutOfLogic and Has(Bomb))) or (CanUse(Rolling Shuriken) or (OutOfLogic and Has(Rolling Shuriken))) or (CanUse(Caltrops) or (OutOfLogic and Has(Caltrops))) or (CanUse(Flare Gun) or (OutOfLogic and Has(Flare Gun))))) or (Has(Glove) and ((CanUse(Earth Spear) or (OutOfLogic and Has(Earth Spear))) or (CanUse(Chakram) or (OutOfLogic and Has(Chakram))) or (CanUse(Bomb) or (OutOfLogic and Has(Bomb))) or (CanUse(Rolling Shuriken) or (OutOfLogic and Has(Rolling Shuriken))) or (CanUse(Caltrops) or (OutOfLogic and Has(Caltrops)))))"}, {"IBMain", "Glitch(Costume Clip)"}},
     ["ITBottom"] = {{"ITSinmara", "True"}, {"ITRight", "Has(Feather) or (Has(Gale Fibula) and (Has(Leather Whip) or Has(Axe) or (CanUse(Shuriken) or (OutOfLogic and Has(Shuriken))) or (CanUse(Bomb) or (OutOfLogic and Has(Bomb))) or (CanUse(Earth Spear) or (OutOfLogic and Has(Earth Spear))) or (CanUse(Flare Gun) or (OutOfLogic and Has(Flare Gun))) or ((CanUse(Chakram) or (OutOfLogic and Has(Chakram))) and Has(Ring))))"}, {"ITVidofnir", "CanChant(Moon) and CanChant(Sun) and CanWarp"}},
@@ -1077,15 +1078,18 @@ FORWARD_EXITS = {
     ["RoYTopRight"] = {{"RoY", "CanWarp or Has(Birth Sigil)"}},
     ["SotFGBlood"] = {{"SotFGBloodTez", "True"}, {"ACBlood", "CanWarp or CanSpinCorridor"}, {"HoMRight", "CanSpinCorridor"}, {"DSLMTop", "CanSpinCorridor"}, {"ValhallaMain", "CanSpinCorridor"}, {"EPDEntrance", "CanSpinCorridor and CanChant(Sun) and CanChant(Moon) and CanChant(Sea) and CanWarp"}},
     ["SotFGBloodTez"] = {{"SotFGBlood", "CanKill(Tezcatlipoca) and (CanWarp or Has(Grapple Claw))"}},
-    ["SotFGGrail"] = {{"SotFGMain", "HorizontalAttack or Start(SotFGGrail)"}},
-    ["SotFGLeft"] = {{"SotFGMain", "True"}, {"SotFGGrail", "CanWarp or HorizontalAttack"}},
-    ["SotFGMain"] = {{"SotFGGrail", "CanWarp or HorizontalAttack"}, {"SotFGTop", "IsDead(Badhbh Cath) and Has(Grapple Claw) and HorizontalAttack"}, {"SotFGLeft", "Start(SotFGGrail)"}},
+    ["SotFGGrail"] = {{"SotFGMain", "True"}},
+    ["SotFGLeft"] = {{"SotFGMain", "CanWarp or HorizontalAttack"}, {"SotFGGrail", "CanWarp"}},
+    ["SotFGMain"] = {{"SotFGGrail", "True"}, {"SotFGTop", "IsDead(Badhbh Cath) and Has(Grapple Claw) and HorizontalAttack"}, {"SotFGLeft", "Start(SotFGGrail)"}},
     ["SotFGTop"] = {{"SotFGBalor", "Has(Feather) and PuzzleFinished(Bergelmir)"}},
-    ["TSBottom"] = {{"TSMain", "True"}},
+    ["TSBottom"] = {{"TSCorridor", "Start(TSLeft) or CanWarp or Glitch(Costume Clip) or (CanUse(Shuriken) or (OutOfLogic and Has(Shuriken))) or (CanUse(Rolling Shuriken) or (OutOfLogic and Has(Rolling Shuriken))) or (CanUse(Earth Spear) or (OutOfLogic and Has(Earth Spear))) or (CanUse(Caltrops) or (OutOfLogic and Has(Caltrops))) or (CanUse(Chakram) or (OutOfLogic and Has(Chakram))) or (CanUse(Bomb) or (OutOfLogic and Has(Bomb))) or MeleeAttack"}},
+    ["TSCorridor"] = {{"TSMain", "True"}, {"TSBottom", "Start(TSLeft) or Glitch(Costume Clip) or (CanUse(Shuriken) or (OutOfLogic and Has(Shuriken))) or (CanUse(Rolling Shuriken) or (OutOfLogic and Has(Rolling Shuriken))) or (CanUse(Earth Spear) or (OutOfLogic and Has(Earth Spear))) or (CanUse(Caltrops) or (OutOfLogic and Has(Caltrops))) or (CanUse(Chakram) or (OutOfLogic and Has(Chakram))) or (CanUse(Bomb) or (OutOfLogic and Has(Bomb))) or MeleeAttack"}},
     ["TSEntrance"] = {{"TSLeft", "Has(Katana) or (CanUse(Earth Spear) or (OutOfLogic and Has(Earth Spear))) or (CanUse(Bomb) or (OutOfLogic and Has(Bomb)))"}, {"TSMain", "Has(Knife) or Has(Katana) or Has(Rapier) or Has(Axe) or (CanUse(Rolling Shuriken) or (OutOfLogic and Has(Rolling Shuriken))) or (CanUse(Earth Spear) or (OutOfLogic and Has(Earth Spear))) or (CanUse(Caltrops) or (OutOfLogic and Has(Caltrops))) or (CanUse(Bomb) or (OutOfLogic and Has(Bomb))) or (Has(Leather Whip) and (Has(Spaulder) or Has(Vajra)))"}},
     ["TSLeft"] = {{"TSMain", "True"}},
-    ["TSMain"] = {{"TSBottom", "Has(Katana) or (CanUse(Earth Spear) or (OutOfLogic and Has(Earth Spear))) or (CanUse(Bomb) or (OutOfLogic and Has(Bomb))) or Start(TSLeft)"}, {"TSNeck", "IsDead(Raijin and Fujin)"}, {"TSEntrance", "Has(Leather Whip) or (Has(Knife) and Has(Gauntlet) and Has(Vajra) and Has(Spaulder)) or Has(Axe) or Has(Katana) or (CanUse(Earth Spear) or (OutOfLogic and Has(Earth Spear))) or (CanUse(Caltrops) or (OutOfLogic and Has(Caltrops))) or (CanUse(Bomb) or (OutOfLogic and Has(Bomb))) or ((CanUse(Flare Gun) or (OutOfLogic and Has(Flare Gun))) and HorizontalAttack)"}},
-    ["TSNeck"] = {{"TSMain", "CanKillHere(Raijin and Fujin) or (CanStopTime and CanWarp)"}, {"TSNeckEntrance", "True"}},
+    ["TSMain"] = {{"TSCorridor", "Has(Katana) or (CanUse(Earth Spear) or (OutOfLogic and Has(Earth Spear))) or (CanUse(Bomb) or (OutOfLogic and Has(Bomb))) or Start(TSLeft)"}, {"TSNeck", "IsDead(Raijin and Fujin)"}, {"TSEntrance", "Has(Leather Whip) or (Has(Knife) and Has(Gauntlet) and Has(Vajra) and Has(Spaulder)) or Has(Axe) or Has(Katana) or (CanUse(Earth Spear) or (OutOfLogic and Has(Earth Spear))) or (CanUse(Caltrops) or (OutOfLogic and Has(Caltrops))) or (CanUse(Bomb) or (OutOfLogic and Has(Bomb))) or ((CanUse(Flare Gun) or (OutOfLogic and Has(Flare Gun))) and HorizontalAttack)"}, {"TSRaijinFujin", "True"}},
+
+    ["TSNeck"] = {{"TSMain", "CanKillHere(Raijin and Fujin) or (CanStopTime and CanWarp)"}, {"TSNeckEntrance", "True"}, {"TSRaijinFujin", "True"}},
+
     ["TSNeckEntrance"] = {{"TSNeck", "CanWarp or (CanChant(Heaven) and CanChant(Earth) and CanChant(Sea) and CanChant(Fire) and CanChant(Wind))"}},
     ["ValhallaMain"] = {{"ValhallaTop", "Has(Feather) or CanChant(Heaven)"}, {"SotFGBlood", "CanWarp or CanSpinCorridor or (CanReach(SotFGMain) and CanKill(Tezcatlipoca) and Has(Grapple Claw) and ERVanilla(er_shrine_of_the_frost_giants_backside_gate__b_2))"}, {"ACBlood", "CanSpinCorridor"}, {"HoMRight", "CanSpinCorridor"}, {"DSLMTop", "CanSpinCorridor"}, {"EPDEntrance", "CanSpinCorridor and CanChant(Sun) and CanChant(Moon) and CanChant(Sea) and CanWarp"}},
     ["ValhallaTop"] = {{"ValhallaMain", "True"}},
@@ -1263,7 +1267,7 @@ ER_ENTRANCE_DATA = {
     ["er_village_of_departure_next_to_xelpud"] = { area = "VoD" },
     ["er_immortal_battlefield_spiral_boat_soul_gate_d_4"] = { area = "IBBoat" },
     ["er_hall_of_malice_soul_gate__d_3"] = { area = "HoMLeft" },
-    ["er_heavens_labyrinth_soul_gate__e_5"] = { area = "HL" },
+    ["er_heavens_labyrinth_soul_gate__e_5"] = { area = "HLSG" },
     ["er_icefire_treetop_under_ratatoskr_soul_gate__g_3"] = { area = "ITRight" },
     ["er_takamagahara_shrine_top_main_soul_gate__d_1"] = { area = "TSEntrance" },
     ["er_immortal_battlefield_bottom_left_gate__b_7"] = { area = "IBLeftSG" },
@@ -1430,7 +1434,7 @@ ER_ENTRANCES_BY_AREA = {
     },
     ["ITRight"] = {
         { code = "er_icefire_treetop_ice_side_right_ladder__f_1", logic = "True", is_soul_gate = false, vanilla_cost = nil, vanilla_target_area = "IBBattery" },
-        { code = "er_icefire_treetop_under_ratatoskr_soul_gate__g_3", logic = "(Has(Anchor) or Has(Fish Suit) or Has(Claydoll Suit)) and IsDead(Ratatoskr 3)", is_soul_gate = true, vanilla_cost = 3, vanilla_target_area = "HL" },
+        { code = "er_icefire_treetop_under_ratatoskr_soul_gate__g_3", logic = "(Has(Anchor) or Has(Fish Suit) or Has(Claydoll Suit)) and IsDead(Ratatoskr 3)", is_soul_gate = true, vanilla_cost = 3, vanilla_target_area = "HLSG" },
     },
     ["IBBattery"] = {
         { code = "er_immortal_battlefield_alviss_down_ladder__g_7", logic = "True", is_soul_gate = false, vanilla_cost = nil, vanilla_target_area = "ITRight" },
@@ -1468,7 +1472,7 @@ ER_ENTRANCES_BY_AREA = {
     ["HoMLeft"] = {
         { code = "er_hall_of_malice_soul_gate__d_3", logic = "Has(Death Sigil) and ((CanUse(Earth Spear) or (OutOfLogic and Has(Earth Spear))) or (((CanUse(Caltrops) or (OutOfLogic and Has(Caltrops))) or (CanUse(Bomb) or (OutOfLogic and Has(Bomb))) or (Has(Spaulder) and (Has(Knife) or Has(Leather Whip) or Has(Rapier) or Has(Katana)))) and Has(Feather))) and (CanWarp or IsDead(HoM Middle Path))", is_soul_gate = true, vanilla_cost = 9, vanilla_target_area = "IBBoat" },
     },
-    ["HL"] = {
+    ["HLSG"] = {
         { code = "er_heavens_labyrinth_soul_gate__e_5", logic = "True", is_soul_gate = true, vanilla_cost = 3, vanilla_target_area = "ITRight" },
     },
     ["TSEntrance"] = {
@@ -1633,18 +1637,12 @@ NPC_EVENTS = {
     ["Talked to Hades"] = function() return _room_reach("Hades") end,
     ["Talked to Frey"] = function() return _room_reach("Frey", "Freyr") end,
     ["Talked to Voluspa"] = function() return _room_reach("Voluspa") end,
-    -- Aten-Ra's ankh: talk chain Horus -> Aten-Ra A -> Horus -> Aten-Ra B.
-    -- The rooms stay enterable, so in logic it is just reaching all three.
     ["Talked to Horus"] = function() return _room_reach("HorusRa") end,
     ["Talked to Aten-Ra A"] = function() return _room_reach("AtenRaA") end,
     ["Talked to Aten-Ra B"] = function() return _room_reach("AtenRaB") end,
     ["Freya's Pendant Delivered"] = function()
         return _room_reach("Frey", "Freyr") and Has("Freya's Pendant")
     end,
-    -- 2026-12-14: Osiris needs Anubis (OsirisDoor logic in NpcDoors.json);
-    -- Surtr's ankh needs the Light Scythe handed to Sinmara; one Four Trials
-    -- trial is Eros; Frey's Ship / the Anchor need Brokkr + Eitri; Maat's
-    -- Feather needs Shennong.
     ["Talked to Anubis"] = function() return _room_reach("Anubis") end,
     ["Light Scythe Delivered"] = function()
         return _room_reach("Sinmara") and Has("Light Scythe")
@@ -1665,8 +1663,6 @@ local NPC_RULE_SUBS = {
     { "HasAnkhFor(Kujata) and", "HasAnkhFor(Kujata) and Has(Talked to Frey) and Has(Talked to Voluspa) and" },
     { "HasAnkhFor(Aten Ra) and", "HasAnkhFor(Aten Ra) and Has(Talked to Horus) and Has(Talked to Aten-Ra A) and Has(Talked to Aten-Ra B) and" },
     { "(Has(Enga Musica) and IsDead(Vidofnir))", "(Has(Talked to Hades) and IsDead(Vidofnir))" },
-    -- Proxies for Sinmara / Eros / Brokkr+Eitri / Shennong (npc_doors.py
-    -- TALK_LOGIC_EDITS, 2026-12-14). Surtr matches both normal and minimal.
     { "HasAnkhFor(Surtr) and", "HasAnkhFor(Surtr) and Has(Light Scythe Delivered) and" },
     { "CanReach(HL) and IsDead(Fenrir)", "Has(Talked to Eros) and IsDead(Fenrir)" },
     { "IsDead(Ixtab) and (Has(Origin Sigil) or Has(Feather) or Has(Grapple Claw))", "IsDead(Ixtab) and (Has(Origin Sigil) or Has(Feather) or Has(Grapple Claw)) and Has(Talked to Brokkr) and Has(Talked to Eitri)" },
@@ -2050,6 +2046,13 @@ local function _npc_expr(key)
         local expr = "CanReach(" .. p.pocket .. ") and CanKillHere(" .. rest .. ")"
         _npc_expr_cache[key] = expr
         return expr
+    elseif kind == "eg" then
+        -- Enemy glossary with pocket spawn areas (NPC_ENEMY_RULES, generated):
+        -- the whole recomposed rule.
+        local expr = NPC_ENEMY_RULES and NPC_ENEMY_RULES[rest]
+        if not expr then return nil end
+        _npc_expr_cache[key] = expr
+        return expr
     elseif kind == "loc" then
         local rule = NPC_LOC_RULES and NPC_LOC_RULES[tonumber(rest)]
         if not rule then return nil end
@@ -2097,6 +2100,15 @@ function lm2_npc_cursed(key, id, expression)
 end
 function lm2_npc_on() return NpcDoorsOn() end
 function lm2_npc_off() return not NpcDoorsOn() end
+-- Extra OR'd rule on an area's top-level location: ^$lm2_npc_area|CanReach(
+-- NPCPocketA) or ... (generated). PopTracker ANDs a parent's rule into every
+-- child and stops there when it fails, so without this a pocket check reached
+-- only through an NPC door (its home area unreachable) would stay red even
+-- though its own rule is green. Red while the option is off: no effect then.
+function lm2_npc_area(expression)
+    if not NpcDoorsOn() then return ACCESS_RED end
+    return lm2_logic(expression or "False")
+end
 
 function lm2_cursed(id, reachability)
     -- A cursed chest cannot be opened until the Mulana Talisman is found, so
