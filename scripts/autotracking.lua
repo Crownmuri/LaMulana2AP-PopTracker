@@ -1179,7 +1179,9 @@ local SHOP_MARK_TO_SECTIONS = {
         "@Starting Shop DF/Shop Slot 1", "@Starting Shop SFG/Shop Slot 1",
         "@Starting Shop TS/Shop Slot 1", "@Starting Shop Val/Shop Slot 1",
         "@Starting Shop DSLM/Shop Slot 1", "@Starting Shop AC/Shop Slot 1",
-        "@Starting Shop HoM/Shop Slot 1"
+        "@Starting Shop HoM/Shop Slot 1",
+        "@Starting Shop GotD/Shop Slot 1", "@Starting Shop HL/Shop Slot 1",
+        "@Starting Shop EPG/Shop Slot 1", "@Starting Shop EPD/Shop Slot 1"
     },
     ["sm_startshop_2"] = {
         "@Starting Shop RoY/Shop Slot 2", "@Starting Shop Ann/Shop Slot 2",
@@ -1187,7 +1189,9 @@ local SHOP_MARK_TO_SECTIONS = {
         "@Starting Shop DF/Shop Slot 2", "@Starting Shop SFG/Shop Slot 2",
         "@Starting Shop TS/Shop Slot 2", "@Starting Shop Val/Shop Slot 2",
         "@Starting Shop DSLM/Shop Slot 2", "@Starting Shop AC/Shop Slot 2",
-        "@Starting Shop HoM/Shop Slot 2"
+        "@Starting Shop HoM/Shop Slot 2",
+        "@Starting Shop GotD/Shop Slot 2", "@Starting Shop HL/Shop Slot 2",
+        "@Starting Shop EPG/Shop Slot 2", "@Starting Shop EPD/Shop Slot 2"
     },
     ["sm_startshop_3"] = {
         "@Starting Shop RoY/Shop Slot 3", "@Starting Shop Ann/Shop Slot 3",
@@ -1195,7 +1199,9 @@ local SHOP_MARK_TO_SECTIONS = {
         "@Starting Shop DF/Shop Slot 3", "@Starting Shop SFG/Shop Slot 3",
         "@Starting Shop TS/Shop Slot 3", "@Starting Shop Val/Shop Slot 3",
         "@Starting Shop DSLM/Shop Slot 3", "@Starting Shop AC/Shop Slot 3",
-        "@Starting Shop HoM/Shop Slot 3"
+        "@Starting Shop HoM/Shop Slot 3",
+        "@Starting Shop GotD/Shop Slot 3", "@Starting Shop HL/Shop Slot 3",
+        "@Starting Shop EPG/Shop Slot 3", "@Starting Shop EPD/Shop Slot 3"
     },
 }
 
@@ -1318,13 +1324,13 @@ local STARTING_AREA_TO_STAGE = {
     [44] = 4,   -- ITLeft
     [50] = 5,   -- DFMain
     [53] = 6,   -- SotFGGrail
-    [63] = 7,   -- TSLeft
-    [72] = 8,   -- ValhallaMain
-    [75] = 9,   -- DSLMMain
-    [81] = 10,  -- ACTablet
-    [84] = 11,  -- HoMTop
-    [59] = 12,  -- GotD
-    [68] = 13,  -- HL
+    [59] = 7,   -- GotD
+    [63] = 8,   -- TSLeft
+    [68] = 9,   -- HL
+    [72] = 10,  -- ValhallaMain
+    [75] = 11,  -- DSLMMain
+    [81] = 12,  -- ACTablet
+    [84] = 13,  -- HoMTop
     [91] = 14,  -- EPG
     [90] = 15,  -- EPDHel (EPD grail, f15RHoly)
 }

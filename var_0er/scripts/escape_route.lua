@@ -144,6 +144,60 @@ local ER_FIELD = {
     ["er_cliff__a_1"] = "Cliff",
 }
 
+-- NPC door spots (npc_entrances): logic area -> routing field. A door's area
+-- comes from NPC_DOORS (pocket regions resolve to their parent area via
+-- NPC_POCKETS). Without this, a gate paired with an NPC door spot (e.g. the
+-- Cliff door behind TS Amenotokotachi) never became a routing edge. NPC rooms
+-- have no field: they are dead ends, so links into them are dropped as before.
+local NPC_AREA_FIELD = {
+    ACBottom = "Chaos", ACTablet = "Chaos", ACWind = "Chaos",
+    AnnwfnMain = "Annwfn",
+    DFMain = "Divine", DFRight = "Divine", DFTop = "Divine",
+    DSLMMain = "DSLM", DSLMTop = "DSLM",
+    EPDMain = "Eternal", EPG = "Eternal",
+    EndlessCorridor = "Endless",
+    GateofGuidance = "Guidance",
+    GotD = "GOTD",
+    HL = "Heaven",
+    HoMAwoken = "Malice-Top", HoMLeft = "Malice", HoMRight = "Malice",
+    IBDinosaur = "Battlefield", IBMain = "Battlefield", IBRight = "Battlefield",
+    IBTop = "Battlefield", IBTopLeft = "Battlefield",
+    ITBottom = "Icefire", ITLeft = "Icefire", ITRight = "Icefire", ITSinmara = "Icefire",
+    RoY = "Yggdrasil", RoYBottom = "Yggdrasil", RoYMiddle = "Yggdrasil",
+    SotFGLeft = "Frost-Giants", SotFGMain = "Frost-Giants",
+    TSBottom = "Takamagahara", TSCorridor = "Takamagahara", TSEntrance = "Takamagahara",
+    TSLeft = "Takamagahara", TSMain = "Takamagahara",
+    ValhallaMain = "Valhalla",
+    VoD = "Surface",
+}
+
+local _npc_field_cache = nil
+local function npc_door_fields()
+    if _npc_field_cache then return _npc_field_cache end
+    local t = {}
+    for _, d in ipairs(NPC_DOORS or {}) do
+        local area = d.area
+        local pocket = NPC_POCKETS and NPC_POCKETS[area]
+        while pocket do
+            area = pocket.area
+            pocket = NPC_POCKETS[area]
+        end
+        local f = NPC_AREA_FIELD[area]
+        if f then
+            t[d.code] = f
+        else
+            print("LM2 Escape: NPC door " .. tostring(d.code) .. " in area "
+                .. tostring(area) .. " has no routing field")
+        end
+    end
+    _npc_field_cache = t
+    return t
+end
+
+local function code_field(code)
+    return ER_FIELD[code] or npc_door_fields()[code]
+end
+
 -- Exits you can only fall/drop into; they never let you leave the area again.
 local ONEWAY_EXIT = {
     ["er_annwfn_bottom_one_way_ladder__e_5"] = true,
@@ -286,8 +340,8 @@ local function build_edges()
     -- the escape, decoupled or not, and the GRAIL_* model above covers it.
     for code, dest in pairs(ER_PAIRINGS or {}) do
         if not ONEWAY_EXIT[code] then
-            local from = ER_FIELD[code]
-            local to = ER_FIELD[dest]
+            local from = code_field(code)
+            local to = code_field(dest)
             if from and to and from ~= to then
                 add(from, to, ER_ENTRANCE_NAMES[code] or code, ER_ENTRANCE_NAMES[dest] or dest)
             end

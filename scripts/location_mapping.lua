@@ -211,7 +211,9 @@ LOCATION_MAPPING = {
         "@Starting Shop DF/Shop Slot 1", "@Starting Shop SFG/Shop Slot 1",
         "@Starting Shop TS/Shop Slot 1", "@Starting Shop Val/Shop Slot 1",
         "@Starting Shop DSLM/Shop Slot 1", "@Starting Shop AC/Shop Slot 1",
-        "@Starting Shop HoM/Shop Slot 1"
+        "@Starting Shop HoM/Shop Slot 1",
+        "@Starting Shop GotD/Shop Slot 1", "@Starting Shop HL/Shop Slot 1",
+        "@Starting Shop EPG/Shop Slot 1", "@Starting Shop EPD/Shop Slot 1"
     },
     [430251] = { -- [RANDO] Starting Shop 2
         "@Starting Shop RoY/Shop Slot 2", "@Starting Shop Ann/Shop Slot 2",
@@ -219,7 +221,9 @@ LOCATION_MAPPING = {
         "@Starting Shop DF/Shop Slot 2", "@Starting Shop SFG/Shop Slot 2",
         "@Starting Shop TS/Shop Slot 2", "@Starting Shop Val/Shop Slot 2",
         "@Starting Shop DSLM/Shop Slot 2", "@Starting Shop AC/Shop Slot 2",
-        "@Starting Shop HoM/Shop Slot 2"
+        "@Starting Shop HoM/Shop Slot 2",
+        "@Starting Shop GotD/Shop Slot 2", "@Starting Shop HL/Shop Slot 2",
+        "@Starting Shop EPG/Shop Slot 2", "@Starting Shop EPD/Shop Slot 2"
     },
     [430252] = { -- [RANDO] Starting Shop 3
         "@Starting Shop RoY/Shop Slot 3", "@Starting Shop Ann/Shop Slot 3",
@@ -227,7 +231,9 @@ LOCATION_MAPPING = {
         "@Starting Shop DF/Shop Slot 3", "@Starting Shop SFG/Shop Slot 3",
         "@Starting Shop TS/Shop Slot 3", "@Starting Shop Val/Shop Slot 3",
         "@Starting Shop DSLM/Shop Slot 3", "@Starting Shop AC/Shop Slot 3",
-        "@Starting Shop HoM/Shop Slot 3"
+        "@Starting Shop HoM/Shop Slot 3",
+        "@Starting Shop GotD/Shop Slot 3", "@Starting Shop HL/Shop Slot 3",
+        "@Starting Shop EPG/Shop Slot 3", "@Starting Shop EPD/Shop Slot 3"
     },
     -- Pots (potsanity)
     [430400] = {"@La-Mulana/Starting Coin Pot/Pot", "@Potsanity - La-Mulana (1)/Starting Coin Pot"}, -- [START] Starting Coin Pot

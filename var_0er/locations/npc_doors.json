@@ -1218,7 +1218,7 @@
                     {
                         "map": "Divine Fortress",
                         "x": 65,
-                        "y": 312,
+                        "y": 344,
                         "size": 30,
                         "shape": "diamond"
                     }
@@ -1248,7 +1248,7 @@
                     {
                         "map": "Divine Fortress",
                         "x": 65,
-                        "y": 344,
+                        "y": 312,
                         "size": 30,
                         "shape": "diamond"
                     }
