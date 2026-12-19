@@ -1,116 +1,124 @@
 {
-    "versions": [
-        {
-            "package_version": "2.1.3",
-            "download_url": "https://github.com/Crownmuri/LaMulana2AP-PopTracker/releases/download/v2.1.3/LaMulana2AP-PopTracker.v2.1.3.zip",
-            "sha256": "a30bf34f206ffca4a735ea004414ac62e8f133675f1a80015c9e460d8c4533ef",
-            "changelog": [
-                "V1.1.3 logic update with HoMLeft and HoMRight region split"
-            ]
-        },
-        {
-            "package_version": "2.1.2",
-            "download_url": "https://github.com/Crownmuri/LaMulana2AP-PopTracker/releases/download/v2.1.2/LaMulana2AP-PopTracker.v2.1.2.zip",
-            "sha256": "2c03268510ef4ecc9ecf60a315c5aefc1fd9568e9aa2daae28f1ad1dde6ad7a2",
-            "changelog": [
-                "V1.1.2 logic update"
-            ]
-        },
-        {
-            "package_version": "2.1.1",
-            "download_url": "https://github.com/Crownmuri/LaMulana2AP-PopTracker/releases/download/v2.1.1/LaMulana2AP-PopTracker.v2.1.1.zip",
-            "sha256": "67f96a0b64333cb7c8272407a2bc87d9c55cdfff08cf885c9f9b21e94af95e44",
-            "changelog": [
-                "V1.1.1 logic update with Guardian Soul implementation"
-            ]
-        },
-        {
-            "package_version": "2.1.0",
-            "download_url": "https://github.com/Crownmuri/LaMulana2AP-PopTracker/releases/download/v2.1.0/LaMulana2AP-PopTracker.v2.1.0.zip",
-            "sha256": "abdcf966de2c3dbc547e8da0cdf788186c6fd9daab7344808a11f4aceaea21b0",
-            "changelog": [
-                "V1.1.0 logic update with custom soul gate values"
-            ]
-        },
-        {
-            "package_version": "2.0.6",
-            "download_url": "https://github.com/Crownmuri/LaMulana2AP-PopTracker/releases/download/v2.0.6/LaMulana2AP-PopTracker.v2.0.6.zip",
-            "sha256": "d786402ebdce79fea0fc238858a5fb106757ead6907d7c0ccf1ac725197d9005",
-            "changelog": [
-                "V1.0.6 logic update and hint glow up"
-            ]
-        },
-        {
-            "package_version": "2.0.5",
-            "download_url": "https://github.com/Crownmuri/LaMulana2AP-PopTracker/releases/download/v2.0.5/LaMulana2AP-PopTracker.v2.0.5.zip",
-            "sha256": "0d615df31b5eca11ebd0a3d4a51af4fcd4dabd5f87de62230914c13e240809b4",
-            "changelog": [
-                "V1.0.5 logic update and individual map annotations"
-            ]
-        },
-        {
-            "package_version": "2.0.4",
-            "download_url": "https://github.com/Crownmuri/LaMulana2AP-PopTracker/releases/download/v2.0.4/LaMulana2AP-PopTracker.v2.0.4.zip",
-            "sha256": "13abdeb5f3db600cd640c2338774da37869ed1c9c43c449ed818c09dfcf3a489",
-            "changelog": [
-                "Mirroring apworld v1.0.4 logic update"
-            ]
-        },
-        {
-            "package_version": "2.0.3",
-            "download_url": "https://github.com/Crownmuri/LaMulana2AP-PopTracker/releases/download/v2.0.3/LaMulana2AP-PopTracker.v2.0.3.zip",
-            "sha256": "fc61e0a6956eb05657119234f0d4c30148010b4b24e7fb380181a41d9ad7ec7a",
-            "changelog": [
-                "Mirroring apworld v1.0.3 logic update"
-            ]
-        },
-        {
-            "package_version": "2.0.2",
-            "download_url": "https://github.com/Crownmuri/LaMulana2AP-PopTracker/releases/download/v2.0.2/LaMulana2AP-PopTracker.v2.0.2.zip",
-            "sha256": "f25412e451d29ad0b2a20c0b320c90aaff628cc9b4cff6c0b69566db373f399b",
-            "changelog": [
-                "Mirroring apworld v1.0.2 logic update"
-            ]
-        },
-        {
-            "package_version": "2.0.1",
-            "download_url": "https://github.com/Crownmuri/LaMulana2AP-PopTracker/releases/download/v2.0.1/LaMulana2AP-PopTracker.v2.0.1.zip",
-            "sha256": "c57fb4388938e546ae471c1f22316668fd10d8456db1bd0830bef9d69c254b2c",
-            "changelog": [
-                "Hiner Shop 4 drops glossary without the Ruins Encyclopedia"
-            ]
-        },
-        {
-            "package_version": "2.0.0",
-            "download_url": "https://github.com/Crownmuri/LaMulana2AP-PopTracker/releases/download/v2.0.0/LaMulana2AP-PopTracker.v2.0.0.zip",
-            "sha256": "57d698d84be5e0ff725b07b6e68ae3fd4ab2c8adec593b8d1754516363c22681",
-            "changelog": [
-                "Implemented UAT Logic and many logic fixes for pots, glossary and DLC"
-            ]
-        },
-        {
-            "package_version": "1.5.2",
-            "download_url": "https://github.com/Crownmuri/LaMulana2AP-PopTracker/releases/download/v1.5.2/LaMulana2AP-PopTracker.v1.5.2.zip",
-            "sha256": "c38a265c4d13f3b9690c4a81a1b0311dec40b05b5d755628692ac56ba8901ffe",
-            "changelog": [
-                "Implemented Random Soul Gate Values for the non-ER pack and fixed one DLC entrance' access logic"
-            ]
-        },
-        {
-            "package_version": "1.5.1",
-            "download_url": "https://github.com/Crownmuri/LaMulana2AP-PopTracker/releases/download/v1.5.1/LaMulana2AP-PopTracker.v1.5.1.zip",
-            "sha256": "e01d7e2475dd15c6f3da874593b02d9b4c151efce54743be04719cc98a94e63d",
-            "changelog": [
-                "Updated manifest."
-            ]
-        },
-        {
-            "package_version": "1.5.0",
-            "download_url": "https://github.com/Crownmuri/LaMulana2AP-PopTracker/releases/download/v1.5.0/LaMulana2AP-PopTracker.v1.5.0.zip",
-            "sha256": "b27c3da433b3ee8990823e1cbe9ae9aa3d3389c0e5c9f3d9982c96b14fab50ab",
-            "changelog": [
-                "Added sanities and DLC support."
-            ]
-        }
-    ]
+  "versions": [
+    {
+      "package_version": "2.2.0",
+      "download_url": "https://github.com/Crownmuri/LaMulana2AP-PopTracker/releases/download/v2.2.0/LaMulana2AP-PopTracker.v2.2.0.zip",
+      "sha256": "b95c2a7648c87b3387c42828f5acab6e64e552bc7323ad81e2bf003edad6eb20",
+      "changelog": [
+        "V1.2.0 logic update with NPC doors, starting areas and auto-tracking"
+      ]
+    },
+    {
+      "package_version": "2.1.3",
+      "download_url": "https://github.com/Crownmuri/LaMulana2AP-PopTracker/releases/download/v2.1.3/LaMulana2AP-PopTracker.v2.1.3.zip",
+      "sha256": "a30bf34f206ffca4a735ea004414ac62e8f133675f1a80015c9e460d8c4533ef",
+      "changelog": [
+        "V1.1.3 logic update with HoMLeft and HoMRight region split"
+      ]
+    },
+    {
+      "package_version": "2.1.2",
+      "download_url": "https://github.com/Crownmuri/LaMulana2AP-PopTracker/releases/download/v2.1.2/LaMulana2AP-PopTracker.v2.1.2.zip",
+      "sha256": "2c03268510ef4ecc9ecf60a315c5aefc1fd9568e9aa2daae28f1ad1dde6ad7a2",
+      "changelog": [
+        "V1.1.2 logic update"
+      ]
+    },
+    {
+      "package_version": "2.1.1",
+      "download_url": "https://github.com/Crownmuri/LaMulana2AP-PopTracker/releases/download/v2.1.1/LaMulana2AP-PopTracker.v2.1.1.zip",
+      "sha256": "67f96a0b64333cb7c8272407a2bc87d9c55cdfff08cf885c9f9b21e94af95e44",
+      "changelog": [
+        "V1.1.1 logic update with Guardian Soul implementation"
+      ]
+    },
+    {
+      "package_version": "2.1.0",
+      "download_url": "https://github.com/Crownmuri/LaMulana2AP-PopTracker/releases/download/v2.1.0/LaMulana2AP-PopTracker.v2.1.0.zip",
+      "sha256": "abdcf966de2c3dbc547e8da0cdf788186c6fd9daab7344808a11f4aceaea21b0",
+      "changelog": [
+        "V1.1.0 logic update with custom soul gate values"
+      ]
+    },
+    {
+      "package_version": "2.0.6",
+      "download_url": "https://github.com/Crownmuri/LaMulana2AP-PopTracker/releases/download/v2.0.6/LaMulana2AP-PopTracker.v2.0.6.zip",
+      "sha256": "d786402ebdce79fea0fc238858a5fb106757ead6907d7c0ccf1ac725197d9005",
+      "changelog": [
+        "V1.0.6 logic update and hint glow up"
+      ]
+    },
+    {
+      "package_version": "2.0.5",
+      "download_url": "https://github.com/Crownmuri/LaMulana2AP-PopTracker/releases/download/v2.0.5/LaMulana2AP-PopTracker.v2.0.5.zip",
+      "sha256": "0d615df31b5eca11ebd0a3d4a51af4fcd4dabd5f87de62230914c13e240809b4",
+      "changelog": [
+        "V1.0.5 logic update and individual map annotations"
+      ]
+    },
+    {
+      "package_version": "2.0.4",
+      "download_url": "https://github.com/Crownmuri/LaMulana2AP-PopTracker/releases/download/v2.0.4/LaMulana2AP-PopTracker.v2.0.4.zip",
+      "sha256": "13abdeb5f3db600cd640c2338774da37869ed1c9c43c449ed818c09dfcf3a489",
+      "changelog": [
+        "Mirroring apworld v1.0.4 logic update"
+      ]
+    },
+    {
+      "package_version": "2.0.3",
+      "download_url": "https://github.com/Crownmuri/LaMulana2AP-PopTracker/releases/download/v2.0.3/LaMulana2AP-PopTracker.v2.0.3.zip",
+      "sha256": "fc61e0a6956eb05657119234f0d4c30148010b4b24e7fb380181a41d9ad7ec7a",
+      "changelog": [
+        "Mirroring apworld v1.0.3 logic update"
+      ]
+    },
+    {
+      "package_version": "2.0.2",
+      "download_url": "https://github.com/Crownmuri/LaMulana2AP-PopTracker/releases/download/v2.0.2/LaMulana2AP-PopTracker.v2.0.2.zip",
+      "sha256": "f25412e451d29ad0b2a20c0b320c90aaff628cc9b4cff6c0b69566db373f399b",
+      "changelog": [
+        "Mirroring apworld v1.0.2 logic update"
+      ]
+    },
+    {
+      "package_version": "2.0.1",
+      "download_url": "https://github.com/Crownmuri/LaMulana2AP-PopTracker/releases/download/v2.0.1/LaMulana2AP-PopTracker.v2.0.1.zip",
+      "sha256": "c57fb4388938e546ae471c1f22316668fd10d8456db1bd0830bef9d69c254b2c",
+      "changelog": [
+        "Hiner Shop 4 drops glossary without the Ruins Encyclopedia"
+      ]
+    },
+    {
+      "package_version": "2.0.0",
+      "download_url": "https://github.com/Crownmuri/LaMulana2AP-PopTracker/releases/download/v2.0.0/LaMulana2AP-PopTracker.v2.0.0.zip",
+      "sha256": "57d698d84be5e0ff725b07b6e68ae3fd4ab2c8adec593b8d1754516363c22681",
+      "changelog": [
+        "Implemented UAT Logic and many logic fixes for pots, glossary and DLC"
+      ]
+    },
+    {
+      "package_version": "1.5.2",
+      "download_url": "https://github.com/Crownmuri/LaMulana2AP-PopTracker/releases/download/v1.5.2/LaMulana2AP-PopTracker.v1.5.2.zip",
+      "sha256": "c38a265c4d13f3b9690c4a81a1b0311dec40b05b5d755628692ac56ba8901ffe",
+      "changelog": [
+        "Implemented Random Soul Gate Values for the non-ER pack and fixed one DLC entrance' access logic"
+      ]
+    },
+    {
+      "package_version": "1.5.1",
+      "download_url": "https://github.com/Crownmuri/LaMulana2AP-PopTracker/releases/download/v1.5.1/LaMulana2AP-PopTracker.v1.5.1.zip",
+      "sha256": "e01d7e2475dd15c6f3da874593b02d9b4c151efce54743be04719cc98a94e63d",
+      "changelog": [
+        "Updated manifest."
+      ]
+    },
+    {
+      "package_version": "1.5.0",
+      "download_url": "https://github.com/Crownmuri/LaMulana2AP-PopTracker/releases/download/v1.5.0/LaMulana2AP-PopTracker.v1.5.0.zip",
+      "sha256": "b27c3da433b3ee8990823e1cbe9ae9aa3d3389c0e5c9f3d9982c96b14fab50ab",
+      "changelog": [
+        "Added sanities and DLC support."
+      ]
+    }
+  ]
 }
