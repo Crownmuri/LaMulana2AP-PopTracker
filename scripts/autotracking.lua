@@ -818,21 +818,44 @@ local BOSS_HOSTED_SECTIONS = {
     ["boss_white_pedestals"]      = "@Gate of the Dead/White Pedestals/Puzzle",
 }
 
+-- Extra sections hosting the same boss code. The NPC door shuffle room
+-- triangles (var_0er/locations/npc_doors.json) carry their own copy of each
+-- fairy section; these paths only exist in var_0er (nil lookups elsewhere).
+local BOSS_EXTRA_HOSTED_SECTIONS = {
+    ["boss_weapon_fairy"] = {"@Fairy General Room/Weapon Fairy"},
+    ["boss_money_fairy"]  = {"@Fairy Lieut. Room/Money Fairy"},
+    ["boss_key_fairy"]    = {"@Fairy Corporal Room/Key Fairy"},
+}
+
+local function HostedSectionPaths(boss_code)
+    local paths = {}
+    local main = BOSS_HOSTED_SECTIONS[boss_code]
+    if main then paths[#paths + 1] = main end
+    for _, p in ipairs(BOSS_EXTRA_HOSTED_SECTIONS[boss_code] or {}) do
+        paths[#paths + 1] = p
+    end
+    return paths
+end
+
 local _hosted_section_defaults = {}
-for _, section_path in pairs(BOSS_HOSTED_SECTIONS) do
-    local s = Tracker:FindObjectForCode(section_path)
-    if s then _hosted_section_defaults[section_path] = s.AvailableChestCount end
+for boss_code, _ in pairs(BOSS_HOSTED_SECTIONS) do
+    for _, section_path in ipairs(HostedSectionPaths(boss_code)) do
+        local s = Tracker:FindObjectForCode(section_path)
+        if s then _hosted_section_defaults[section_path] = s.AvailableChestCount end
+    end
 end
 
 local function SyncHostedSection(boss_code)
-    local section_path = BOSS_HOSTED_SECTIONS[boss_code]
-    if not section_path then return end
-    local s = Tracker:FindObjectForCode(section_path)
-    if not s then return end
-    if has(boss_code) then
-        s.AvailableChestCount = 0
-    else
-        s.AvailableChestCount = _hosted_section_defaults[section_path] or 1
+    local provided = has(boss_code)
+    for _, section_path in ipairs(HostedSectionPaths(boss_code)) do
+        local s = Tracker:FindObjectForCode(section_path)
+        if s then
+            if provided then
+                s.AvailableChestCount = 0
+            else
+                s.AvailableChestCount = _hosted_section_defaults[section_path] or 1
+            end
+        end
     end
 end
 
